@@ -81,19 +81,31 @@ class Room:
                         if d < md:
                             md, tg = d, o
                 if tg:
-                    p["angle"] = math.atan2(tg["y"] - p["y"], tg["x"] - p["x"])
-                    if md > 260:
-                        p["x"] += math.cos(p["angle"]) * 320 * dt
-                        p["y"] += math.sin(p["angle"]) * 320 * dt
-                    if now - p["ls"] > 0.6:
+                    desired = math.atan2(tg["y"] - p["y"], tg["x"] - p["x"])
+                    if md < 320:
+                        p["strafe"] = p.get("strafe", random.choice([-1, 1]))
+                        desired += p["strafe"] * 1.15
+                    elif random.random() < 0.02:
+                        p["strafe"] = random.choice([-1, 1])
+
+                    diff = (desired - p["angle"] + math.pi) % (2 * math.pi) - math.pi
+                    max_turn = 2.6 * dt
+                    p["angle"] += max(-max_turn, min(max_turn, diff))
+
+                    spd = 340 if md > 320 else 280
+                    p["x"] += math.cos(p["angle"]) * spd * dt
+                    p["y"] += math.sin(p["angle"]) * spd * dt
+
+                    if abs(diff) < 0.45 and now - p["ls"] > 0.65:
                         p["ls"] = now
                         self.shoot(p)
                 else:
                     if random.random() < 0.04:
-                        p["ad"] += random.uniform(-1.0, 1.0)
-                    p["angle"] = p["ad"]
-                    p["x"] += math.cos(p["angle"]) * 300 * dt
-                    p["y"] += math.sin(p["angle"]) * 300 * dt
+                        p["ad"] += random.uniform(-0.8, 0.8)
+                    diff = (p["ad"] - p["angle"] + math.pi) % (2 * math.pi) - math.pi
+                    p["angle"] += max(-2.0 * dt, min(2.0 * dt, diff))
+                    p["x"] += math.cos(p["angle"]) * 280 * dt
+                    p["y"] += math.sin(p["angle"]) * 280 * dt
 
         for b in list(self.bullets):
             b["x"] += math.cos(b["angle"]) * b["speed"] * dt
