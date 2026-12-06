@@ -16,9 +16,10 @@ canvas{display:block;width:100vw;height:100vh}
 .btn-purp{background:linear-gradient(135deg,#b000ff,#ff0077);color:#fff}
 .drawer{display:none;position:fixed;top:56px;right:12px;background:rgba(6,12,30,.95);border:1px solid #00f3ff;border-radius:14px;padding:12px;z-index:18;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.8)}
 .modal{display:none;position:fixed;inset:4%;background:rgba(5,9,24,.97);border:2px solid #00f3ff;border-radius:16px;padding:20px;z-index:25;overflow-y:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:12px}
 .card{background:linear-gradient(180deg,#101b42,#080e24);border:1px solid #2b4c7e;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
 .price-tag{background:rgba(0,0,0,.45);border-radius:6px;padding:4px;margin:6px 0;font-size:12px;color:#ffd700;font-weight:bold}
+.spec-tag{background:rgba(0,243,255,.12);border:1px solid rgba(0,243,255,.35);border-radius:6px;padding:4px;margin-top:5px;font-size:11px;color:#7df9ff}
 #joy{position:fixed;bottom:22px;left:22px;width:105px;height:105px;border-radius:50%;background:rgba(0,243,255,.1);border:2px solid rgba(0,243,255,.5);z-index:15;touch-action:none}
 #fireBtn{position:fixed;bottom:26px;right:26px;width:80px;height:80px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 18px rgba(255,17,85,.7)}
 </style>
@@ -64,7 +65,7 @@ canvas{display:block;width:100vw;height:100vh}
     <button class="btn btn-gold" onclick="buyPayPal(2000,'9.99')">2,000 GEMAS — $9.99 USD</button>
     <button class="btn btn-gold" onclick="buyPayPal(10000,'29.99')">10,000 GEMAS — $29.99 USD</button>
   </div>
-  <h3>🛸 15 NAVES METÁLICAS F-ZERO X (PRECIO POR NIVEL)</h3>
+  <h3>🛸 20 NAVES METÁLICAS CON DISPAROS ÚNICOS</h3>
   <div id="shipsGrid" class="grid"></div>
   <h3 style="margin-top:18px">🔫 ARMAS SOFISTICADAS, ESCUDOS Y TURBOS</h3>
   <div id="weaponsGrid" class="grid"></div>
@@ -89,29 +90,34 @@ function save() {
 save();
 
 const ships = [
-  {name:"Blue Falcon",col:"#00d8ff",sec:"#0044aa",lvl:1,price:0,spd:520},
-  {name:"Fire Stingray",col:"#ff2a85",sec:"#880033",lvl:2,price:250,spd:540},
-  {name:"Golden Fox",col:"#ffd700",sec:"#996600",lvl:4,price:500,spd:560},
-  {name:"Wild Goose",col:"#00ff88",sec:"#006633",lvl:6,price:800,spd:580},
-  {name:"Red Gazelle",col:"#ff4411",sec:"#881100",lvl:9,price:1200,spd:600},
-  {name:"White Cat",col:"#e6f2ff",sec:"#6688aa",lvl:12,price:1700,spd:620},
-  {name:"Iron Tiger",col:"#ff8800",sec:"#773300",lvl:15,price:2300,spd:640},
-  {name:"Deep Claw",col:"#0088ff",sec:"#002266",lvl:20,price:3000,spd:660},
-  {name:"Great Star",col:"#b84dff",sec:"#4b0082",lvl:25,price:3800,spd:680},
-  {name:"Little Wyvern",col:"#99ff00",sec:"#336600",lvl:30,price:4700,spd:700},
-  {name:"Mad Wolf",col:"#ff00cc",sec:"#660044",lvl:40,price:5800,spd:720},
-  {name:"Super Piranha",col:"#00ffcc",sec:"#006655",lvl:50,price:7000,spd:740},
-  {name:"Death Anchor",col:"#7788ff",sec:"#222266",lvl:65,price:8500,spd:760},
-  {name:"Astro Robin",col:"#ffbb33",sec:"#774400",lvl:80,price:10500,spd:780},
-  {name:"Black Bull",col:"#ff1133",sec:"#33000a",lvl:100,price:15000,spd:820}
+  {name:"Blue Falcon",col:"#00d8ff",sec:"#0044aa",lvl:1,price:0,spd:520,shot:"single",spec:"Láser Azul Preciso"},
+  {name:"Fire Stingray",col:"#ff2a85",sec:"#880033",lvl:2,price:250,spd:540,shot:"twin",spec:"Doble Láser Paralelo"},
+  {name:"Golden Fox",col:"#ffd700",sec:"#996600",lvl:4,price:500,spd:560,shot:"spread3",spec:"Abanico Dorado (3 Rayos)"},
+  {name:"Wild Goose",col:"#00ff88",sec:"#006633",lvl:6,price:800,spd:580,shot:"heavy",spec:"Orbe Verde Pesado (+Daño)"},
+  {name:"Red Gazelle",col:"#ff4411",sec:"#881100",lvl:9,price:1200,spd:600,shot:"sniper",spec:"Rayo Ígneo Ultra Veloz"},
+  {name:"White Cat",col:"#e6f2ff",sec:"#6688aa",lvl:12,price:1700,spd:620,shot:"vshot",spec:"Formación V Doble Ángulo"},
+  {name:"Iron Tiger",col:"#ff8800",sec:"#773300",lvl:15,price:2300,spd:640,shot:"trident",spec:"Tridente Frontal Cerrado"},
+  {name:"Deep Claw",col:"#0088ff",sec:"#002266",lvl:20,price:3000,spd:660,shot:"pincer",spec:"Tenaza Doble Convergente"},
+  {name:"Great Star",col:"#b84dff",sec:"#4b0082",lvl:25,price:3800,spd:680,shot:"star4",spec:"Ráfaga Estelar (4 Rayos)"},
+  {name:"Little Wyvern",col:"#99ff00",sec:"#336600",lvl:30,price:4700,spd:700,shot:"wing",spec:"Alas Láser Laterales"},
+  {name:"Mad Wolf",col:"#ff00cc",sec:"#660044",lvl:40,price:5800,spd:720,shot:"fang",spec:"Colmillos Gemelos Rápidos"},
+  {name:"Super Piranha",col:"#00ffcc",sec:"#006655",lvl:50,price:7000,spd:740,shot:"swarm",spec:"Enjambre (5 Micro-Láser)"},
+  {name:"Death Anchor",col:"#7788ff",sec:"#222266",lvl:65,price:8500,spd:760,shot:"plasma",spec:"Núcleo Gravitatorio Gigante"},
+  {name:"Astro Robin",col:"#ffbb33",sec:"#774400",lvl:80,price:10500,spd:780,shot:"cross",spec:"Disparo Cruzado (+ y X)"},
+  {name:"Black Bull",col:"#ff1133",sec:"#33000a",lvl:100,price:15000,spd:820,shot:"hellfire",spec:"Tormenta Infernal (5 Rayos)"},
+  {name:"Cyber Valkyrie",col:"#00ffff",sec:"#005577",lvl:120,price:18500,spd:840,shot:"lance",spec:"Lanza Fotónica Perforante"},
+  {name:"Omega Phoenix",col:"#ff5500",sec:"#661100",lvl:150,price:22000,spd:860,shot:"phoenix",spec:"Alas de Fénix (6 Rayos)"},
+  {name:"Void Specter",col:"#aa00ff",sec:"#220044",lvl:180,price:26000,spd:880,shot:"void",spec:"Esfera del Vacío + Laterales"},
+  {name:"Solar Titan",col:"#ffee00",sec:"#885500",lvl:220,price:31000,spd:900,shot:"nova",spec:"Explosión Solar (7 Rayos)"},
+  {name:"Hyper Dragon",col:"#ff0055",sec:"#440011",lvl:260,price:38000,spd:940,shot:"dragon",spec:"Aliento Dragón Total (8 Rayos)"}
 ];
 
 const shopItems = [
-  {id:"laser",type:"w",name:"Láser Neón Mk.I",lvl:1,price:0,desc:"Disparo rápido estándar"},
-  {id:"triple",type:"w",name:"Triple Plasma",lvl:3,price:450,desc:"3 rayos simultáneos"},
-  {id:"missile",type:"w",name:"Misil Buscador",lvl:7,price:1100,desc:"Alto impacto explosivo"},
-  {id:"emp",type:"w",name:"Cañón PEM Orbital",lvl:14,price:2400,desc:"Pulso electromagnético"},
-  {id:"photon",type:"w",name:"Rayo Fotónico X",lvl:25,price:4500,desc:"Velocidad luz y daño crítico"},
+  {id:"laser",type:"w",name:"Potenciador Mk.I",lvl:1,price:0,desc:"Calibración estándar de nave"},
+  {id:"triple",type:"w",name:"Multiplicador +2",lvl:3,price:450,desc:"Añade 2 rayos extra a tu nave"},
+  {id:"missile",type:"w",name:"Ojiva Explosiva",lvl:7,price:1100,desc:"+20 de daño base por impacto"},
+  {id:"emp",type:"w",name:"Sobrecarga PEM",lvl:14,price:2400,desc:"Proyectiles de mayor calibre"},
+  {id:"photon",type:"w",name:"Núcleo Fotónico X",lvl:25,price:4500,desc:"Máxima velocidad y daño crítico"},
   {id:"shd2",type:"s",name:"Escudo Reforzado Nv.2",lvl:5,price:600,desc:"Aumenta escudo máximo a 100"},
   {id:"shd3",type:"s",name:"Escudo Titanio Nv.3",lvl:15,price:1800,desc:"Aumenta escudo máximo a 200"}
 ];
@@ -136,7 +142,11 @@ function renderShop() {
   document.getElementById("shipsGrid").innerHTML = ships.map((s, i) => {
     let own = st.unlocked.includes(i);
     return `<div class="card" style="border-color:${s.col}">
-      <div><b style="color:${s.col};font-size:15px">${s.name}</b><br><small style="color:#8cf">Velocidad: ${s.spd} km/h</small></div>
+      <div>
+        <b style="color:${s.col};font-size:15px">${s.name}</b><br>
+        <small style="color:#8cf">Velocidad: ${s.spd} km/h</small>
+        <div class="spec-tag">⚡ ${s.spec}</div>
+      </div>
       <div class="price-tag">Nivel Req: ${s.lvl} | ${s.price === 0 ? "GRATIS" : s.price + " 💎"}</div>
       <button class="btn ${own?'':'btn-gold'}" onclick="pickShip(${i})">${own ? (st.ship === i ? "EQUIPADA" : "USAR NAVE") : "COMPRAR (" + s.price + " 💎)"}</button>
     </div>`;
@@ -205,7 +215,7 @@ addEventListener("pointerdown", () => {
   }
 });
 
-let me = {id:"p_"+Math.floor(Math.random()*99999),x:0,y:0,angle:0,hp:100,maxHp:100,shd:st.shieldLvl===3?200:(st.shieldLvl===2?100:50),maxShd:st.shieldLvl===3?200:(st.shieldLvl===2?100:50),kills:0};
+let me = {id:"p_"+Math.floor(Math.random()*99999),x:0,y:0,angle:0,prevAng:0,turnRate:0,hp:100,maxHp:100,shd:st.shieldLvl===3?200:(st.shieldLvl===2?100:50),maxShd:st.shieldLvl===3?200:(st.shieldLvl===2?100:50),kills:0};
 let keys = {}, joy = {x:0,y:0}, mode = "21", ws = null;
 let world = {players:{},bullets:[],boxes:[],heals:[],zone:2400,time:900}, parts = [], stars = [], nebulae = [];
 
@@ -218,7 +228,7 @@ for (let i = 0; i < 8; i++) {
 
 function spawnBot(i) {
   let a = Math.random() * 6.28, d = 300 + Math.random() * 1850;
-  return {name:realNames[i%realNames.length],x:Math.cos(a)*d,y:Math.sin(a)*d,angle:a,ship:i%15,squad:(i%7)+1,hp:100,max_hp:100,ls:0,ad:a};
+  return {name:realNames[i%realNames.length],x:Math.cos(a)*d,y:Math.sin(a)*d,angle:a,turnRate:0,ship:i%ships.length,squad:(i%7)+1,hp:100,max_hp:100,ls:0,ad:a};
 }
 for (let i = 0; i < 20; i++) world.players["u"+i] = spawnBot(i);
 
@@ -285,16 +295,107 @@ function boom(x, y, col, count = 22) {
     parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.6,col:col,sz:3+Math.random()*5});
   }
 }
+function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
+  let w = weaponBonus || "laser";
+  let bonusDmg = w === "photon" ? 25 : (w === "missile" ? 18 : (w === "emp" ? 12 : 0));
+  let bonusSpd = w === "photon" ? 280 : 0;
+  let baseSpd = 1150 + bonusSpd;
+  let shots = [];
+
+  switch (shipObj.shot) {
+    case "single":
+      shots.push({a:ang, off:0, dmg:24+bonusDmg, spd:baseSpd, rad:5});
+      break;
+    case "twin":
+      shots.push({a:ang, off:-14, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
+      shots.push({a:ang, off:14, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
+      break;
+    case "spread3":
+      [-0.17, 0, 0.17].forEach(da => shots.push({a:ang+da, off:0, dmg:16+bonusDmg, spd:baseSpd, rad:4.5}));
+      break;
+    case "heavy":
+      shots.push({a:ang, off:0, dmg:46+bonusDmg, spd:920+bonusSpd, rad:9});
+      break;
+    case "sniper":
+      shots.push({a:ang, off:0, dmg:38+bonusDmg, spd:1650+bonusSpd, rad:4});
+      break;
+    case "vshot":
+      shots.push({a:ang-0.12, off:-10, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang+0.12, off:10, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
+      break;
+    case "trident":
+      shots.push({a:ang, off:0, dmg:20+bonusDmg, spd:baseSpd+80, rad:5});
+      shots.push({a:ang-0.06, off:-16, dmg:16+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang+0.06, off:16, dmg:16+bonusDmg, spd:baseSpd, rad:4});
+      break;
+    case "pincer":
+      shots.push({a:ang+0.08, off:-22, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
+      shots.push({a:ang-0.08, off:22, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
+      break;
+    case "star4":
+      [-0.22, -0.07, 0.07, 0.22].forEach(da => shots.push({a:ang+da, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4}));
+      break;
+    case "wing":
+      shots.push({a:ang, off:0, dmg:22+bonusDmg, spd:baseSpd, rad:5});
+      shots.push({a:ang-0.35, off:-24, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
+      shots.push({a:ang+0.35, off:24, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
+      break;
+    case "fang":
+      shots.push({a:ang, off:-11, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
+      shots.push({a:ang, off:11, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
+      break;
+    case "swarm":
+      [-0.24, -0.12, 0, 0.12, 0.24].forEach(da => shots.push({a:ang+da, off:0, dmg:13+bonusDmg, spd:baseSpd+100, rad:3.5}));
+      break;
+    case "plasma":
+      shots.push({a:ang, off:0, dmg:62+bonusDmg, spd:880+bonusSpd, rad:12});
+      break;
+    case "cross":
+      shots.push({a:ang, off:-8, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang, off:8, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang-0.28, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang+0.28, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4});
+      break;
+    case "hellfire":
+      [-0.2, -0.1, 0, 0.1, 0.2].forEach((da, idx) => shots.push({a:ang+da, off:(idx-2)*6, dmg:17+bonusDmg, spd:baseSpd+80, rad:5}));
+      break;
+    case "lance":
+      shots.push({a:ang, off:0, dmg:52+bonusDmg, spd:1750+bonusSpd, rad:6});
+      break;
+    case "phoenix":
+      [-0.3, -0.18, -0.06, 0.06, 0.18, 0.3].forEach(da => shots.push({a:ang+da, off:0, dmg:16+bonusDmg, spd:baseSpd+100, rad:4.5}));
+      break;
+    case "void":
+      shots.push({a:ang, off:0, dmg:48+bonusDmg, spd:950+bonusSpd, rad:10});
+      shots.push({a:ang-0.22, off:-18, dmg:18+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang+0.22, off:18, dmg:18+bonusDmg, spd:baseSpd, rad:4});
+      break;
+    case "nova":
+      [-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36].forEach(da => shots.push({a:ang+da, off:0, dmg:16+bonusDmg, spd:baseSpd+60, rad:4.5}));
+      break;
+    case "dragon":
+      [-0.35, -0.25, -0.15, -0.05, 0.05, 0.15, 0.25, 0.35].forEach(da => shots.push({a:ang+da, off:0, dmg:17+bonusDmg, spd:baseSpd+120, rad:5}));
+      break;
+    default:
+      shots.push({a:ang, off:0, dmg:25+bonusDmg, spd:baseSpd, rad:5});
+  }
+
+  if (w === "triple" && shots.length < 3) {
+    shots.push({a:ang-0.22, off:-12, dmg:16, spd:baseSpd, rad:4});
+    shots.push({a:ang+0.22, off:12, dmg:16, spd:baseSpd, rad:4});
+  }
+
+  let perpX = -Math.sin(ang), perpY = Math.cos(ang);
+  shots.forEach(s => {
+    let bx = x + Math.cos(ang)*46 + perpX * s.off;
+    let by = y + Math.sin(ang)*46 + perpY * s.off;
+    world.bullets.push({x:bx, y:by, angle:s.a, speed:s.spd, dmg:s.dmg, rad:s.rad, life:1.4, owner:ownerId, col:shipObj.col});
+  });
+}
 
 function shoot() {
   playSfx(780, 170, 0.12);
-  let w = st.weapon;
-  let angs = w === "triple" ? [me.angle - 0.16, me.angle, me.angle + 0.16] : [me.angle];
-  let dmg = w === "photon" ? 55 : (w === "missile" ? 45 : (w === "emp" ? 35 : 25));
-  let spd = w === "photon" ? 1500 : 1200;
-  angs.forEach(a => {
-    world.bullets.push({x:me.x+Math.cos(a)*46,y:me.y+Math.sin(a)*46,angle:a,speed:spd,dmg:dmg,life:1.4,owner:me.id,col:ships[st.ship].col});
-  });
+  fireShipPattern(me.x, me.y, me.angle, ships[st.ship], me.id, st.weapon);
   if (ws && ws.readyState === 1) ws.send(JSON.stringify({type:"shoot"}));
 }
 let last = performance.now();
@@ -314,8 +415,12 @@ function loop(now) {
     if (!joy.x && !joy.y && (keys["w"]||keys["s"]||keys["a"]||keys["d"]||keys["arrowup"]||keys["arrowdown"]||keys["arrowleft"]||keys["arrowright"])) {
       me.angle = Math.atan2(vy, vx);
     }
-    parts.push({x:me.x-Math.cos(me.angle)*36,y:me.y-Math.sin(me.angle)*36,vx:(Math.random()-0.5)*60,vy:(Math.random()-0.5)*60,life:0.25,col:"#00d8ff",sz:5});
+    parts.push({x:me.x-Math.cos(me.angle)*36,y:me.y-Math.sin(me.angle)*36,vx:(Math.random()-0.5)*60,vy:(Math.random()-0.5)*60,life:0.25,col:ships[st.ship].col,sz:5});
   }
+
+  let angDiff = ((me.angle - me.prevAng + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
+  me.turnRate = me.turnRate * 0.8 + angDiff * 4.5;
+  me.prevAng = me.angle;
 
   let dist = Math.hypot(me.x, me.y);
   if (dist > 2350) { me.x *= 2350 / dist; me.y *= 2350 / dist; }
@@ -342,28 +447,35 @@ function loop(now) {
       let d = Math.hypot(o.x - p.x, o.y - p.y);
       if (d < minD) { minD = d; nearest = o; }
     }
+    let prevBotAng = p.angle || 0;
     if (nearest) {
       let targetAng = Math.atan2(nearest.y - p.y, nearest.x - p.x);
-      p.angle = targetAng;
-      if (minD > 260) {
-        p.x += Math.cos(p.angle) * 310 * dt;
-        p.y += Math.sin(p.angle) * 310 * dt;
-      } else {
-        p.x += Math.cos(p.angle + 1.5) * 180 * dt;
-        p.y += Math.sin(p.angle + 1.5) * 180 * dt;
+      if (minD < 320) {
+        p.strafe = p.strafe || (idx % 2 === 0 ? 1 : -1);
+        targetAng += p.strafe * 1.15;
       }
-      if (now - (p.ls || 0) > 850 + (idx % 5) * 120) {
+      let diff = ((targetAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
+      let maxTurn = 2.6 * dt;
+      p.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
+
+      let moveSpd = minD > 320 ? 330 : 270;
+      p.x += Math.cos(p.angle) * moveSpd * dt;
+      p.y += Math.sin(p.angle) * moveSpd * dt;
+
+      if (Math.abs(diff) < 0.45 && now - (p.ls || 0) > 850 + (idx % 5) * 120) {
         p.ls = now;
-        world.bullets.push({x:p.x+Math.cos(p.angle)*46,y:p.y+Math.sin(p.angle)*46,angle:p.angle,speed:980,dmg:14,life:1.3,owner:k,col:ships[p.ship%15].col});
+        fireShipPattern(p.x, p.y, p.angle, ships[p.ship % ships.length], k, "laser");
       }
     } else {
-      p.ad = (p.ad || p.angle) + Math.sin(now * 0.001 + idx) * 0.03;
-      p.angle = p.ad;
+      p.ad = (p.ad || p.angle) + Math.sin(now * 0.001 + idx) * 0.025;
+      let diff = ((p.ad - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
+      p.angle += Math.max(-2.0 * dt, Math.min(2.0 * dt, diff));
       p.x += Math.cos(p.angle) * 290 * dt;
       p.y += Math.sin(p.angle) * 290 * dt;
     }
+    p.turnRate = (p.turnRate || 0) * 0.8 + (p.angle - prevBotAng) * 6;
     if (Math.hypot(p.x, p.y) > 2200) p.ad = Math.atan2(-p.y, -p.x);
-    if (Math.random() < 0.45) parts.push({x:p.x-Math.cos(p.angle)*34,y:p.y-Math.sin(p.angle)*34,vx:0,vy:0,life:0.2,col:"#00aaff",sz:4});
+    if (Math.random() < 0.45) parts.push({x:p.x-Math.cos(p.angle)*34,y:p.y-Math.sin(p.angle)*34,vx:0,vy:0,life:0.2,col:ships[p.ship % ships.length].col,sz:4});
   });
 
   for (let i = world.bullets.length - 1; i >= 0; i--) {
@@ -373,8 +485,8 @@ function loop(now) {
     b.life = (b.life || 1) - dt;
     let hit = false;
 
-    if (b.owner !== me.id && Math.hypot(me.x - b.x, me.y - b.y) < 38) {
-      boom(b.x, b.y, "#00f3ff", 10);
+    if (b.owner !== me.id && Math.hypot(me.x - b.x, me.y - b.y) < 38 + (b.rad || 4)) {
+      boom(b.x, b.y, b.col || "#00f3ff", 10);
       let dmg = b.dmg || 14;
       if (me.shd > 0) { me.shd = Math.max(0, me.shd - dmg); }
       else { me.hp = Math.max(0, me.hp - dmg); }
@@ -391,8 +503,8 @@ function loop(now) {
       for (let k in world.players) {
         if (k === b.owner || k === me.id) continue;
         let p = world.players[k];
-        if (Math.hypot(p.x - b.x, p.y - b.y) < 40) {
-          boom(b.x, b.y, ships[p.ship % 15].col, 12);
+        if (Math.hypot(p.x - b.x, p.y - b.y) < 40 + (b.rad || 4)) {
+          boom(b.x, b.y, ships[p.ship % ships.length].col, 12);
           p.hp = (p.hp || 100) - (b.dmg || 20);
           if (p.hp <= 0) {
             playSfx(200, 45, 0.3);
@@ -438,7 +550,6 @@ function loop(now) {
       world.heals[idx] = {id:h.id,x:Math.cos(a)*d,y:Math.sin(a)*d};
     }
   });
-
   ctx.fillStyle = "#02010a";
   ctx.fillRect(0, 0, W, H);
   stars.forEach(s => {
@@ -470,68 +581,64 @@ function loop(now) {
     ctx.beginPath(); ctx.moveTo(g, -2400); ctx.lineTo(g, 2400); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-2400, g); ctx.lineTo(2400, g); ctx.stroke();
   }
-  for (let r = 400; r <= 2000; r += 400) {
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.28);
-    ctx.strokeStyle = "rgba(0,243,255,0.28)"; ctx.lineWidth = 3; ctx.stroke();
-  }
   ctx.restore();
 
-  ctx.lineWidth = 14; ctx.strokeStyle = "#00f3ff"; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28);
-  ctx.lineWidth = 10; ctx.strokeStyle = "#ff0055"; ctx.stroke();
+  ctx.strokeStyle = "#ff1155"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28); ctx.stroke();
 
   world.boxes.forEach(b => {
-    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(now * 0.0025);
-    ctx.shadowBlur = 18; ctx.shadowColor = "#ffd700";
-    ctx.fillStyle = "#ffaa00"; ctx.fillRect(-16, -16, 32, 32);
-    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.strokeRect(-16, -16, 32, 32);
-    ctx.fillStyle = "#00f3ff"; ctx.fillRect(-16, -3, 32, 6); ctx.fillRect(-3, -16, 6, 32);
-    ctx.restore();
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(now * 0.002);
+    ctx.fillStyle = "#ffd700"; ctx.shadowBlur = 14; ctx.shadowColor = "#ffd700";
+    ctx.fillRect(-13, -13, 26, 26); ctx.restore();
   });
 
   world.heals.forEach(h => {
     ctx.save(); ctx.translate(h.x, h.y);
-    ctx.shadowBlur = 18; ctx.shadowColor = "#00ff88";
-    ctx.fillStyle = "#00cc66"; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 6.28); ctx.fill();
-    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#fff"; ctx.fillRect(-10, -3, 20, 6); ctx.fillRect(-3, -10, 6, 20);
+    ctx.fillStyle = "#00ff88"; ctx.shadowBlur = 14; ctx.shadowColor = "#00ff88";
+    ctx.fillRect(-5, -14, 10, 28); ctx.fillRect(-14, -5, 28, 10); ctx.restore();
+  });
+
+  world.bullets.forEach(b => {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.angle);
+    ctx.fillStyle = b.col || "#00f3ff";
+    ctx.shadowBlur = 14; ctx.shadowColor = b.col || "#00f3ff";
+    let r = b.rad || 5;
+    if (r >= 9) {
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.28); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, 6.28); ctx.fill();
+    } else {
+      ctx.fillRect(-r * 2.8, -r * 0.65, r * 5.6, r * 1.3);
+      ctx.fillStyle = "#fff"; ctx.fillRect(-r * 1.6, -r * 0.3, r * 3.2, r * 0.6);
+    }
     ctx.restore();
   });
 
   parts.forEach(pt => {
-    ctx.globalAlpha = Math.max(0, pt.life * 1.6);
+    ctx.globalAlpha = Math.max(0, pt.life * 2);
     ctx.fillStyle = pt.col;
-    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz || 5, 0, 6.28); ctx.fill();
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz, 0, 6.28); ctx.fill();
   });
   ctx.globalAlpha = 1;
 
   for (let k in world.players) {
     if (k === me.id) continue;
     let p = world.players[k];
-    drawRealShip(p.x, p.y, p.angle, ships[p.ship % 15], p.name || "Piloto", p.hp || 100);
+    drawRealShip(p.x, p.y, p.angle, ships[(p.ship || 0) % ships.length], p.name || "Piloto", p.hp || 100, p.turnRate || 0);
   }
-  drawRealShip(me.x, me.y, me.angle, ships[st.ship], "TÚ (Nv." + st.lvl + ")", me.hp);
-
-  world.bullets.forEach(b => {
-    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.angle);
-    ctx.shadowBlur = 16; ctx.shadowColor = b.col || "#ffd700";
-    ctx.fillStyle = "#fff"; ctx.fillRect(-18, -3, 36, 6);
-    ctx.strokeStyle = b.col || "#ffd700"; ctx.lineWidth = 2; ctx.strokeRect(-18, -3, 36, 6);
-    ctx.restore();
-  });
-
+  drawRealShip(me.x, me.y, me.angle, ships[st.ship], "TÚ (Nv." + st.lvl + ")", me.hp, me.turnRate);
   ctx.restore();
 
   ctx.save();
-  ctx.translate(W - 82, 125);
-  ctx.beginPath(); ctx.arc(0, 0, 64, 0, 6.28);
-  ctx.fillStyle = "rgba(4,10,25,.85)"; ctx.fill();
-  ctx.lineWidth = 2; ctx.strokeStyle = "#00f3ff"; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, (world.zone / 2400) * 64, 0, 6.28);
-  ctx.strokeStyle = "#ff0055"; ctx.stroke();
+  ctx.translate(W - 85, H - 85);
+  ctx.fillStyle = "rgba(5,10,25,0.75)";
+  ctx.beginPath(); ctx.arc(0, 0, 68, 0, 6.28); ctx.fill();
+  ctx.strokeStyle = "#00f3ff"; ctx.lineWidth = 2; ctx.stroke();
   for (let k in world.players) {
+    if (k === me.id) continue;
     let p = world.players[k];
-    ctx.fillStyle = "#ff4466";
+    ctx.fillStyle = "#ff2a85";
     ctx.fillRect((p.x / 2400) * 64 - 2, (p.y / 2400) * 64 - 2, 4, 4);
   }
   ctx.fillStyle = "#00f3ff";
@@ -543,44 +650,109 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-function drawRealShip(x, y, ang, sp, lbl, hp) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+function drawRealShip(x, y, ang, sp, lbl, hp, turnRate = 0) {
+  ctx.save();
+  ctx.translate(x, y);
 
-  let flame = 18 + Math.random() * 14;
-  let fg = ctx.createLinearGradient(-32, 0, -32 - flame, 0);
-  fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.4, "#00d8ff"); fg.addColorStop(1, "transparent");
-  ctx.fillStyle = fg;
-  ctx.beginPath(); ctx.moveTo(-30, -14); ctx.lineTo(-30 - flame, -10); ctx.lineTo(-30, -6); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-30, 6); ctx.lineTo(-30 - flame, 10); ctx.lineTo(-30, 14); ctx.fill();
-
-  ctx.shadowBlur = 20; ctx.shadowColor = sp.col;
-  let bodyGrd = ctx.createLinearGradient(0, -34, 0, 34);
-  bodyGrd.addColorStop(0, sp.col); bodyGrd.addColorStop(0.5, "#1a2644"); bodyGrd.addColorStop(1, sp.sec);
-  ctx.fillStyle = bodyGrd;
+  ctx.save();
+  ctx.translate(14, 18);
+  ctx.rotate(ang);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
   ctx.beginPath();
-  ctx.moveTo(52, 0); ctx.lineTo(14, -14); ctx.lineTo(-14, -36); ctx.lineTo(-36, -26);
-  ctx.lineTo(-28, -12); ctx.lineTo(-34, 0); ctx.lineTo(-28, 12); ctx.lineTo(-36, 26);
-  ctx.lineTo(-14, 36); ctx.lineTo(14, 14);
-  ctx.closePath(); ctx.fill();
-  ctx.lineWidth = 2; ctx.strokeStyle = "#e0f7ff"; ctx.stroke();
-
-  ctx.fillStyle = sp.col;
-  ctx.beginPath(); ctx.moveTo(42, 0); ctx.lineTo(-8, -11); ctx.lineTo(-18, 0); ctx.lineTo(-8, 11); ctx.closePath(); ctx.fill();
-
-  let glassGrd = ctx.createLinearGradient(20, -7, 2, 7);
-  glassGrd.addColorStop(0, "#ffffff"); glassGrd.addColorStop(0.45, "#00bfff"); glassGrd.addColorStop(1, "#002244");
-  ctx.fillStyle = glassGrd;
-  ctx.beginPath(); ctx.ellipse(10, 0, 16, 6.5, 0, 0, 6.28); ctx.fill();
-  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2; ctx.stroke();
-
-  ctx.fillStyle = "#223"; ctx.fillRect(-34, -16, 6, 10); ctx.fillRect(-34, 6, 6, 10);
+  ctx.moveTo(50, 0); ctx.lineTo(-14, -34); ctx.lineTo(-34, 0); ctx.lineTo(-14, 34);
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 
-  ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(x - 28, y - 54, 56, 6);
+  ctx.rotate(ang);
+
+  let bank = Math.max(-0.32, Math.min(0.32, turnRate));
+  ctx.scale(1, 1 - Math.abs(bank) * 0.75);
+  ctx.transform(1, bank * 0.35, 0, 1, 0, 0);
+
+  let flame = 22 + Math.random() * 16;
+  let fg = ctx.createLinearGradient(-32, 0, -32 - flame, 0);
+  fg.addColorStop(0, "#ffffff");
+  fg.addColorStop(0.35, sp.col);
+  fg.addColorStop(1, "transparent");
+  ctx.fillStyle = fg;
+  ctx.beginPath(); ctx.moveTo(-30, -15); ctx.lineTo(-30 - flame, -10); ctx.lineTo(-30, -5); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-30, 5); ctx.lineTo(-30 - flame, 10); ctx.lineTo(-30, 15); ctx.fill();
+
+  ctx.shadowBlur = 18;
+  ctx.shadowColor = sp.col;
+  let bodyGrd = ctx.createLinearGradient(0, -36, 0, 36);
+  bodyGrd.addColorStop(0, sp.col);
+  bodyGrd.addColorStop(0.3, "#25355a");
+  bodyGrd.addColorStop(0.5, "#6b88b8");
+  bodyGrd.addColorStop(0.7, "#18223c");
+  bodyGrd.addColorStop(1, sp.sec);
+
+  ctx.fillStyle = bodyGrd;
+  ctx.beginPath();
+  ctx.moveTo(54, 0);
+  ctx.lineTo(16, -13);
+  ctx.lineTo(-12, -38);
+  ctx.lineTo(-36, -28);
+  ctx.lineTo(-28, -12);
+  ctx.lineTo(-35, 0);
+  ctx.lineTo(-28, 12);
+  ctx.lineTo(-36, 28);
+  ctx.lineTo(-12, 38);
+  ctx.lineTo(16, 13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = "rgba(224, 247, 255, 0.85)";
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.45)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(10, -12); ctx.lineTo(-26, -24);
+  ctx.moveTo(10, 12); ctx.lineTo(-26, 24);
+  ctx.stroke();
+
+  let coreGrd = ctx.createLinearGradient(45, 0, -25, 0);
+  coreGrd.addColorStop(0, "#ffffff");
+  coreGrd.addColorStop(0.35, sp.col);
+  coreGrd.addColorStop(1, sp.sec);
+  ctx.fillStyle = coreGrd;
+  ctx.beginPath();
+  ctx.moveTo(46, 0);
+  ctx.lineTo(-6, -11);
+  ctx.lineTo(-22, 0);
+  ctx.lineTo(-6, 11);
+  ctx.closePath();
+  ctx.fill();
+
+  let glassGrd = ctx.createLinearGradient(22, -7, 0, 7);
+  glassGrd.addColorStop(0, "#ffffff");
+  glassGrd.addColorStop(0.35, "#00d8ff");
+  glassGrd.addColorStop(0.8, "#001a33");
+  glassGrd.addColorStop(1, "#000814");
+  ctx.fillStyle = glassGrd;
+  ctx.beginPath();
+  ctx.ellipse(11, 0, 16, 6.2, 0, 0, 6.28);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.8)";
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  ctx.fillStyle = "#1b263b";
+  ctx.fillRect(-35, -16, 6, 10);
+  ctx.fillRect(-35, 6, 6, 10);
+  ctx.restore();
+
+  ctx.fillStyle = "rgba(0,0,0,0.65)";
+  ctx.fillRect(x - 28, y - 54, 56, 6);
   ctx.fillStyle = hp > 50 ? "#00ff88" : (hp > 25 ? "#ffaa00" : "#ff2244");
   ctx.fillRect(x - 27, y - 53, 54 * Math.max(0, hp / 100), 4);
 
-  ctx.fillStyle = "#fff"; ctx.font = "bold 13px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 13px 'Segoe UI',sans-serif";
+  ctx.textAlign = "center";
   ctx.fillText(lbl, x, y - 60);
 }
 
