@@ -10,29 +10,29 @@ body{background:#02010a;color:#fff;font-family:'Segoe UI',Roboto,monospace,sans-
 canvas{display:block;width:100vw;height:100vh}
 .top-bar{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px}
 .hud-left{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
-.bars-box{background:linear-gradient(135deg,rgba(5,12,28,.85),rgba(12,28,58,.75));border:1px solid rgba(0,243,255,.55);box-shadow:0 0 18px rgba(0,243,255,.18),inset 0 0 12px rgba(0,243,255,.08);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:8px 12px;min-width:220px;backdrop-filter:blur(8px)}
+.bars-box{background:rgba(4,12,28,.62);border:1px solid rgba(0,243,255,.45);box-shadow:0 0 16px rgba(0,243,255,.15),inset 0 0 12px rgba(0,243,255,.07);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:8px 12px;min-width:220px;backdrop-filter:blur(10px)}
 .bar-row{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:3px;color:#bde0fe;letter-spacing:.5px}
 .bar-bg{width:100%;height:9px;background:rgba(255,255,255,.1);border:1px solid rgba(0,243,255,.25);border-radius:3px;overflow:hidden;margin-bottom:5px}
 .bar-fill-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff2a55,#00ff88);box-shadow:0 0 8px #00ff88;transition:width .12s}
 .bar-fill-shd{width:100%;height:100%;background:linear-gradient(90deg,#0077ff,#00f3ff);box-shadow:0 0 8px #00f3ff;transition:width .12s}
-.pill{background:rgba(5,12,30,.78);border:1px solid rgba(0,243,255,.45);box-shadow:0 0 12px rgba(0,243,255,.14);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:5px 13px;pointer-events:auto;backdrop-filter:blur(8px);font-size:12px;display:flex;align-items:center;gap:8px}
-.btn{background:linear-gradient(135deg,rgba(0,180,255,.25),rgba(0,243,255,.55));border:1px solid #00f3ff;color:#fff;text-shadow:0 0 6px rgba(0,243,255,.8);font-weight:bold;padding:8px 14px;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);cursor:pointer;font-size:12px;letter-spacing:.6px;transition:.16s}
-.btn:hover,.btn:active{background:#00f3ff;color:#020617;box-shadow:0 0 15px #00f3ff}
-.btn-gold{background:linear-gradient(135deg,rgba(255,165,0,.35),rgba(255,215,0,.65));border-color:#ffd700;color:#fff;text-shadow:0 0 6px #ff9900}
-.btn-gold:hover{background:#ffd700;color:#020617;box-shadow:0 0 15px #ffd700}
-.btn-purp{background:linear-gradient(135deg,rgba(176,0,255,.35),rgba(255,0,119,.6));border-color:#ff0077;color:#fff}
-.btn-mic{background:rgba(10,20,45,.85);border:1px solid #00f3ff;color:#fff;padding:6px 12px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);font-size:11px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:5px}
+.pill{background:rgba(4,12,28,.58);border:1px solid rgba(0,243,255,.4);box-shadow:0 0 12px rgba(0,243,255,.12),inset 0 0 8px rgba(0,243,255,.05);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);padding:5px 13px;pointer-events:auto;backdrop-filter:blur(10px);font-size:12px;display:flex;align-items:center;gap:8px}
+.btn{background:rgba(0,243,255,.1);border:1px solid rgba(0,243,255,.7);color:#e0f7ff;text-shadow:0 0 8px rgba(0,243,255,.8);font-weight:bold;padding:8px 14px;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);cursor:pointer;font-size:12px;letter-spacing:.6px;transition:.16s;backdrop-filter:blur(6px)}
+.btn:hover,.btn:active{background:rgba(0,243,255,.85);color:#020617;box-shadow:0 0 16px #00f3ff}
+.btn-gold{background:rgba(255,180,0,.16);border-color:rgba(255,215,0,.8);color:#fff8dc;text-shadow:0 0 8px #ff9900}
+.btn-gold:hover{background:#ffd700;color:#020617;box-shadow:0 0 16px #ffd700}
+.btn-purp{background:rgba(176,0,255,.22);border-color:rgba(255,0,119,.75);color:#fff}
+.btn-mic{background:rgba(10,20,45,.75);border:1px solid rgba(0,243,255,.65);color:#fff;padding:6px 12px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);font-size:11px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:5px}
 .btn-mic.active{background:linear-gradient(135deg,#00ff88,#00b4d8);color:#000;box-shadow:0 0 14px #00ff88}
-.drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(6,14,34,.95);border:1px solid #00f3ff;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:195px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
-.modal{display:none;position:fixed;inset:3%;background:rgba(4,9,24,.96);border:1px solid #00f3ff;box-shadow:0 0 30px rgba(0,243,255,.22);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:18px;z-index:35;overflow-y:auto;backdrop-filter:blur(10px)}
+.drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(5,12,30,.85);border:1px solid rgba(0,243,255,.55);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:195px;box-shadow:0 8px 25px rgba(0,0,0,.85);backdrop-filter:blur(10px)}
+.modal{display:none;position:fixed;inset:3%;background:rgba(3,9,22,.84);border:1px solid rgba(0,243,255,.55);box-shadow:0 0 35px rgba(0,243,255,.2),inset 0 0 20px rgba(0,243,255,.06);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:18px;z-index:35;overflow-y:auto;backdrop-filter:blur(12px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-top:12px}
-.card{background:linear-gradient(180deg,rgba(14,26,62,.9),rgba(6,12,30,.95));border:1px solid rgba(0,243,255,.35);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
-.price-tag{background:rgba(0,0,0,.5);border:1px solid rgba(255,215,0,.25);padding:4px;margin:6px 0;font-size:12px;color:#ffd700;font-weight:bold}
-.spec-tag{background:rgba(0,243,255,.1);border:1px solid rgba(0,243,255,.35);padding:4px;margin-top:5px;font-size:11px;color:#7df9ff}
-.ship-preview{width:100%;height:82px;background:radial-gradient(circle,rgba(0,243,255,.16),rgba(2,5,18,.92));border:1px solid rgba(0,243,255,.2);margin:6px 0;display:block}
-#joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.1);border:1px solid rgba(0,243,255,.55);box-shadow:0 0 15px rgba(0,243,255,.15);z-index:15;touch-action:none}
+.card{background:rgba(8,18,42,.62);border:1px solid rgba(0,243,255,.32);box-shadow:inset 0 0 12px rgba(0,243,255,.05);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(6px)}
+.price-tag{background:rgba(0,0,0,.45);border:1px solid rgba(255,215,0,.3);padding:4px;margin:6px 0;font-size:12px;color:#ffd700;font-weight:bold}
+.spec-tag{background:rgba(0,243,255,.08);border:1px solid rgba(0,243,255,.35);padding:4px;margin-top:5px;font-size:11px;color:#7df9ff}
+.ship-preview{width:100%;height:82px;background:radial-gradient(circle,rgba(0,243,255,.14),rgba(2,5,18,.88));border:1px solid rgba(0,243,255,.22);margin:6px 0;display:block}
+#joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.08);border:1px solid rgba(0,243,255,.55);box-shadow:0 0 15px rgba(0,243,255,.15);z-index:15;touch-action:none}
 #fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 22px rgba(255,17,85,.75);touch-action:none}
-.full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(12,24,64,.86) 0%,rgba(2,4,14,.96) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
+.full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(12,24,64,.82) 0%,rgba(2,4,14,.94) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(10px)}
 #endOverlay{display:none;z-index:40}
 </style>
 </head>
@@ -40,7 +40,7 @@ canvas{display:block;width:100vw;height:100vh}
 <div id="startMenu" class="full-screen-menu">
   <div style="font-size:13px;letter-spacing:3px;color:#00f3ff;margin-bottom:6px;font-weight:bold">EDICIÓN ESCUADRA • LLUVIA DE METEORITOS</div>
   <h1 style="font-size:38px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
-  <p style="color:#a0c4ff;font-size:14px;max-width:460px;margin-bottom:24px">Catálogo HD de 20 naves con panelado metálico, fondo espacial Parallax, chat de voz de escuadra y lluvia de meteoritos.</p>
+  <p style="color:#a0c4ff;font-size:14px;max-width:460px;margin-bottom:24px">Catálogo HD de 20 naves con siluetas únicas, brillo Bloom neón, estelas en alas, chat de voz de escuadra y lluvia de meteoritos.</p>
   <div style="display:flex;flex-direction:column;gap:11px;width:100%;max-width:295px">
     <button class="btn btn-gold" style="padding:15px;font-size:17px" onclick="enterGame()">🚀 JUGAR PARTIDA</button>
     <button class="btn" style="padding:13px;font-size:14px" onclick="openModal('modesModal')">🎮 MODALIDADES (1v1 - 21J)</button>
@@ -73,7 +73,6 @@ canvas{display:block;width:100vw;height:100vh}
     </div>
   </div>
 </div>
-
 <div id="menuDrawer" class="drawer">
   <button class="btn" onclick="openModal('modesModal')">🎮 MODALIDADES (21J)</button>
   <button class="btn btn-gold" onclick="openModal('shopModal')">🚀 CATÁLOGO Y TIENDA</button>
@@ -102,7 +101,7 @@ canvas{display:block;width:100vw;height:100vh}
 </div>
 <div id="shopModal" class="modal">
   <h2>🛸 CATÁLOGO DE NAVES Y ARMAMENTO <button class="btn" style="float:right" onclick="closeModals()">X</button></h2>
-  <div style="background:rgba(0,243,255,.08);border:1px solid rgba(0,243,255,.35);padding:10px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+  <div style="background:rgba(0,243,255,.06);border:1px solid rgba(0,243,255,.35);padding:10px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
     <span style="font-size:12px">💎 <b>RECARGA PAYPAL</b> (<span id="ppEmailView" style="color:#00f3ff">elviki29@hotmail.com</span>) <button class="btn" style="padding:3px 8px;font-size:10px" onclick="setPayPalAccount()">CAMBIAR</button></span>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="btn btn-gold" style="padding:6px 10px;font-size:11px" onclick="buyPayPal(500, 1.99)">500 💎 ($1.99)</button>
@@ -110,7 +109,7 @@ canvas{display:block;width:100vw;height:100vh}
       <button class="btn btn-gold" style="padding:6px 10px;font-size:11px" onclick="buyPayPal(5000, 12.99)">5,000 💎 ($12.99)</button>
     </div>
   </div>
-  <h3 style="margin-top:10px;color:#00f3ff">🚀 FLOTA ESTELAR (20 MODELOS METÁLICOS)</h3>
+  <h3 style="margin-top:10px;color:#00f3ff">🚀 FLOTA ESTELAR (20 SILUETAS ÚNICAS)</h3>
   <div id="shipsGrid" class="grid"></div>
   <h3 style="margin-top:18px;color:#ffd700">🔫 ARMAS Y ESCUDOS</h3>
   <div id="weaponsGrid" class="grid"></div>
@@ -129,7 +128,6 @@ function resize() {
   c.width = W * DPR; c.height = H * DPR;
 }
 addEventListener("resize", resize); resize();
-
 let PAYPAL_EMAIL = localStorage.getItem("gn_paypal_email") || "elviki29@hotmail.com";
 if (!localStorage.getItem("gn_paypal_email")) localStorage.setItem("gn_paypal_email", "elviki29@hotmail.com");
 
@@ -145,27 +143,28 @@ function save() {
   document.getElementById("gems").textContent = Math.floor(st.gems);
 }
 save();
+
 const ships = [
-  {name:"Blue Falcon",col:"#00f3ff",sec:"#0055ff",spd:540,lvl:1,price:0,shot:"single",spec:"Estándar equilibrada"},
-  {name:"Fire Stingray",col:"#ff2a55",sec:"#880022",spd:575,lvl:1,price:150,shot:"twin",spec:"Doble láser paralelo"},
-  {name:"Golden Fox",col:"#ffd700",sec:"#b8860b",spd:590,lvl:2,price:300,shot:"spread3",spec:"Triple abanico rápido"},
-  {name:"Emerald Viper",col:"#00ff88",sec:"#006633",spd:610,lvl:2,price:450,shot:"fang",spec:"Colmillos gemelos"},
+  {name:"Blue Falcon",col:"#00f3ff",sec:"#0055ff",spd:540,lvl:1,price:0,shot:"single",spec:"Interceptor alargado"},
+  {name:"Fire Stingray",col:"#ff2a55",sec:"#880022",spd:575,lvl:1,price:150,shot:"twin",spec:"Acorazado ancho doble láser"},
+  {name:"Golden Fox",col:"#ffd700",sec:"#b8860b",spd:590,lvl:2,price:300,shot:"spread3",spec:"Alas invertidas triple abanico"},
+  {name:"Emerald Viper",col:"#00ff88",sec:"#006633",spd:610,lvl:2,price:450,shot:"fang",spec:"Ala Delta colmillos gemelos"},
   {name:"Nebula Phantom",col:"#b000ff",sec:"#4b0082",spd:625,lvl:3,price:650,shot:"trident",spec:"Tridente de plasma"},
   {name:"Solar Titan",col:"#ff8800",sec:"#8b2500",spd:555,lvl:3,price:850,shot:"heavy",spec:"Cañón pesado de impacto"},
-  {name:"Arctic Wolf",col:"#7df9ff",sec:"#0284c7",spd:640,lvl:4,price:1100,shot:"star4",spec:"Cuádruple ráfaga"},
-  {name:"Crimson Hornet",col:"#ff0077",sec:"#700033",spd:655,lvl:4,price:1400,shot:"swarm",spec:"Enjambre de 5 rayos"},
-  {name:"Cobalt Interceptor",col:"#3b82f6",sec:"#1e3a8a",spd:670,lvl:5,price:1750,shot:"cross",spec:"Fuego cruzado x4"},
-  {name:"Plasma Cobra",col:"#10b981",sec:"#064e3b",spd:680,lvl:5,price:2100,shot:"plasma",spec:"Esfera de plasma"},
+  {name:"Arctic Wolf",col:"#7df9ff",sec:"#0284c7",spd:640,lvl:4,price:1100,shot:"star4",spec:"Acorazado cuádruple ráfaga"},
+  {name:"Crimson Hornet",col:"#ff0077",sec:"#700033",spd:655,lvl:4,price:1400,shot:"swarm",spec:"Alas invertidas enjambre x5"},
+  {name:"Cobalt Interceptor",col:"#3b82f6",sec:"#1e3a8a",spd:670,lvl:5,price:1750,shot:"cross",spec:"Ala Delta fuego cruzado x4"},
+  {name:"Plasma Cobra",col:"#10b981",sec:"#064e3b",spd:680,lvl:5,price:2100,shot:"plasma",spec:"Tridente esfera de plasma"},
   {name:"Omega Valkyrie",col:"#f43f5e",sec:"#881337",spd:695,lvl:6,price:2500,shot:"hellfire",spec:"Cortina infernal x5"},
-  {name:"Starlight Mirage",col:"#e879f9",sec:"#701a75",spd:710,lvl:6,price:3000,shot:"trident",spec:"Tridente hiperveloz"},
-  {name:"Thunderbolt X",col:"#facc15",sec:"#854d0e",spd:725,lvl:7,price:3600,shot:"star4",spec:"Descarga eléctrica x4"},
-  {name:"Obsidian Reaper",col:"#94a3b8",sec:"#1e293b",spd:735,lvl:7,price:4200,shot:"heavy",spec:"Proyectil perforante"},
-  {name:"Hyperion Nova",col:"#fb923c",sec:"#9a3412",spd:750,lvl:8,price:4900,shot:"nova",spec:"Explosión estelar x7"},
+  {name:"Starlight Mirage",col:"#e879f9",sec:"#701a75",spd:710,lvl:6,price:3000,shot:"trident",spec:"Acorazado tridente veloz"},
+  {name:"Thunderbolt X",col:"#facc15",sec:"#854d0e",spd:725,lvl:7,price:3600,shot:"star4",spec:"Alas invertidas descarga x4"},
+  {name:"Obsidian Reaper",col:"#94a3b8",sec:"#1e293b",spd:735,lvl:7,price:4200,shot:"heavy",spec:"Ala Delta proyectil perforante"},
+  {name:"Hyperion Nova",col:"#fb923c",sec:"#9a3412",spd:750,lvl:8,price:4900,shot:"nova",spec:"Tridente explosión estelar x7"},
   {name:"Cyber Dragon",col:"#2dd4bf",sec:"#115e59",spd:765,lvl:8,price:5600,shot:"dragon",spec:"Aliento de dragón x7"},
-  {name:"Aegis Sovereign",col:"#60a5fa",sec:"#1d4ed8",spd:775,lvl:9,price:6400,shot:"swarm",spec:"Escolta láser x5"},
-  {name:"Void Striker",col:"#c084fc",sec:"#581c87",spd:790,lvl:9,price:7300,shot:"hellfire",spec:"Furia del vacío x5"},
-  {name:"Celestial Phoenix",col:"#fde047",sec:"#ca8a04",spd:805,lvl:10,price:8500,shot:"phoenix",spec:"Alas de fénix x7"},
-  {name:"Galaxia Supreme",col:"#ffffff",sec:"#00f3ff",spd:830,lvl:12,price:10000,shot:"phoenix",spec:"Potencia máxima x7"}
+  {name:"Aegis Sovereign",col:"#60a5fa",sec:"#1d4ed8",spd:775,lvl:9,price:6400,shot:"swarm",spec:"Acorazado escolta láser x5"},
+  {name:"Void Striker",col:"#c084fc",sec:"#581c87",spd:790,lvl:9,price:7300,shot:"hellfire",spec:"Alas invertidas furia x5"},
+  {name:"Celestial Phoenix",col:"#fde047",sec:"#ca8a04",spd:805,lvl:10,price:8500,shot:"phoenix",spec:"Ala Delta fénix x7"},
+  {name:"Galaxia Supreme",col:"#ffffff",sec:"#00f3ff",spd:830,lvl:12,price:10000,shot:"phoenix",spec:"Tridente potencia máxima x7"}
 ];
 
 const shopItems = [
@@ -215,7 +214,6 @@ function openModal(id) {
   document.getElementById(id).style.display = "block";
 }
 function closeModals() { document.querySelectorAll(".modal").forEach(m => m.style.display = "none"); }
-
 let micActive = false, micLevel = 0, micStream = null, audioCtx = null;
 async function toggleSquadMic() {
   let btn = document.getElementById("micBtn");
@@ -253,57 +251,53 @@ function playSfx(f1, f2, dur) {
     o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
   } catch (e) {}
 }
+function traceShipHull(ctx, shapeId) {
+  ctx.beginPath();
+  if (shapeId === 0) {
+    // Silueta 1: Interceptor Aguja (alargado y delgado - Blue Falcon)
+    ctx.moveTo(64, 0); ctx.lineTo(16, -13); ctx.lineTo(-36, -24);
+    ctx.lineTo(-26, 0); ctx.lineTo(-36, 24); ctx.lineTo(16, 13);
+  } else if (shapeId === 1) {
+    // Silueta 2: Acorazado Pesado (ancho y robusto - Fire Stingray)
+    ctx.moveTo(46, -14); ctx.lineTo(46, 14); ctx.lineTo(10, 46);
+    ctx.lineTo(-34, 42); ctx.lineTo(-24, 0); ctx.lineTo(-34, -42); ctx.lineTo(10, -46);
+  } else if (shapeId === 2) {
+    // Silueta 3: Alas Invertidas (Golden Fox)
+    ctx.moveTo(56, 0); ctx.lineTo(-8, -16); ctx.lineTo(24, -44);
+    ctx.lineTo(-38, -30); ctx.lineTo(-24, 0); ctx.lineTo(-38, 30);
+    ctx.lineTo(24, 44); ctx.lineTo(-8, 16);
+  } else if (shapeId === 3) {
+    // Silueta 4: Ala Delta Sigilosa
+    ctx.moveTo(60, 0); ctx.lineTo(-36, -48); ctx.lineTo(-20, -14);
+    ctx.lineTo(-42, 0); ctx.lineTo(-20, 14); ctx.lineTo(-36, 48);
+  } else {
+    // Silueta 5: Tridente Estelar
+    ctx.moveTo(58, 0); ctx.lineTo(18, -14); ctx.lineTo(-9, -42); ctx.lineTo(-37, -31);
+    ctx.lineTo(-29, -13); ctx.lineTo(-37, 0); ctx.lineTo(-29, 13); ctx.lineTo(-37, 31);
+    ctx.lineTo(-9, 42); ctx.lineTo(18, 14);
+  }
+  ctx.closePath();
+}
+
 function drawShipPreview(cv, sp) {
   let x = cv.getContext("2d");
+  let shapeId = Math.max(0, ships.indexOf(sp)) % 5;
   x.clearRect(0, 0, cv.width, cv.height);
-  x.save();
-  x.translate(cv.width / 2, cv.height / 2);
-  x.scale(0.92, 0.92);
-
-  // Fuego propulsor con glow
+  x.save(); x.translate(cv.width / 2, cv.height / 2); x.scale(0.9, 0.9);
   let fg = x.createLinearGradient(-34, 0, -68, 0);
   fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.4, "#00f3ff"); fg.addColorStop(1, "transparent");
   x.fillStyle = fg;
   x.beginPath(); x.moveTo(-33, -16); x.lineTo(-68, -10); x.lineTo(-33, -4); x.fill();
   x.beginPath(); x.moveTo(-33, 4); x.lineTo(-68, 10); x.lineTo(-33, 16); x.fill();
-
-  // Cañones laterales mecánicos
-  x.fillStyle = "#64748b"; x.fillRect(2, -27, 26, 4.5); x.fillRect(2, 22.5, 26, 4.5);
-  x.fillStyle = "#ffffff"; x.fillRect(26, -27, 5, 4.5); x.fillRect(26, 22.5, 5, 4.5);
-
-  // Fuselaje con gradiente metálico y brillo
-  x.shadowBlur = 16; x.shadowColor = sp.col;
+  x.shadowBlur = 18; x.shadowColor = sp.col;
   let bg = x.createLinearGradient(0, -40, 0, 40);
   bg.addColorStop(0, sp.col); bg.addColorStop(0.28, "#cbd5e1");
   bg.addColorStop(0.5, "#eef6ff"); bg.addColorStop(0.75, "#475569"); bg.addColorStop(1, sp.sec);
-  x.fillStyle = bg;
-  x.beginPath();
-  x.moveTo(58, 0); x.lineTo(18, -14); x.lineTo(-9, -42); x.lineTo(-37, -31);
-  x.lineTo(-29, -13); x.lineTo(-37, 0); x.lineTo(-29, 13); x.lineTo(-37, 31);
-  x.lineTo(-9, 42); x.lineTo(18, 14);
-  x.closePath(); x.fill();
-  x.strokeStyle = "#fff"; x.lineWidth = 1.6; x.stroke();
-  x.shadowBlur = 0;
-
-  // Líneas de panelado mecánico y sombra interna
+  x.fillStyle = bg; traceShipHull(x, shapeId); x.fill();
+  x.strokeStyle = sp.col; x.lineWidth = 2; x.stroke(); x.shadowBlur = 0;
   x.strokeStyle = "rgba(15, 23, 42, 0.65)"; x.lineWidth = 1.2;
-  x.beginPath();
-  x.moveTo(-28, 0); x.lineTo(48, 0);
-  x.moveTo(-8, -36); x.lineTo(12, -12); x.lineTo(-26, -12);
-  x.moveTo(-8, 36); x.lineTo(12, 12); x.lineTo(-26, 12);
-  x.stroke();
-
-  // Remaches metálicos en alas
-  x.fillStyle = "rgba(255,255,255,0.75)";
-  [[-12, -24], [-12, 24], [4, -16], [4, 16]].forEach(([rx, ry]) => {
-    x.beginPath(); x.arc(rx, ry, 1.4, 0, 6.28); x.fill();
-  });
-
-  // Cabina cristalina con reflejo
-  let cg = x.createLinearGradient(2, -6, 26, 6);
-  cg.addColorStop(0, "#020617"); cg.addColorStop(0.5, "#00e5ff"); cg.addColorStop(1, "#ffffff");
-  x.fillStyle = cg; x.beginPath(); x.ellipse(14, 0, 17, 6.5, 0, 0, 6.28); x.fill();
-  x.fillStyle = sp.col; x.fillRect(60, -2, 18, 4);
+  x.beginPath(); x.moveTo(-28, 0); x.lineTo(44, 0); x.stroke();
+  x.fillStyle = "#00e5ff"; x.beginPath(); x.ellipse(14, 0, 16, 6, 0, 0, 6.28); x.fill();
   x.restore();
 }
 function renderShop() {
@@ -346,10 +340,10 @@ function buyItem(id) {
   }
   save(); renderShop();
 }
-let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,kills:0,squad:0,dead:false};
+let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,flash:0,kills:0,squad:0,dead:false};
 let world = {players:{},bullets:[],boxes:[],heals:[],rocks:[],zone:2300};
 let parts = [], trails = [], ripples = [], shockwaves = [], meteors = [], craters = [];
-let cam = {x:0,y:0}, shakeTime = 0, shakeMag = 0, inMenu = true, matchEnded = false, currentMode = "21", timeLeft = 900, ws = null;
+let cam = {x:0,y:0}, shakeTime = 0, shakeMag = 0, inMenu = true, matchEnded = false, currentMode = "21", timeLeft = 900;
 
 function getMaxShd() { return st.shieldLvl === 3 ? 240 : (st.shieldLvl === 2 ? 120 : 60); }
 function areAllies(s1, s2) { return s1 > 0 && s2 > 0 && s1 === s2; }
@@ -376,9 +370,7 @@ const stars = Array.from({length:300}, (_, i) => ({
 }));
 
 function drawParallaxBackground(tNow) {
-  ctx.fillStyle = "#02010a";
-  ctx.fillRect(0, 0, W, H);
-  // Capa 1: Nebulosas lejanas
+  ctx.fillStyle = "#02010a"; ctx.fillRect(0, 0, W, H);
   spaceParallax.nebulas.forEach(n => {
     let px = ((n.x - cam.x * n.par) % (W + n.r * 2) + (W + n.r * 2)) % (W + n.r * 2) - n.r;
     let py = ((n.y - cam.y * n.par) % (H + n.r * 2) + (H + n.r * 2)) % (H + n.r * 2) - n.r;
@@ -386,7 +378,6 @@ function drawParallaxBackground(tNow) {
     g.addColorStop(0, n.c1); g.addColorStop(1, n.c2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   });
-  // Capa 2: Planetas lejanos con anillos y atmósfera
   spaceParallax.planets.forEach(p => {
     let px = ((p.x - cam.x * p.par) % (W + 460) + (W + 460)) % (W + 460) - 230;
     let py = ((p.y - cam.y * p.par) % (H + 460) + (H + 460)) % (H + 460) - 230;
@@ -400,7 +391,6 @@ function drawParallaxBackground(tNow) {
     }
     ctx.restore();
   });
-  // Capa 3: Estrellas multicapa con parpadeo
   stars.forEach(stItem => {
     let sx = ((stItem.x - cam.x * stItem.par) % W + W) % W;
     let sy = ((stItem.y - cam.y * stItem.par) % H + H) % H;
@@ -435,20 +425,16 @@ function getTerrainAt(x, y) {
   return "space";
 }
 
-function emitTerrainTrail(x, y, ang, spd) {
+function emitTerrainTrail(x, y, ang) {
   let t = getTerrainAt(x, y);
-  if (t === "water" && Math.random() < 0.45) {
-    ripples.push({x, y, r:16, life:0.8});
-  } else if (t === "sand" && Math.random() < 0.5) {
-    parts.push({x:x-Math.cos(ang)*42,y:y-Math.sin(ang)*42,vx:(Math.random()-0.5)*55,vy:(Math.random()-0.5)*55,life:0.38,col:"#f4c07a",sz:8});
-  } else if (t === "grass" && Math.random() < 0.4) {
-    parts.push({x:x-Math.cos(ang)*42,y:y-Math.sin(ang)*42,vx:(Math.random()-0.5)*50,vy:(Math.random()-0.5)*50,life:0.32,col:"#4ade80",sz:6});
-  }
+  if (t === "water" && Math.random() < 0.45) ripples.push({x, y, r:16, life:0.8});
+  else if (t === "sand" && Math.random() < 0.5) parts.push({x:x-Math.cos(ang)*42,y:y-Math.sin(ang)*42,vx:(Math.random()-0.5)*55,vy:(Math.random()-0.5)*55,life:0.38,col:"#f4c07a",sz:8});
+  else if (t === "grass" && Math.random() < 0.4) parts.push({x:x-Math.cos(ang)*42,y:y-Math.sin(ang)*42,vx:(Math.random()-0.5)*50,vy:(Math.random()-0.5)*50,life:0.32,col:"#4ade80",sz:6});
 }
 function boom(x, y, col, n) {
   if (n >= 35) {
     shockwaves.push({x, y, r:14, maxR:230, life:0.48, col});
-    if (Math.hypot(x - cam.x, y - cam.y) < 1300) { shakeTime = 0.28; shakeMag = 13; }
+    if (Math.hypot(x - cam.x, y - cam.y) < 1300) { shakeTime = 0.28; shakeMag = 14; }
   } else if (n >= 10) {
     shockwaves.push({x, y, r:8, maxR:65, life:0.25, col});
   }
@@ -474,16 +460,10 @@ function spawnWorldEntities() {
       let va = (j / 10) * 6.28, vr = r * (0.82 + Math.sin(j * 2.7 + i) * 0.16);
       return {x:Math.cos(va)*vr, y:Math.sin(va)*vr};
     });
-    world.rocks.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d, r, pts, rot:Math.random()*6.28});
+    world.rocks.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d, r, pts});
   }
-  for (let i = 0; i < 18; i++) {
-    let a = Math.random() * 6.28, d = 250 + Math.random() * 1750;
-    world.boxes.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d});
-  }
-  for (let i = 0; i < 12; i++) {
-    let a = Math.random() * 6.28, d = 250 + Math.random() * 1750;
-    world.heals.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d});
-  }
+  for (let i = 0; i < 18; i++) { let a = Math.random() * 6.28, d = 250 + Math.random() * 1750; world.boxes.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d}); }
+  for (let i = 0; i < 12; i++) { let a = Math.random() * 6.28, d = 250 + Math.random() * 1750; world.heals.push({id:i, x:Math.cos(a)*d, y:Math.sin(a)*d}); }
 }
 
 function resolveRockCollision(ent, bodyRad) {
@@ -502,7 +482,7 @@ function setupMatch(mode) {
   document.getElementById("endOverlay").style.display = "none";
   world.players = {}; world.bullets = []; parts = []; trails = []; ripples = []; shockwaves = []; meteors = []; craters = [];
   world.zone = 2300;
-  me.maxHp = 250; me.hp = 250; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0; me.kills = 0; me.dead = false;
+  me.maxHp = 250; me.hp = 250; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0; me.flash = 0; me.kills = 0; me.dead = false;
   document.getElementById("kills").textContent = "0";
 
   let isFFA = (mode === "1v1" || mode === "4" || mode === "6");
@@ -528,7 +508,7 @@ function setupMatch(mode) {
     world.players["bot_" + i] = {
       id: "bot_" + i, name: shuffledNames[i % shuffledNames.length],
       x: bx, y: by, vx: 0, vy: 0, angle: Math.atan2(-by, -bx), turnRate: 0,
-      hp: 250, maxHp: 250, shd: 60, maxShd: 60, shdHit: 0,
+      hp: 250, maxHp: 250, shd: 60, maxShd: 60, shdHit: 0, flash: 0,
       ship: Math.floor(Math.random() * ships.length), squad: sq,
       dodgeDir: Math.random() > 0.5 ? 1 : -1, ls: 0
     };
@@ -644,20 +624,16 @@ function shoot() {
   shockwaves.push({x:me.x+Math.cos(me.angle)*70, y:me.y+Math.sin(me.angle)*70, r:5, maxR:42, life:0.14, col:sp.col});
   fireShipPattern(me.x, me.y, me.angle, sp, me.id, me.squad, st.weapon);
 }
-function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly, talking) {
+function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly, talking, isFlash) {
   const SHIP_SCALE = 1.95;
+  let shapeId = Math.max(0, ships.indexOf(sp)) % 5;
   ctx.save();
   ctx.translate(x, y);
 
-  // Sombra proyectada en el planeta
   ctx.save();
-  ctx.translate(28, 32);
-  ctx.rotate(ang);
-  ctx.scale(SHIP_SCALE, SHIP_SCALE);
+  ctx.translate(28, 32); ctx.rotate(ang); ctx.scale(SHIP_SCALE, SHIP_SCALE);
   ctx.fillStyle = "rgba(0, 0, 0, 0.62)";
-  ctx.beginPath();
-  ctx.moveTo(58, 0); ctx.lineTo(-10, -42); ctx.lineTo(-38, 0); ctx.lineTo(-10, 42);
-  ctx.closePath(); ctx.fill();
+  traceShipHull(ctx, shapeId); ctx.fill();
   ctx.restore();
 
   ctx.save();
@@ -666,50 +642,47 @@ function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turn
   ctx.scale(SHIP_SCALE, SHIP_SCALE * (1 - Math.abs(bank) * 0.72));
   ctx.transform(1, bank * 0.35, 0, 1, 0, 0);
 
-  // Propulsores de plasma dinámicos con glow
-  let flame = 38 + Math.random() * 24;
+  ctx.shadowBlur = 22; ctx.shadowColor = sp.col;
+  let flame = 40 + Math.random() * 26;
   let fg = ctx.createLinearGradient(-34, 0, -34 - flame, 0);
-  fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.25, "#00f3ff");
-  fg.addColorStop(0.65, sp.col); fg.addColorStop(1, "transparent");
+  fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.28, "#00f3ff");
+  fg.addColorStop(0.68, sp.col); fg.addColorStop(1, "transparent");
   ctx.fillStyle = fg;
   ctx.beginPath(); ctx.moveTo(-33, -18); ctx.lineTo(-33 - flame, -11); ctx.lineTo(-33, -4); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-33, 4); ctx.lineTo(-33 - flame, 11); ctx.lineTo(-33, 18); ctx.fill();
 
-  // Cañones y detalles mecánicos externos
   ctx.fillStyle = "#64748b"; ctx.fillRect(2, -27, 26, 4.5); ctx.fillRect(2, 22.5, 26, 4.5);
-  ctx.fillStyle = "#1b263b"; ctx.fillRect(10, -27.5, 6, 5.5); ctx.fillRect(10, 22, 6, 5.5);
   ctx.fillStyle = "#ffffff"; ctx.fillRect(26, -27, 5, 4.5); ctx.fillRect(26, 22.5, 5, 4.5);
 
-  // Fuselaje con textura metálica y brillo Bloom
-  ctx.shadowBlur = 26; ctx.shadowColor = sp.col;
-  let bodyGrd = ctx.createLinearGradient(0, -44, 0, 44);
-  bodyGrd.addColorStop(0, sp.col); bodyGrd.addColorStop(0.24, "#94a3b8");
-  bodyGrd.addColorStop(0.5, "#f8fafc"); bodyGrd.addColorStop(0.76, "#334155"); bodyGrd.addColorStop(1, sp.sec);
-  ctx.fillStyle = bodyGrd;
-  ctx.beginPath();
-  ctx.moveTo(58, 0); ctx.lineTo(18, -14); ctx.lineTo(-9, -42); ctx.lineTo(-37, -31);
-  ctx.lineTo(-29, -13); ctx.lineTo(-37, 0); ctx.lineTo(-29, 13); ctx.lineTo(-37, 31);
-  ctx.lineTo(-9, 42); ctx.lineTo(18, 14);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.shadowBlur = isFlash ? 38 : 28;
+  ctx.shadowColor = isFlash ? "#ffffff" : sp.col;
+  if (isFlash) {
+    ctx.fillStyle = "#ffffff";
+  } else {
+    let bodyGrd = ctx.createLinearGradient(0, -44, 0, 44);
+    bodyGrd.addColorStop(0, sp.col); bodyGrd.addColorStop(0.24, "#94a3b8");
+    bodyGrd.addColorStop(0.5, "#f8fafc"); bodyGrd.addColorStop(0.76, "#334155"); bodyGrd.addColorStop(1, sp.sec);
+    ctx.fillStyle = bodyGrd;
+  }
+  traceShipHull(ctx, shapeId);
+  ctx.fill();
+  ctx.strokeStyle = isFlash ? "#ffffff" : sp.col;
+  ctx.lineWidth = 2.2; ctx.stroke();
   ctx.shadowBlur = 0;
 
-  // Líneas de panelado mecánico y sombras internas
   ctx.strokeStyle = "rgba(15, 23, 42, 0.65)"; ctx.lineWidth = 1.3;
   ctx.beginPath();
-  ctx.moveTo(-28, 0); ctx.lineTo(48, 0);
-  ctx.moveTo(-8, -36); ctx.lineTo(12, -12); ctx.lineTo(-26, -12);
-  ctx.moveTo(-8, 36); ctx.lineTo(12, 12); ctx.lineTo(-26, 12);
+  ctx.moveTo(-28, 0); ctx.lineTo(46, 0);
+  ctx.moveTo(-8, -32); ctx.lineTo(12, -12); ctx.lineTo(-26, -12);
+  ctx.moveTo(-8, 32); ctx.lineTo(12, 12); ctx.lineTo(-26, 12);
   ctx.stroke();
 
-  // Cabina cristalina con luz especular
   let cabGrd = ctx.createLinearGradient(2, -6, 26, 6);
   cabGrd.addColorStop(0, "#020617"); cabGrd.addColorStop(0.5, "#00e5ff"); cabGrd.addColorStop(1, "#ffffff");
-  ctx.fillStyle = cabGrd; ctx.beginPath(); ctx.ellipse(14, 0, 17, 6.5, 0, 0, 6.28); ctx.fill();
-  ctx.fillStyle = sp.col; ctx.fillRect(62, -2, 20, 4);
+  ctx.fillStyle = isFlash ? "#ffffff" : cabGrd;
+  ctx.beginPath(); ctx.ellipse(14, 0, 17, 6.5, 0, 0, 6.28); ctx.fill();
   ctx.restore();
 
-  // Burbuja de Escudo
   if (shd > 0) {
     ctx.strokeStyle = shdHit > 0 ? `rgba(255,255,255,${0.4 + shdHit * 0.6})` : "rgba(0,243,255,0.38)";
     ctx.lineWidth = shdHit > 0 ? 4.5 : 2.2;
@@ -730,46 +703,51 @@ function drawShipLabelsClean(camZoom) {
   for (let k in world.players) {
     let p = world.players[k];
     if (!p) continue;
+    let ally = areAllies(me.squad, p.squad);
+    // Aliados solo muestran etiqueta si han recibido daño; enemigos siempre
+    if (ally && p.hp >= (p.maxHp || 250)) continue;
     labels.push({
       x: W / 2 + (p.x - cam.x) * camZoom,
-      y: H / 2 + (p.y - cam.y) * camZoom - 76 * camZoom,
+      y: H / 2 + (p.y - cam.y) * camZoom - 72 * camZoom,
       name: p.name, hp: p.hp, maxHp: p.maxHp || 250, shd: p.shd || 0, maxShd: p.maxShd || 60,
-      isAlly: areAllies(me.squad, p.squad), isMe: false, talking: false
+      isAlly: ally, isMe: false, talking: false
     });
   }
 
-  // Resolver superposición apilando etiquetas cercanas verticalmente
   labels.sort((a, b) => a.y - b.y);
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) {
-      if (Math.abs(labels[i].x - labels[j].x) < 88 && Math.abs(labels[i].y - labels[j].y) < 28) {
-        labels[j].y = labels[i].y - 28;
+      if (Math.abs(labels[i].x - labels[j].x) < 76 && Math.abs(labels[i].y - labels[j].y) < 22) {
+        labels[j].y = labels[i].y - 22;
       }
     }
   }
 
   labels.forEach(lb => {
-    let bw = lb.isMe ? 78 : 68;
+    let compactAlly = lb.isAlly && !lb.isMe;
+    let bw = lb.isMe ? 76 : compactAlly ? 44 : 64;
+    let bh = compactAlly ? 3.5 : 5;
     ctx.save();
-    ctx.font = "bold 11px 'Segoe UI',monospace"; ctx.textAlign = "center";
+    ctx.font = compactAlly ? "bold 9px 'Segoe UI',monospace" : "bold 11px 'Segoe UI',monospace";
+    ctx.textAlign = "center";
     if (lb.talking) {
-      ctx.fillStyle = "#00ff88"; ctx.fillText("🎙️ ESCUADRA", lb.x, lb.y - 20);
+      ctx.fillStyle = "#00ff88"; ctx.fillText("🎙️ ESCUADRA", lb.x, lb.y - 18);
     }
-    ctx.fillStyle = "rgba(4, 10, 26, 0.78)";
-    ctx.fillRect(lb.x - bw / 2 - 4, lb.y - 14, bw + 8, 13);
+    if (!compactAlly) {
+      ctx.fillStyle = "rgba(4, 10, 26, 0.72)";
+      ctx.fillRect(lb.x - bw / 2 - 4, lb.y - 13, bw + 8, 12);
+    }
     ctx.fillStyle = lb.isAlly ? "#00ff88" : "#ff6b8b";
-    ctx.fillText(lb.name, lb.x, lb.y - 4);
+    ctx.fillText(lb.name, lb.x, lb.y - 3);
 
-    // Barra de vida estilizada
     let hpPct = Math.max(0, Math.min(1, lb.hp / lb.maxHp));
-    ctx.fillStyle = "rgba(0,0,0,0.85)"; ctx.fillRect(lb.x - bw / 2, lb.y + 1, bw, 5);
+    ctx.fillStyle = "rgba(0,0,0,0.75)"; ctx.fillRect(lb.x - bw / 2, lb.y + 1, bw, bh);
     ctx.fillStyle = hpPct > 0.5 ? "#00ff88" : hpPct > 0.25 ? "#ffd700" : "#ff2a55";
-    ctx.fillRect(lb.x - bw / 2, lb.y + 1, bw * hpPct, 5);
+    ctx.fillRect(lb.x - bw / 2, lb.y + 1, bw * hpPct, bh);
 
-    // Barra de escudo
-    if (lb.maxShd > 0 && lb.shd > 0) {
+    if (!compactAlly && lb.maxShd > 0 && lb.shd > 0) {
       let shPct = Math.max(0, Math.min(1, lb.shd / lb.maxShd));
-      ctx.fillStyle = "#00f3ff"; ctx.fillRect(lb.x - bw / 2, lb.y + 7, bw * shPct, 3);
+      ctx.fillStyle = "#00f3ff"; ctx.fillRect(lb.x - bw / 2, lb.y + 7, bw * shPct, 2.5);
     }
     ctx.restore();
   });
@@ -781,6 +759,7 @@ function loop(now) {
 
   if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
   if (me.shdHit > 0) me.shdHit = Math.max(0, me.shdHit - dt * 4);
+  if (me.flash > 0) me.flash = Math.max(0, me.flash - dt);
 
   if (!inMenu && !me.dead && !matchEnded) {
     let sp = ships[st.ship];
@@ -798,19 +777,20 @@ function loop(now) {
       me.vy = (my / Math.max(1, mag)) * sp.spd;
       me.x += me.vx * dt; me.y += me.vy * dt;
       trails.push({x:me.x-Math.cos(me.angle)*54, y:me.y-Math.sin(me.angle)*54, col:sp.col, life:0.26, sz:11});
-      emitTerrainTrail(me.x, me.y, me.angle, sp.spd);
+      // Estelas en puntas de alas (Trail Renderer)
+      let wAng = me.angle + 1.57;
+      trails.push({x:me.x - Math.cos(me.angle)*22 + Math.cos(wAng)*66, y:me.y - Math.sin(me.angle)*22 + Math.sin(wAng)*66, col:sp.col, life:0.24, sz:4.5});
+      trails.push({x:me.x - Math.cos(me.angle)*22 - Math.cos(wAng)*66, y:me.y - Math.sin(me.angle)*22 - Math.sin(wAng)*66, col:sp.col, life:0.24, sz:4.5});
+      emitTerrainTrail(me.x, me.y, me.angle);
     } else { me.vx = 0; me.vy = 0; }
-
     resolveRockCollision(me, 62);
-    let distCenter = Math.hypot(me.x, me.y);
-    if (distCenter > world.zone) {
+    if (Math.hypot(me.x, me.y) > world.zone) {
       me.hp = Math.max(0, me.hp - 18 * dt);
       if (me.hp <= 0) { me.dead = true; boom(me.x, me.y, "#ff4400", 50); checkMatchOutcome(); }
     }
     if (me.shd < me.maxShd) me.shd = Math.min(me.maxShd, me.shd + 4 * dt);
     if (isFiringHold) shoot();
 
-    // Recoger cajas de gemas y botiquines
     for (let i = world.boxes.length - 1; i >= 0; i--) {
       if (Math.hypot(me.x - world.boxes[i].x, me.y - world.boxes[i].y) < 82) {
         st.gems += 25; save(); boom(world.boxes[i].x, world.boxes[i].y, "#ffd700", 14);
@@ -837,6 +817,8 @@ function loop(now) {
     let p = world.players[k];
     if (!p) return;
     if (p.shdHit > 0) p.shdHit = Math.max(0, p.shdHit - dt * 4);
+    if (p.flash > 0) p.flash = Math.max(0, p.flash - dt);
+
     let nearEdge = Math.hypot(p.x, p.y) > botBoundary * 0.88;
     let nearest = null, minD = 2600;
     if (!inMenu && !me.dead && !areAllies(p.squad, me.squad)) {
@@ -861,10 +843,12 @@ function loop(now) {
     }
     resolveRockCollision(p, 62);
     p.turnRate = (p.turnRate || 0) * 0.85 + (p.angle - prevBotAng) * 5;
-    trails.push({x:p.x-Math.cos(p.angle)*54, y:p.y-Math.sin(p.angle)*54, col:ships[p.ship % ships.length].col, life:0.24, sz:10});
-    emitTerrainTrail(p.x, p.y, p.angle, 410);
+    let bCol = ships[p.ship % ships.length].col, bwAng = p.angle + 1.57;
+    trails.push({x:p.x-Math.cos(p.angle)*54, y:p.y-Math.sin(p.angle)*54, col:bCol, life:0.24, sz:10});
+    trails.push({x:p.x - Math.cos(p.angle)*22 + Math.cos(bwAng)*66, y:p.y - Math.sin(p.angle)*22 + Math.sin(bwAng)*66, col:bCol, life:0.22, sz:4});
+    trails.push({x:p.x - Math.cos(p.angle)*22 - Math.cos(bwAng)*66, y:p.y - Math.sin(p.angle)*22 - Math.sin(bwAng)*66, col:bCol, life:0.22, sz:4});
+    emitTerrainTrail(p.x, p.y, p.angle);
   });
-
   for (let i = meteors.length - 1; i >= 0; i--) {
     let m = meteors[i]; m.timer -= dt;
     let prog = 1 - Math.max(0, m.timer / m.maxT);
@@ -874,13 +858,14 @@ function loop(now) {
       playSfx(140, 35, 0.35); boom(m.tx, m.ty, "#ff5500", 38);
       craters.push({x:m.tx, y:m.ty, r:m.r * 0.65, life:14});
       if (!me.dead && Math.hypot(me.x - m.tx, me.y - m.ty) < m.r + 50) {
+        me.flash = 0.05; shakeTime = 0.22; shakeMag = 10;
         if (me.shd > 0) { me.shd = Math.max(0, me.shd - 45); me.shdHit = 1; } else me.hp = Math.max(0, me.hp - 45);
         if (me.hp <= 0) { me.dead = true; checkMatchOutcome(); }
       }
       for (let k in world.players) {
         let p = world.players[k];
         if (p && Math.hypot(p.x - m.tx, p.y - m.ty) < m.r + 50) {
-          p.hp -= 55; if (p.hp <= 0) { delete world.players[k]; checkMatchOutcome(); }
+          p.flash = 0.05; p.hp -= 55; if (p.hp <= 0) { delete world.players[k]; checkMatchOutcome(); }
         }
       }
       meteors.splice(i, 1);
@@ -894,7 +879,8 @@ function loop(now) {
     if (hit) boom(b.x, b.y, "#ffaa44", 7);
     if (!hit && !inMenu && !me.dead && b.owner !== me.id && !areAllies(b.squad, me.squad) && Math.hypot(me.x - b.x, me.y - b.y) < 68 + b.rad) {
       boom(b.x, b.y, b.col, 12);
-      if (me.shd > 0) { me.shd = Math.max(0, me.shd - b.dmg); me.shdHit = 1; } else { me.hp = Math.max(0, me.hp - b.dmg); shakeTime = 0.14; shakeMag = 6; }
+      me.flash = 0.05; shakeTime = 0.16; shakeMag = 7;
+      if (me.shd > 0) { me.shd = Math.max(0, me.shd - b.dmg); me.shdHit = 1; } else me.hp = Math.max(0, me.hp - b.dmg);
       if (me.hp <= 0) { me.dead = true; boom(me.x, me.y, "#ff4400", 50); checkMatchOutcome(); }
       hit = true;
     }
@@ -903,10 +889,15 @@ function loop(now) {
         let p = world.players[k];
         if (p && k !== b.owner && !areAllies(b.squad, p.squad) && Math.hypot(p.x - b.x, p.y - b.y) < 68 + b.rad) {
           boom(b.x, b.y, ships[p.ship % ships.length].col, 14);
+          p.flash = 0.05;
           if ((p.shd || 0) > 0) { p.shd = Math.max(0, p.shd - b.dmg); p.shdHit = 1; } else p.hp -= b.dmg;
           if (p.hp <= 0) {
             boom(p.x, p.y, "#ffaa00", 50);
-            if (b.owner === me.id) { me.kills++; document.getElementById("kills").textContent = me.kills; st.gems += 35; st.xp += 35; if (st.xp >= 100) { st.lvl++; st.xp = 0; } save(); }
+            if (b.owner === me.id) {
+              shakeTime = 0.25; shakeMag = 12;
+              me.kills++; document.getElementById("kills").textContent = me.kills;
+              st.gems += 35; st.xp += 35; if (st.xp >= 100) { st.lvl++; st.xp = 0; } save();
+            }
             delete world.players[k]; checkMatchOutcome();
           }
           hit = true; break;
@@ -929,14 +920,12 @@ function loop(now) {
   let sy = shakeTime > 0 ? (Math.random() - 0.5) * shakeMag : 0;
   ctx.save(); ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(CAM_ZOOM, CAM_ZOOM); ctx.translate(-cam.x, -cam.y);
 
-  // Terreno planetario
   terrainZones.sand.forEach(s => { ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.fillStyle = "rgba(217,155,78,0.28)"; ctx.beginPath(); ctx.ellipse(0, 0, s.rx, s.ry, 0, 0, 6.28); ctx.fill(); ctx.restore(); });
   terrainZones.grass.forEach(g => { ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.rot); ctx.fillStyle = "rgba(34,197,94,0.22)"; ctx.beginPath(); ctx.ellipse(0, 0, g.rx, g.ry, 0, 0, 6.28); ctx.fill(); ctx.restore(); });
   terrainZones.water.forEach(w => { ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(w.rot); ctx.fillStyle = "rgba(14,165,233,0.35)"; ctx.beginPath(); ctx.ellipse(0, 0, w.rx, w.ry, 0, 0, 6.28); ctx.fill(); ctx.restore(); });
   ripples.forEach(rp => { ctx.strokeStyle = `rgba(186,230,253,${rp.life})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.28); ctx.stroke(); });
   craters.forEach(cr => { ctx.fillStyle = `rgba(15,23,42,${Math.min(0.6, cr.life * 0.1)})`; ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, 6.28); ctx.fill(); });
 
-  // Rocas volcánicas y cajas
   world.rocks.forEach(rk => {
     ctx.save(); ctx.translate(rk.x, rk.y); ctx.fillStyle = "#292524"; ctx.strokeStyle = "#ea580c"; ctx.lineWidth = 3;
     ctx.beginPath(); rk.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
@@ -944,14 +933,13 @@ function loop(now) {
   world.boxes.forEach(b => { ctx.fillStyle = "#ffd700"; ctx.fillRect(b.x - 14, b.y - 14, 28, 28); });
   world.heals.forEach(h => { ctx.fillStyle = "#00ff88"; ctx.beginPath(); ctx.arc(h.x, h.y, 16, 0, 6.28); ctx.fill(); });
 
-  // VFX con mezcla aditiva (Glow / Bloom)
   ctx.save(); ctx.globalCompositeOperation = "lighter";
   trails.forEach(tr => { ctx.globalAlpha = tr.life * 2.5; ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.sz, 0, 6.28); ctx.fill(); });
   parts.forEach(pt => { ctx.globalAlpha = Math.max(0, pt.life * 2); ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz, 0, 6.28); ctx.fill(); });
   shockwaves.forEach(sw => { ctx.globalAlpha = Math.max(0, sw.life * 2.2); ctx.strokeStyle = sw.col; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, 6.28); ctx.stroke(); });
   world.bullets.forEach(b => {
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.angle); ctx.globalAlpha = 1;
-    ctx.shadowBlur = 20; ctx.shadowColor = b.col;
+    ctx.shadowBlur = 22; ctx.shadowColor = b.col;
     ctx.fillStyle = b.col; ctx.beginPath(); ctx.ellipse(0, 0, b.rad * 4.4, b.rad * 1.45, 0, 0, 6.28); ctx.fill();
     ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(0, 0, b.rad * 2.7, b.rad * 0.78, 0, 0, 6.28); ctx.fill();
     ctx.restore();
@@ -964,17 +952,15 @@ function loop(now) {
     ctx.fillStyle = "#ff9e00"; ctx.beginPath(); ctx.arc(m.x, m.y, 24, 0, 6.28); ctx.fill();
   });
 
-  // Naves en combate
   for (let k in world.players) {
     let p = world.players[k];
-    if (p) drawShip(p.x, p.y, p.angle, ships[p.ship % ships.length], p.name, false, p.hp, p.maxHp, p.shd, p.maxShd, p.shdHit, p.turnRate, areAllies(me.squad, p.squad), false);
+    if (p) drawShip(p.x, p.y, p.angle, ships[p.ship % ships.length], p.name, false, p.hp, p.maxHp, p.shd, p.maxShd, p.shdHit, p.turnRate, areAllies(me.squad, p.squad), false, (p.flash || 0) > 0);
   }
-  if (!inMenu && !me.dead) drawShip(me.x, me.y, me.angle, ships[st.ship], "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true, micActive && micLevel > 10);
+  if (!inMenu && !me.dead) drawShip(me.x, me.y, me.angle, ships[st.ship], "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true, micActive && micLevel > 10, (me.flash || 0) > 0);
   ctx.restore();
 
   drawShipLabelsClean(CAM_ZOOM);
 
-  // Minimapa Radar
   if (!inMenu) {
     let mR = W < 600 ? 44 : 54, mx = W - mR - 14, my = 56 + mR, scale = mR / 2400;
     ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mR, 0, 6.28);
