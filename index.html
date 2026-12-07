@@ -131,10 +131,13 @@ addEventListener("resize", resize); resize();
 let PAYPAL_EMAIL = localStorage.getItem("gn_paypal_email") || "elviki29@hotmail.com";
 if (!localStorage.getItem("gn_paypal_email")) localStorage.setItem("gn_paypal_email", "elviki29@hotmail.com");
 
-let st = { lvl: 1, xp: 0, gems: 500, ship: 0, unlocked:, weapon: "laser", shieldLvl: 1 };
+let st = { lvl: 1, xp: 0, gems: 500, ship: 0, unlocked: new Array(1).fill(0), weapon: "laser", shieldLvl: 1 };
 try {
   let saved = JSON.parse(localStorage.getItem("gn_save3"));
-  if (saved) st = Object.assign(st, saved);
+  if (saved) {
+    st = Object.assign(st, saved);
+    if (!Array.isArray(st.unlocked) || st.unlocked.length === 0) st.unlocked = new Array(1).fill(0);
+  }
 } catch (e) {}
 
 function save() {
@@ -500,7 +503,7 @@ function setupMatch(mode) {
   me.angle = Math.atan2(-me.y, -me.x); me.targetAng = me.angle;
   cam.x = me.x; cam.y = me.y;
 
-  let shuffledNames = [...realNames].sort(() => Math.random() - 0.5);
+  let shuffledNames = realNames.slice().sort(() => Math.random() - 0.5);
   for (let i = 0; i < totalBots; i++) {
     let slot = i + 1, sq = isFFA ? 0 : Math.floor(slot / teamSize) + 1;
     let ang = myAng + ((i + 1) / (totalBots + 1)) * 6.28;
@@ -608,8 +611,8 @@ function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
   else if (pattern === "spread3" || pattern === "trident") { addB(ang); addB(ang - 0.14); addB(ang + 0.14); }
   else if (pattern === "heavy" || pattern === "plasma") { addB(ang, 0, 1.75, 5); }
   else if (pattern === "star4" || pattern === "cross") { addB(ang - 0.08); addB(ang + 0.08); addB(ang - 0.24); addB(ang + 0.24); }
-  else if (pattern === "swarm" || pattern === "hellfire") { [-0.24,-0.12,0,0.12,0.24].forEach(o => addB(ang + o, 0, 0.75)); }
-  else if (pattern === "phoenix" || pattern === "nova" || pattern === "dragon") { [-0.28,-0.18,-0.08,0,0.08,0.18,0.28].forEach(o => addB(ang + o, 0, 0.8)); }
+  else if (pattern === "swarm" || pattern === "hellfire") { addB(ang - 0.24, 0, 0.75); addB(ang - 0.12, 0, 0.75); addB(ang, 0, 0.75); addB(ang + 0.12, 0, 0.75); addB(ang + 0.24, 0, 0.75); }
+  else if (pattern === "phoenix" || pattern === "nova" || pattern === "dragon") { addB(ang - 0.28, 0, 0.8); addB(ang - 0.18, 0, 0.8); addB(ang - 0.08, 0, 0.8); addB(ang, 0, 0.8); addB(ang + 0.08, 0, 0.8); addB(ang + 0.18, 0, 0.8); addB(ang + 0.28, 0, 0.8); }
   else { addB(ang); }
   if (wpn === "triple") { addB(ang - 0.22, 0, 0.7); addB(ang + 0.22, 0, 0.7); }
 }
@@ -704,7 +707,6 @@ function drawShipLabelsClean(camZoom) {
     let p = world.players[k];
     if (!p) continue;
     let ally = areAllies(me.squad, p.squad);
-    // Aliados solo muestran etiqueta si han recibido daño; enemigos siempre
     if (ally && p.hp >= (p.maxHp || 250)) continue;
     labels.push({
       x: W / 2 + (p.x - cam.x) * camZoom,
@@ -777,7 +779,6 @@ function loop(now) {
       me.vy = (my / Math.max(1, mag)) * sp.spd;
       me.x += me.vx * dt; me.y += me.vy * dt;
       trails.push({x:me.x-Math.cos(me.angle)*54, y:me.y-Math.sin(me.angle)*54, col:sp.col, life:0.26, sz:11});
-      // Estelas en puntas de alas (Trail Renderer)
       let wAng = me.angle + 1.57;
       trails.push({x:me.x - Math.cos(me.angle)*22 + Math.cos(wAng)*66, y:me.y - Math.sin(me.angle)*22 + Math.sin(wAng)*66, col:sp.col, life:0.24, sz:4.5});
       trails.push({x:me.x - Math.cos(me.angle)*22 - Math.cos(wAng)*66, y:me.y - Math.sin(me.angle)*22 - Math.sin(wAng)*66, col:sp.col, life:0.24, sz:4.5});
