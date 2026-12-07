@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Galaxia Nico 4.0 Pro — Hiper Realista</title>
+<title>Galaxia Nico 4.0 Pro — Escuadra & Meteoritos</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 body{background:#02010a;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
@@ -19,12 +19,15 @@ canvas{display:block;width:100vw;height:100vh}
 .btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:none;color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
 .btn-gold{background:linear-gradient(135deg,#ffd700,#ff8800);color:#000}
 .btn-purp{background:linear-gradient(135deg,#b000ff,#ff0077);color:#fff}
+.btn-mic{background:rgba(15,25,55,.9);border:1px solid #00f3ff;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-mic.active{background:linear-gradient(135deg,#00ff88,#00b4d8);color:#000;box-shadow:0 0 14px #00ff88}
 .drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(6,12,30,.96);border:1px solid #00f3ff;border-radius:14px;padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
-.modal{display:none;position:fixed;inset:4%;background:rgba(5,9,24,.97);border:2px solid #00f3ff;border-radius:16px;padding:20px;z-index:35;overflow-y:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:12px}
+.modal{display:none;position:fixed;inset:3%;background:rgba(5,9,24,.98);border:2px solid #00f3ff;border-radius:16px;padding:18px;z-index:35;overflow-y:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-top:12px}
 .card{background:linear-gradient(180deg,#101b42,#080e24);border:1px solid #2b4c7e;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
 .price-tag{background:rgba(0,0,0,.45);border-radius:6px;padding:4px;margin:6px 0;font-size:12px;color:#ffd700;font-weight:bold}
 .spec-tag{background:rgba(0,243,255,.12);border:1px solid rgba(0,243,255,.35);border-radius:6px;padding:4px;margin-top:5px;font-size:11px;color:#7df9ff}
+.ship-preview{width:100%;height:78px;background:radial-gradient(circle,rgba(0,243,255,.14),rgba(2,5,18,.9));border-radius:8px;margin:6px 0;display:block}
 #joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.12);border:2px solid rgba(0,243,255,.55);z-index:15;touch-action:none}
 #fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 20px rgba(255,17,85,.75);touch-action:none}
 .full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(12,24,64,.88) 0%,rgba(2,4,14,.96) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
@@ -33,13 +36,13 @@ canvas{display:block;width:100vw;height:100vh}
 </head>
 <body>
 <div id="startMenu" class="full-screen-menu">
-  <div style="font-size:13px;letter-spacing:3px;color:#00f3ff;margin-bottom:6px;font-weight:bold">EDICIÓN HIPER-REALISTA • IA TÁCTICA</div>
-  <h1 style="font-size:40px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
-  <p style="color:#a0c4ff;font-size:15px;max-width:460px;margin-bottom:26px">Naves gigantes en HD, cobertura tras rocas volcánicas, radar táctico y bots de combate avanzado.</p>
-  <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:290px">
+  <div style="font-size:13px;letter-spacing:3px;color:#00f3ff;margin-bottom:6px;font-weight:bold">EDICIÓN ESCUADRA • LLUVIA DE METEORITOS</div>
+  <h1 style="font-size:38px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
+  <p style="color:#a0c4ff;font-size:14px;max-width:460px;margin-bottom:24px">Catálogo HD de 20 naves, chat de voz de escuadra, arcoíris planetario, rocas de cobertura y lluvia de meteoritos.</p>
+  <div style="display:flex;flex-direction:column;gap:11px;width:100%;max-width:295px">
     <button class="btn btn-gold" style="padding:15px;font-size:18px" onclick="enterGame()">🚀 JUGAR PARTIDA</button>
     <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('modesModal')">🎮 MODALIDADES (1v1 - 21J)</button>
-    <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('shopModal')">🛸 TIENDA Y 20 NAVES</button>
+    <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('shopModal')">🛸 CATÁLOGO DE NAVES Y ARMAS</button>
     <button class="btn btn-purp" style="padding:12px;font-size:14px" onclick="installApp()">📲 INSTALAR APP ANDROID</button>
   </div>
 </div>
@@ -57,6 +60,9 @@ canvas{display:block;width:100vw;height:100vh}
       <span>💀 <b id="kills">0</b></span>
       <span>🛸 <b id="alive">21</b></span>
     </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button id="micBtn" class="btn-mic" onclick="toggleSquadMic()">🎙️ MIC ESCUADRA: OFF</button>
+    </div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
     <div class="pill">⏳ <b id="timer">15:00</b></div>
@@ -68,7 +74,7 @@ canvas{display:block;width:100vw;height:100vh}
 
 <div id="menuDrawer" class="drawer">
   <button class="btn" onclick="openModal('modesModal')">🎮 MODALIDADES (21J)</button>
-  <button class="btn btn-gold" onclick="openModal('shopModal')">🚀 TIENDA Y NAVES</button>
+  <button class="btn btn-gold" onclick="openModal('shopModal')">🚀 CATÁLOGO Y TIENDA</button>
   <button class="btn" onclick="returnToMainMenu()">🏠 MENÚ PRINCIPAL</button>
   <button class="btn btn-purp" onclick="installApp()">📲 APP ANDROID</button>
 </div>
@@ -93,16 +99,18 @@ canvas{display:block;width:100vw;height:100vh}
   </div>
 </div>
 <div id="shopModal" class="modal">
-  <h2>🚀 HANGAR F-ZERO X Y TIENDA DE EQUIPAMIENTO <button class="btn" style="float:right" onclick="closeModals()">X</button></h2>
+  <h2>🚀 CATÁLOGO DE NAVES, ARMAS Y RECARGAS <button class="btn" style="float:right" onclick="closeModals()">X</button></h2>
   <div style="margin:12px 0;padding:12px;background:#0d173a;border-radius:10px;border:1px solid #ffd700">
-    <b>💎 RECARGA DE GEMAS:</b>
-    <button class="btn btn-gold" onclick="buyPayPal(500,'2.99')">500 GEMAS — $2.99 USD</button>
-    <button class="btn btn-gold" onclick="buyPayPal(2000,'9.99')">2,000 GEMAS — $9.99 USD</button>
-    <button class="btn btn-gold" onclick="buyPayPal(10000,'29.99')">10,000 GEMAS — $29.99 USD</button>
+    <b>💎 DEPÓSITO DIRECTO PAYPAL (USD):</b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn btn-gold" onclick="buyPayPal(500,'2.99')">500 GEMAS — $2.99 USD</button>
+      <button class="btn btn-gold" onclick="buyPayPal(2000,'9.99')">2,000 GEMAS — $9.99 USD</button>
+      <button class="btn btn-gold" onclick="buyPayPal(10000,'29.99')">10,000 GEMAS — $29.99 USD</button>
+    </div>
   </div>
-  <h3>🛸 20 NAVES METÁLICAS CON DISPAROS ÚNICOS</h3>
+  <h3>🛸 CATÁLOGO DE 20 NAVES METÁLICAS HD</h3>
   <div id="shipsGrid" class="grid"></div>
-  <h3 style="margin-top:18px">🔫 ARMAS SOFISTICADAS, ESCUDOS Y TURBOS</h3>
+  <h3 style="margin-top:18px">🔫 CATÁLOGO DE ARMAS, ESCUDOS Y TURBOS</h3>
   <div id="weaponsGrid" class="grid"></div>
 </div>
 
@@ -115,15 +123,16 @@ if ("caches" in window) {
   caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
 }
 
+const PAYPAL_USER = "tu_usuario_paypal";
 const c = document.getElementById("c"), ctx = c.getContext("2d");
-let W, H, DPR = 1, CAM_ZOOM = 0.78, shakeTime = 0, shakeMag = 0;
-let shockwaves = [], trails = [];
+let W, H, DPR = 1, CAM_ZOOM = 0.70, shakeTime = 0, shakeMag = 0;
+let shockwaves = [], trails = [], meteors = [], craters = [];
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2.5);
   W = innerWidth; H = innerHeight;
   c.width = W * DPR; c.height = H * DPR;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  CAM_ZOOM = (W < 900 || "ontouchstart" in window) ? 0.62 : 0.78;
+  CAM_ZOOM = (W < 900 || "ontouchstart" in window) ? 0.54 : 0.70;
 }
 addEventListener("resize", resize);
 resize();
@@ -158,13 +167,13 @@ const ships = [
   {name:"Hyper Dragon",col:"#ff0055",sec:"#440011",lvl:260,price:38000,spd:940,shot:"dragon",spec:"Aliento Dragón Total (8 Rayos)"}
 ];
 const shopItems = [
-  {id:"laser",type:"w",name:"Potenciador Mk.I",lvl:1,price:0,desc:"Calibración estándar de nave"},
-  {id:"triple",type:"w",name:"Multiplicador +2",lvl:3,price:450,desc:"Añade 2 rayos extra a tu nave"},
-  {id:"missile",type:"w",name:"Ojiva Explosiva",lvl:7,price:1100,desc:"+20 de daño base por impacto"},
-  {id:"emp",type:"w",name:"Sobrecarga PEM",lvl:14,price:2400,desc:"Proyectiles de mayor calibre"},
-  {id:"photon",type:"w",name:"Núcleo Fotónico X",lvl:25,price:4500,desc:"Máxima velocidad y daño crítico"},
-  {id:"shd2",type:"s",name:"Escudo Reforzado Nv.2",lvl:5,price:600,desc:"Aumenta escudo máximo a 120"},
-  {id:"shd3",type:"s",name:"Escudo Titanio Nv.3",lvl:15,price:1800,desc:"Aumenta escudo máximo a 240"}
+  {id:"laser",type:"w",name:"Potenciador Mk.I",lvl:1,price:0,icon:"🔫",desc:"Calibración estándar de nave"},
+  {id:"triple",type:"w",name:"Multiplicador +2",lvl:3,price:450,icon:"🔱",desc:"Añade 2 rayos extra a tu nave"},
+  {id:"missile",type:"w",name:"Ojiva Explosiva",lvl:7,price:1100,icon:"🚀",desc:"+20 de daño base por impacto"},
+  {id:"emp",type:"w",name:"Sobrecarga PEM",lvl:14,price:2400,icon:"⚡",desc:"Proyectiles de mayor calibre"},
+  {id:"photon",type:"w",name:"Núcleo Fotónico X",lvl:25,price:4500,icon:"☄️",desc:"Máxima velocidad y daño crítico"},
+  {id:"shd2",type:"s",name:"Escudo Reforzado Nv.2",lvl:5,price:600,icon:"🛡️",desc:"Aumenta escudo máximo a 120"},
+  {id:"shd3",type:"s",name:"Escudo Titanio Nv.3",lvl:15,price:1800,icon:"💠",desc:"Aumenta escudo máximo a 240"}
 ];
 const realNames = ["Carlos_RD","SantiGamer","Valeria99","AlexPro","MateoX","Elena_Star","Diego_21","SofiPlay","Lucas_77","Camila_V","Javi_88","Andres_GT","Lucia_PR","Kevin_05","Nata_X","SebasPro","Dani_94","Majo_Star","Cris_RD","Tomy_23"];
 
@@ -183,6 +192,32 @@ function playSfx(f1, f2, dur) {
     o.start(); o.stop(actx.currentTime + dur);
   } catch (e) {}
 }
+let micStream = null, micActive = false, micLevel = 0, micAnalyser = null;
+async function toggleSquadMic() {
+  let btn = document.getElementById("micBtn");
+  if (micActive) {
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    micStream = null; micActive = false; micLevel = 0;
+    btn.classList.remove("active");
+    btn.textContent = "🎙️ MIC ESCUADRA: OFF";
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    let src = actx.createMediaStreamSource(micStream);
+    micAnalyser = actx.createAnalyser();
+    micAnalyser.fftSize = 64;
+    src.connect(micAnalyser);
+    micActive = true;
+    btn.classList.add("active");
+    btn.textContent = "🎙️ HABLANDO (ESCUADRA)";
+  } catch (err) {
+    alert("Activa el permiso de micrófono en tu navegador para hablar con tu escuadra.");
+  }
+}
+
 function toggleDrawer() {
   let d = document.getElementById("menuDrawer");
   d.style.display = d.style.display === "flex" ? "none" : "flex";
@@ -196,23 +231,62 @@ function closeModals() {
   document.getElementById("modesModal").style.display = "none";
   document.getElementById("shopModal").style.display = "none";
 }
+function drawShipPreview(cv, sp) {
+  let x = cv.getContext("2d");
+  x.clearRect(0, 0, cv.width, cv.height);
+  x.save();
+  x.translate(cv.width * 0.52, cv.height * 0.5);
+  x.scale(0.88, 0.88);
+  let fg = x.createLinearGradient(-34, 0, -68, 0);
+  fg.addColorStop(0, "#fff"); fg.addColorStop(0.4, sp.col); fg.addColorStop(1, "transparent");
+  x.fillStyle = fg;
+  x.beginPath(); x.moveTo(-33, -16); x.lineTo(-66, -10); x.lineTo(-33, -4); x.fill();
+  x.beginPath(); x.moveTo(-33, 4); x.lineTo(-66, 10); x.lineTo(-33, 16); x.fill();
+  let bg = x.createLinearGradient(0, -40, 0, 40);
+  bg.addColorStop(0, sp.col); bg.addColorStop(0.5, "#eef6ff"); bg.addColorStop(1, sp.sec);
+  x.fillStyle = bg;
+  x.beginPath();
+  x.moveTo(58, 0); x.lineTo(18, -14); x.lineTo(-9, -42); x.lineTo(-37, -31);
+  x.lineTo(-29, -13); x.lineTo(-37, 0); x.lineTo(-29, 13); x.lineTo(-37, 31);
+  x.lineTo(-9, 42); x.lineTo(18, 14);
+  x.closePath(); x.fill();
+  x.strokeStyle = "#fff"; x.lineWidth = 1.6; x.stroke();
+  x.fillStyle = "#00e5ff"; x.beginPath(); x.ellipse(14, 0, 17, 6.5, 0, 0, 6.28); x.fill();
+  x.fillStyle = sp.col; x.fillRect(64, -2, 22, 4);
+  x.restore();
+}
+
 function renderShop() {
   document.getElementById("shipsGrid").innerHTML = ships.map((s, i) => {
     let own = st.unlocked.includes(i);
-    return `<div class="card" style="border-color:${s.col}"><div><b style="color:${s.col};font-size:15px">${s.name}</b><br><small style="color:#8cf">Velocidad: ${s.spd} km/h</small><div class="spec-tag">⚡ ${s.spec}</div></div><div class="price-tag">Nivel Req: ${s.lvl} | ${s.price === 0 ? "GRATIS" : s.price + " 💎"}</div><button class="btn ${own?'':'btn-gold'}" onclick="pickShip(${i})">${own ? (st.ship === i ? "EQUIPADA" : "USAR NAVE") : "COMPRAR (" + s.price + " 💎)"}</button></div>`;
+    return `<div class="card" style="border-color:${s.col}"><div><b style="color:${s.col};font-size:15px">${s.name}</b><canvas id="prev_${i}" class="ship-preview" width="180" height="78"></canvas><small style="color:#8cf">Velocidad: ${s.spd} km/h</small><div class="spec-tag">⚡ ${s.spec}</div></div><div class="price-tag">Nivel Req: ${s.lvl} | ${s.price === 0 ? "GRATIS" : s.price + " 💎"}</div><button class="btn ${own?'':'btn-gold'}" onclick="pickShip(${i})">${own ? (st.ship === i ? "EQUIPADA" : "USAR NAVE") : "COMPRAR (" + s.price + " 💎)"}</button></div>`;
   }).join("");
+  ships.forEach((s, i) => {
+    let cv = document.getElementById("prev_" + i);
+    if (cv) drawShipPreview(cv, s);
+  });
   document.getElementById("weaponsGrid").innerHTML = shopItems.map(it => {
     let active = (it.type === "w" && st.weapon === it.id) || (it.id === "shd2" && st.shieldLvl >= 2) || (it.id === "shd3" && st.shieldLvl >= 3);
-    return `<div class="card"><div><b>${it.name}</b><br><small style="color:#aaa">${it.desc}</small></div><div class="price-tag">Nivel Req: ${it.lvl} | ${it.price === 0 ? "INCLUIDO" : it.price + " 💎"}</div><button class="btn ${active?'':'btn-gold'}" onclick="buyItem('${it.id}')">${active ? "ACTIVO / EQUIPADO" : "COMPRAR (" + it.price + " 💎)"}</button></div>`;
+    return `<div class="card"><div><div style="font-size:28px;margin:4px 0">${it.icon}</div><b>${it.name}</b><br><small style="color:#aaa">${it.desc}</small></div><div class="price-tag">Nivel Req: ${it.lvl} | ${it.price === 0 ? "INCLUIDO" : it.price + " 💎"}</div><button class="btn ${active?'':'btn-gold'}" onclick="buyItem('${it.id}')">${active ? "ACTIVO / EQUIPADO" : "COMPRAR (" + it.price + " 💎)"}</button></div>`;
   }).join("");
 }
 
+function buyPayPal(g, usd) {
+  let url = `https://paypal.com{PAYPAL_USER}/${usd}USD`;
+  window.open(url, "_blank");
+  setTimeout(() => {
+    if (confirm(`¿Confirmas que completaste el depósito de $${usd} USD en PayPal para acreditar +${g} 💎?`)) {
+      st.gems += g; save(); renderShop();
+    }
+  }, 800);
+}
 let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,kills:0,squad:0,dead:false};
 let world = {players:{},bullets:[],boxes:[],heals:[],rocks:[],zone:2300};
 let parts = [], ripples = [], cam = {x:0,y:0}, inMenu = true, matchEnded = false, currentMode = "21", timeLeft = 900, ws = null;
 
 function getMaxShd() { return st.shieldLvl === 3 ? 240 : (st.shieldLvl === 2 ? 120 : 60); }
 function areAllies(s1, s2) { return s1 > 0 && s2 > 0 && s1 === s2; }
+
 function pickShip(i) {
   let s = ships[i];
   if (st.unlocked.includes(i)) { st.ship = i; save(); renderShop(); return; }
@@ -236,11 +310,6 @@ function buyItem(id) {
     st.gems -= it.price; st.shieldLvl = 3; me.maxShd = 240; me.shd = 240;
   }
   save(); renderShop();
-}
-function buyPayPal(g, usd) {
-  if (confirm("¿Simular recarga de " + g + " gemas ($" + usd + " USD)?")) {
-    st.gems += g; save(); renderShop();
-  }
 }
 
 const stars = Array.from({length:280}, (_, i) => ({
@@ -300,6 +369,14 @@ function boom(x, y, col, n) {
   }
 }
 
+function spawnMeteor() {
+  if (inMenu || matchEnded) return;
+  let a = Math.random() * 6.28;
+  let d = Math.random() * (world.zone - 220);
+  let tx = Math.cos(a) * d, ty = Math.sin(a) * d;
+  meteors.push({tx, ty, x:tx - 650, y:ty - 850, timer:1.35, maxT:1.35, r:95});
+}
+
 function spawnWorldEntities() {
   world.boxes = []; world.heals = []; world.rocks = [];
   for (let i = 0; i < 14; i++) {
@@ -337,7 +414,7 @@ function resolveRockCollision(ent, bodyRad) {
 }
 function setupMatch(mode) {
   currentMode = mode;
-  world.players = {}; world.bullets = []; parts = []; ripples = []; shockwaves = []; trails = [];
+  world.players = {}; world.bullets = []; parts = []; ripples = []; shockwaves = []; trails = []; meteors = []; craters = [];
   world.zone = 2300; timeLeft = 900; matchEnded = false;
   me.maxHp = 250; me.hp = 250;
   me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0;
@@ -430,6 +507,7 @@ setInterval(() => {
     let s = String(timeLeft % 60).padStart(2, "0");
     document.getElementById("timer").textContent = m + ":" + s;
     if (world.zone > 550) world.zone -= 1.8;
+    if (timeLeft % 3 === 0) { spawnMeteor(); if (Math.random() < 0.6) spawnMeteor(); }
   }
 }, 1000);
 const keys = {};
@@ -493,7 +571,7 @@ function shoot() {
   fireShipPattern(me.x, me.y, me.angle, sp, me.id, me.squad, st.weapon);
   if (ws && ws.readyState === 1) ws.send(JSON.stringify({type:"shoot"}));
 }
-function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly) {
+function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly, talking) {
   const SHIP_SCALE = 1.95;
   ctx.save();
   ctx.translate(x, y);
@@ -529,18 +607,15 @@ function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turn
 
   ctx.shadowBlur = 28; ctx.shadowColor = sp.col;
   let bodyGrd = ctx.createLinearGradient(0, -44, 0, 44);
-  bodyGrd.addColorStop(0, sp.col);
-  bodyGrd.addColorStop(0.2, "#415a77");
-  bodyGrd.addColorStop(0.5, "#f0f7ff");
-  bodyGrd.addColorStop(0.8, "#1b263b");
+  bodyGrd.addColorStop(0, sp.col); bodyGrd.addColorStop(0.2, "#415a77");
+  bodyGrd.addColorStop(0.5, "#f0f7ff"); bodyGrd.addColorStop(0.8, "#1b263b");
   bodyGrd.addColorStop(1, sp.sec);
   ctx.fillStyle = bodyGrd;
   ctx.beginPath();
   ctx.moveTo(60, 0); ctx.lineTo(20, -15); ctx.lineTo(-9, -44); ctx.lineTo(-39, -33);
   ctx.lineTo(-30, -14); ctx.lineTo(-39, 0); ctx.lineTo(-30, 14); ctx.lineTo(-39, 33);
   ctx.lineTo(-9, 44); ctx.lineTo(20, 15);
-  ctx.closePath();
-  ctx.fill();
+  ctx.closePath(); ctx.fill();
   ctx.lineWidth = 2.2; ctx.strokeStyle = "rgba(255, 255, 255, 0.96)"; ctx.stroke();
   ctx.shadowBlur = 0;
 
@@ -600,6 +675,12 @@ function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turn
   }
   ctx.restore();
 
+  if (talking) {
+    ctx.fillStyle = "#00ff88";
+    ctx.font = "bold 13px 'Segoe UI',sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("🎙️ ESCUADRA", x, y - 110);
+  }
+
   if (!isMe) {
     let hpPct = Math.max(0, Math.min(1, hp / maxHp));
     let shdPct = maxShd > 0 ? Math.max(0, Math.min(1, shd / maxShd)) : 0;
@@ -620,6 +701,12 @@ function loop(now) {
   let arenaWall = world.zone - 95;
   if (me.shdHit > 0) me.shdHit = Math.max(0, me.shdHit - dt * 4);
   if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+  if (micActive && micAnalyser) {
+    let arr = new Uint8Array(micAnalyser.frequencyBinCount);
+    micAnalyser.getByteFrequencyData(arr);
+    micLevel = arr.reduce((a, b) => a + b, 0) / arr.length;
+  }
 
   if (!inMenu && !me.dead && !matchEnded) {
     if (isFiringHold) shoot();
@@ -775,6 +862,39 @@ function loop(now) {
     trails.push({x:p.x-Math.cos(p.angle)*54, y:p.y-Math.sin(p.angle)*54, col:ships[p.ship % ships.length].col, life:0.24, sz:10});
     emitTerrainTrail(p.x, p.y, p.angle, 410);
   });
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    let m = meteors[i];
+    m.timer -= dt;
+    let prog = 1 - Math.max(0, m.timer / m.maxT);
+    m.x = (m.tx - 650) + 650 * prog;
+    m.y = (m.ty - 850) + 850 * prog;
+    if (Math.random() < 0.7) {
+      parts.push({x:m.x, y:m.y, vx:(Math.random()-0.5)*70, vy:(Math.random()-0.5)*70, life:0.35, col:Math.random()>0.4?"#ff6b00":"#ffd166", sz:9});
+    }
+    if (m.timer <= 0) {
+      playSfx(140, 35, 0.35);
+      boom(m.tx, m.ty, "#ff5500", 38);
+      craters.push({x:m.tx, y:m.ty, r:m.r * 0.65, life:14});
+      if (!me.dead && Math.hypot(me.x - m.tx, me.y - m.ty) < m.r + 50) {
+        let dmg = 45;
+        if (me.shd > 0) { me.shd = Math.max(0, me.shd - dmg); me.shdHit = 1; }
+        else { me.hp = Math.max(0, me.hp - dmg); }
+        if (me.hp <= 0) { me.dead = true; checkMatchOutcome(); }
+      }
+      for (let k in world.players) {
+        let p = world.players[k];
+        if (p && Math.hypot(p.x - m.tx, p.y - m.ty) < m.r + 50) {
+          let dmg = 55;
+          if ((p.shd || 0) > 0) { p.shd = Math.max(0, p.shd - dmg); p.shdHit = 1; }
+          else { p.hp = (p.hp || 250) - dmg; }
+          if (p.hp <= 0) { delete world.players[k]; checkMatchOutcome(); }
+        }
+      }
+      meteors.splice(i, 1);
+    }
+  }
+  for (let i = craters.length - 1; i >= 0; i--) { craters[i].life -= dt; if (craters[i].life <= 0) craters.splice(i, 1); }
+
   for (let i = world.bullets.length - 1; i >= 0; i--) {
     let b = world.bullets[i];
     b.x += Math.cos(b.angle) * (b.speed || 1000) * dt;
@@ -824,7 +944,6 @@ function loop(now) {
     }
     if (hit || b.life <= 0) world.bullets.splice(i, 1);
   }
-
   for (let i = parts.length - 1; i >= 0; i--) { let pt = parts[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; if (pt.life <= 0) parts.splice(i, 1); }
   for (let i = ripples.length - 1; i >= 0; i--) { let rp = ripples[i]; rp.r += 95 * dt; rp.life -= dt; if (rp.life <= 0) ripples.splice(i, 1); }
   for (let i = trails.length - 1; i >= 0; i--) { trails[i].life -= dt; if (trails[i].life <= 0) trails.splice(i, 1); }
@@ -856,6 +975,7 @@ function loop(now) {
       }
     }
   });
+
   let bgGrd = ctx.createRadialGradient(W*0.5, H*0.5, 50, W*0.5, H*0.5, Math.max(W, H));
   bgGrd.addColorStop(0, "#0b1437"); bgGrd.addColorStop(0.55, "#04081a"); bgGrd.addColorStop(1, "#010108");
   ctx.fillStyle = bgGrd; ctx.fillRect(0, 0, W, H);
@@ -907,6 +1027,11 @@ function loop(now) {
     ctx.restore();
   });
 
+  const rbColors = ["rgba(255,40,85,0.22)","rgba(255,140,0,0.22)","rgba(255,230,0,0.22)","rgba(0,255,136,0.22)","rgba(0,210,255,0.22)","rgba(130,80,255,0.22)","rgba(220,0,255,0.22)"];
+  rbColors.forEach((rc, idx) => {
+    ctx.strokeStyle = rc; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(0, 420, 680 - idx * 14, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+  });
   terrainZones.temples.forEach(t => {
     ctx.save(); ctx.translate(t.x, t.y);
     ctx.fillStyle = "rgba(0,0,0,0.48)"; ctx.beginPath(); ctx.arc(12, 14, t.r, 0, 6.28); ctx.fill();
@@ -922,6 +1047,13 @@ function loop(now) {
     ctx.fillStyle = "#ffd700"; ctx.fillRect(-t.r * 0.22, -t.r * 0.22, t.r * 0.44, t.r * 0.44);
     ctx.restore();
   });
+
+  craters.forEach(cr => {
+    ctx.globalAlpha = Math.min(0.65, cr.life / 14);
+    ctx.fillStyle = "#090d16"; ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, 6.28); ctx.fill();
+    ctx.strokeStyle = "#ff6b00"; ctx.lineWidth = 2; ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
 
   ripples.forEach(rp => { ctx.strokeStyle = `rgba(144, 224, 239, ${rp.life})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.28); ctx.stroke(); });
   ctx.restore();
@@ -981,6 +1113,20 @@ function loop(now) {
   });
   ctx.globalAlpha = 1;
 
+  meteors.forEach(m => {
+    let prog = 1 - Math.max(0, m.timer / m.maxT);
+    ctx.strokeStyle = `rgba(255, 50, 50, ${0.35 + prog * 0.6})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(m.tx, m.ty, m.r * (1 - prog * 0.25), 0, 6.28); ctx.stroke();
+    ctx.fillStyle = `rgba(255, 60, 0, ${prog * 0.22})`; ctx.fill();
+
+    ctx.save(); ctx.translate(m.x, m.y);
+    ctx.shadowBlur = 24; ctx.shadowColor = "#ff6b00";
+    ctx.fillStyle = "#ff9e00"; ctx.beginPath(); ctx.arc(0, 0, 26, 0, 6.28); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, 12, 0, 6.28); ctx.fill();
+    ctx.restore();
+  });
+
   world.bullets.forEach(b => {
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.angle);
     ctx.shadowBlur = 18; ctx.shadowColor = b.col;
@@ -992,10 +1138,10 @@ function loop(now) {
   for (let k in world.players) {
     let p = world.players[k];
     if (!p) continue;
-    drawShip(p.x, p.y, p.angle, ships[p.ship % ships.length], p.name, false, p.hp, p.maxHp || 250, p.shd || 0, p.maxShd || 60, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad));
+    drawShip(p.x, p.y, p.angle, ships[p.ship % ships.length], p.name, false, p.hp, p.maxHp || 250, p.shd || 0, p.maxShd || 60, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad), false);
   }
   if (!inMenu && !me.dead) {
-    drawShip(me.x, me.y, me.angle, ships[st.ship], "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true);
+    drawShip(me.x, me.y, me.angle, ships[st.ship], "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true, micActive && micLevel > 10);
   }
   ctx.restore();
 
