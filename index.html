@@ -228,7 +228,7 @@ for (let i = 0; i < 8; i++) {
 
 function spawnBot(i) {
   let a = Math.random() * 6.28, d = 300 + Math.random() * 1850;
-  return {name:realNames[i%realNames.length],x:Math.cos(a)*d,y:Math.sin(a)*d,angle:a,turnRate:0,ship:i%ships.length,squad:(i%7)+1,hp:100,max_hp:100,ls:0,ad:a};
+  return {name:realNames[i%realNames.length],x:Math.cos(a)*d,y:Math.sin(a)*d,angle:a,turnRate:0,ship:i%ships.length,squad:(i%7)+1,hp:100,max_hp:100,ls:0,ad:a,retreat:0};
 }
 for (let i = 0; i < 20; i++) world.players["u"+i] = spawnBot(i);
 
@@ -257,7 +257,7 @@ function connect() {
       let d = JSON.parse(e.data);
       if (d.type === "world") {
         for (let k in d.players) {
-          if (k !== me.id) world.players[k] = d.players[k];
+          if (k !== me.id && !d.players[k].is_bot) world.players[k] = d.players[k];
         }
       }
     };
@@ -307,8 +307,8 @@ function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
       shots.push({a:ang, off:0, dmg:24+bonusDmg, spd:baseSpd, rad:5});
       break;
     case "twin":
-      shots.push({a:ang, off:-14, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
-      shots.push({a:ang, off:14, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
+      shots.push({a:ang, off:-16, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
+      shots.push({a:ang, off:16, dmg:17+bonusDmg, spd:baseSpd+60, rad:4});
       break;
     case "spread3":
       [-0.17, 0, 0.17].forEach(da => shots.push({a:ang+da, off:0, dmg:16+bonusDmg, spd:baseSpd, rad:4.5}));
@@ -320,29 +320,29 @@ function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
       shots.push({a:ang, off:0, dmg:38+bonusDmg, spd:1650+bonusSpd, rad:4});
       break;
     case "vshot":
-      shots.push({a:ang-0.12, off:-10, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
-      shots.push({a:ang+0.12, off:10, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang-0.12, off:-12, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang+0.12, off:12, dmg:19+bonusDmg, spd:baseSpd, rad:4.5});
       break;
     case "trident":
       shots.push({a:ang, off:0, dmg:20+bonusDmg, spd:baseSpd+80, rad:5});
-      shots.push({a:ang-0.06, off:-16, dmg:16+bonusDmg, spd:baseSpd, rad:4});
-      shots.push({a:ang+0.06, off:16, dmg:16+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang-0.06, off:-18, dmg:16+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang+0.06, off:18, dmg:16+bonusDmg, spd:baseSpd, rad:4});
       break;
     case "pincer":
-      shots.push({a:ang+0.08, off:-22, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
-      shots.push({a:ang-0.08, off:22, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
+      shots.push({a:ang+0.08, off:-24, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
+      shots.push({a:ang-0.08, off:24, dmg:21+bonusDmg, spd:baseSpd+50, rad:4.5});
       break;
     case "star4":
       [-0.22, -0.07, 0.07, 0.22].forEach(da => shots.push({a:ang+da, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4}));
       break;
     case "wing":
       shots.push({a:ang, off:0, dmg:22+bonusDmg, spd:baseSpd, rad:5});
-      shots.push({a:ang-0.35, off:-24, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
-      shots.push({a:ang+0.35, off:24, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
+      shots.push({a:ang-0.35, off:-26, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
+      shots.push({a:ang+0.35, off:26, dmg:15+bonusDmg, spd:baseSpd-80, rad:4});
       break;
     case "fang":
-      shots.push({a:ang, off:-11, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
-      shots.push({a:ang, off:11, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
+      shots.push({a:ang, off:-13, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
+      shots.push({a:ang, off:13, dmg:20+bonusDmg, spd:baseSpd+180, rad:4.5});
       break;
     case "swarm":
       [-0.24, -0.12, 0, 0.12, 0.24].forEach(da => shots.push({a:ang+da, off:0, dmg:13+bonusDmg, spd:baseSpd+100, rad:3.5}));
@@ -351,13 +351,13 @@ function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
       shots.push({a:ang, off:0, dmg:62+bonusDmg, spd:880+bonusSpd, rad:12});
       break;
     case "cross":
-      shots.push({a:ang, off:-8, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
-      shots.push({a:ang, off:8, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang, off:-9, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
+      shots.push({a:ang, off:9, dmg:18+bonusDmg, spd:baseSpd, rad:4.5});
       shots.push({a:ang-0.28, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4});
       shots.push({a:ang+0.28, off:0, dmg:15+bonusDmg, spd:baseSpd, rad:4});
       break;
     case "hellfire":
-      [-0.2, -0.1, 0, 0.1, 0.2].forEach((da, idx) => shots.push({a:ang+da, off:(idx-2)*6, dmg:17+bonusDmg, spd:baseSpd+80, rad:5}));
+      [-0.2, -0.1, 0, 0.1, 0.2].forEach((da, idx) => shots.push({a:ang+da, off:(idx-2)*7, dmg:17+bonusDmg, spd:baseSpd+80, rad:5}));
       break;
     case "lance":
       shots.push({a:ang, off:0, dmg:52+bonusDmg, spd:1750+bonusSpd, rad:6});
@@ -367,8 +367,8 @@ function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
       break;
     case "void":
       shots.push({a:ang, off:0, dmg:48+bonusDmg, spd:950+bonusSpd, rad:10});
-      shots.push({a:ang-0.22, off:-18, dmg:18+bonusDmg, spd:baseSpd, rad:4});
-      shots.push({a:ang+0.22, off:18, dmg:18+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang-0.22, off:-20, dmg:18+bonusDmg, spd:baseSpd, rad:4});
+      shots.push({a:ang+0.22, off:20, dmg:18+bonusDmg, spd:baseSpd, rad:4});
       break;
     case "nova":
       [-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36].forEach(da => shots.push({a:ang+da, off:0, dmg:16+bonusDmg, spd:baseSpd+60, rad:4.5}));
@@ -381,14 +381,14 @@ function fireShipPattern(x, y, ang, shipObj, ownerId, weaponBonus) {
   }
 
   if (w === "triple" && shots.length < 3) {
-    shots.push({a:ang-0.22, off:-12, dmg:16, spd:baseSpd, rad:4});
-    shots.push({a:ang+0.22, off:12, dmg:16, spd:baseSpd, rad:4});
+    shots.push({a:ang-0.22, off:-14, dmg:16, spd:baseSpd, rad:4});
+    shots.push({a:ang+0.22, off:14, dmg:16, spd:baseSpd, rad:4});
   }
 
   let perpX = -Math.sin(ang), perpY = Math.cos(ang);
   shots.forEach(s => {
-    let bx = x + Math.cos(ang)*46 + perpX * s.off;
-    let by = y + Math.sin(ang)*46 + perpY * s.off;
+    let bx = x + Math.cos(ang)*56 + perpX * s.off;
+    let by = y + Math.sin(ang)*56 + perpY * s.off;
     world.bullets.push({x:bx, y:by, angle:s.a, speed:s.spd, dmg:s.dmg, rad:s.rad, life:1.4, owner:ownerId, col:shipObj.col});
   });
 }
@@ -415,7 +415,7 @@ function loop(now) {
     if (!joy.x && !joy.y && (keys["w"]||keys["s"]||keys["a"]||keys["d"]||keys["arrowup"]||keys["arrowdown"]||keys["arrowleft"]||keys["arrowright"])) {
       me.angle = Math.atan2(vy, vx);
     }
-    parts.push({x:me.x-Math.cos(me.angle)*36,y:me.y-Math.sin(me.angle)*36,vx:(Math.random()-0.5)*60,vy:(Math.random()-0.5)*60,life:0.25,col:ships[st.ship].col,sz:5});
+    parts.push({x:me.x-Math.cos(me.angle)*46,y:me.y-Math.sin(me.angle)*46,vx:(Math.random()-0.5)*60,vy:(Math.random()-0.5)*60,life:0.25,col:ships[st.ship].col,sz:6});
   }
 
   let angDiff = ((me.angle - me.prevAng + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
@@ -437,7 +437,7 @@ function loop(now) {
   allIds.forEach((k, idx) => {
     if (k === me.id) return;
     let p = world.players[k];
-    let nearest = null, minD = 850;
+    let nearest = null, minD = 1100;
     let dToMe = Math.hypot(me.x - p.x, me.y - p.y);
     if (dToMe < minD) { minD = dToMe; nearest = {x:me.x,y:me.y}; }
     for (let ok of allIds) {
@@ -449,33 +449,35 @@ function loop(now) {
     }
     let prevBotAng = p.angle || 0;
     if (nearest) {
-      let targetAng = Math.atan2(nearest.y - p.y, nearest.x - p.x);
-      if (minD < 320) {
-        p.strafe = p.strafe || (idx % 2 === 0 ? 1 : -1);
-        targetAng += p.strafe * 1.15;
+      if (minD < 260) p.retreat = now + 1800;
+      let targetAng;
+      if ((p.retreat || 0) > now) {
+        targetAng = Math.atan2(p.y - nearest.y, p.x - nearest.x) + ((idx % 2 === 0 ? 1 : -1) * 0.25);
+      } else {
+        targetAng = Math.atan2(nearest.y - p.y, nearest.x - p.x);
       }
+
       let diff = ((targetAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      let maxTurn = 2.6 * dt;
+      let maxTurn = 1.9 * dt;
       p.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
 
-      let moveSpd = minD > 320 ? 330 : 270;
-      p.x += Math.cos(p.angle) * moveSpd * dt;
-      p.y += Math.sin(p.angle) * moveSpd * dt;
+      p.x += Math.cos(p.angle) * 340 * dt;
+      p.y += Math.sin(p.angle) * 340 * dt;
 
-      if (Math.abs(diff) < 0.45 && now - (p.ls || 0) > 850 + (idx % 5) * 120) {
+      if (Math.abs(diff) < 0.35 && minD < 780 && now - (p.ls || 0) > 950 + (idx % 5) * 140) {
         p.ls = now;
         fireShipPattern(p.x, p.y, p.angle, ships[p.ship % ships.length], k, "laser");
       }
     } else {
-      p.ad = (p.ad || p.angle) + Math.sin(now * 0.001 + idx) * 0.025;
+      p.ad = (p.ad || p.angle) + Math.sin(now * 0.0008 + idx) * 0.015;
       let diff = ((p.ad - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      p.angle += Math.max(-2.0 * dt, Math.min(2.0 * dt, diff));
-      p.x += Math.cos(p.angle) * 290 * dt;
-      p.y += Math.sin(p.angle) * 290 * dt;
+      p.angle += Math.max(-1.6 * dt, Math.min(1.6 * dt, diff));
+      p.x += Math.cos(p.angle) * 300 * dt;
+      p.y += Math.sin(p.angle) * 300 * dt;
     }
-    p.turnRate = (p.turnRate || 0) * 0.8 + (p.angle - prevBotAng) * 6;
+    p.turnRate = (p.turnRate || 0) * 0.85 + (p.angle - prevBotAng) * 5;
     if (Math.hypot(p.x, p.y) > 2200) p.ad = Math.atan2(-p.y, -p.x);
-    if (Math.random() < 0.45) parts.push({x:p.x-Math.cos(p.angle)*34,y:p.y-Math.sin(p.angle)*34,vx:0,vy:0,life:0.2,col:ships[p.ship % ships.length].col,sz:4});
+    if (Math.random() < 0.5) parts.push({x:p.x-Math.cos(p.angle)*44,y:p.y-Math.sin(p.angle)*44,vx:0,vy:0,life:0.22,col:ships[p.ship % ships.length].col,sz:5});
   });
 
   for (let i = world.bullets.length - 1; i >= 0; i--) {
@@ -485,7 +487,7 @@ function loop(now) {
     b.life = (b.life || 1) - dt;
     let hit = false;
 
-    if (b.owner !== me.id && Math.hypot(me.x - b.x, me.y - b.y) < 38 + (b.rad || 4)) {
+    if (b.owner !== me.id && Math.hypot(me.x - b.x, me.y - b.y) < 46 + (b.rad || 4)) {
       boom(b.x, b.y, b.col || "#00f3ff", 10);
       let dmg = b.dmg || 14;
       if (me.shd > 0) { me.shd = Math.max(0, me.shd - dmg); }
@@ -503,7 +505,7 @@ function loop(now) {
       for (let k in world.players) {
         if (k === b.owner || k === me.id) continue;
         let p = world.players[k];
-        if (Math.hypot(p.x - b.x, p.y - b.y) < 40 + (b.rad || 4)) {
+        if (Math.hypot(p.x - b.x, p.y - b.y) < 48 + (b.rad || 4)) {
           boom(b.x, b.y, ships[p.ship % ships.length].col, 12);
           p.hp = (p.hp || 100) - (b.dmg || 20);
           if (p.hp <= 0) {
@@ -531,7 +533,7 @@ function loop(now) {
   }
 
   world.boxes.forEach((b, idx) => {
-    if (Math.hypot(me.x - b.x, me.y - b.y) < 55) {
+    if (Math.hypot(me.x - b.x, me.y - b.y) < 60) {
       playSfx(520, 1150, 0.16); boom(b.x, b.y, "#ffd700", 16);
       st.gems += 30; st.xp += 20;
       if (st.xp >= 100 && st.lvl < 1000) { st.lvl++; st.xp = 0; }
@@ -542,7 +544,7 @@ function loop(now) {
   });
 
   world.heals.forEach((h, idx) => {
-    if (Math.hypot(me.x - h.x, me.y - h.y) < 55) {
+    if (Math.hypot(me.x - h.x, me.y - h.y) < 60) {
       playSfx(400, 900, 0.2); boom(h.x, h.y, "#00ff88", 16);
       me.hp = Math.min(me.maxHp, me.hp + 40);
       me.shd = Math.min(me.maxShd, me.shd + 25);
@@ -603,14 +605,14 @@ function loop(now) {
     ctx.translate(b.x, b.y);
     ctx.rotate(b.angle);
     ctx.fillStyle = b.col || "#00f3ff";
-    ctx.shadowBlur = 14; ctx.shadowColor = b.col || "#00f3ff";
+    ctx.shadowBlur = 16; ctx.shadowColor = b.col || "#00f3ff";
     let r = b.rad || 5;
     if (r >= 9) {
       ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.28); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, 6.28); ctx.fill();
     } else {
-      ctx.fillRect(-r * 2.8, -r * 0.65, r * 5.6, r * 1.3);
-      ctx.fillStyle = "#fff"; ctx.fillRect(-r * 1.6, -r * 0.3, r * 3.2, r * 0.6);
+      ctx.fillRect(-r * 3, -r * 0.7, r * 6, r * 1.4);
+      ctx.fillStyle = "#fff"; ctx.fillRect(-r * 1.8, -r * 0.35, r * 3.6, r * 0.7);
     }
     ctx.restore();
   });
@@ -655,105 +657,127 @@ function drawRealShip(x, y, ang, sp, lbl, hp, turnRate = 0) {
   ctx.translate(x, y);
 
   ctx.save();
-  ctx.translate(14, 18);
+  ctx.translate(18, 22);
   ctx.rotate(ang);
-  ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+  ctx.scale(1.3, 1.3);
+  ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
   ctx.beginPath();
-  ctx.moveTo(50, 0); ctx.lineTo(-14, -34); ctx.lineTo(-34, 0); ctx.lineTo(-14, 34);
+  ctx.moveTo(54, 0); ctx.lineTo(-12, -38); ctx.lineTo(-36, 0); ctx.lineTo(-12, 38);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
 
   ctx.rotate(ang);
 
-  let bank = Math.max(-0.32, Math.min(0.32, turnRate));
-  ctx.scale(1, 1 - Math.abs(bank) * 0.75);
+  let bank = Math.max(-0.34, Math.min(0.34, turnRate));
+  ctx.scale(1.3, 1.3 * (1 - Math.abs(bank) * 0.72));
   ctx.transform(1, bank * 0.35, 0, 1, 0, 0);
 
-  let flame = 22 + Math.random() * 16;
+  let flame = 26 + Math.random() * 18;
   let fg = ctx.createLinearGradient(-32, 0, -32 - flame, 0);
   fg.addColorStop(0, "#ffffff");
-  fg.addColorStop(0.35, sp.col);
+  fg.addColorStop(0.3, "#00f3ff");
+  fg.addColorStop(0.65, sp.col);
   fg.addColorStop(1, "transparent");
   ctx.fillStyle = fg;
-  ctx.beginPath(); ctx.moveTo(-30, -15); ctx.lineTo(-30 - flame, -10); ctx.lineTo(-30, -5); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-30, 5); ctx.lineTo(-30 - flame, 10); ctx.lineTo(-30, 15); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-31, -16); ctx.lineTo(-31 - flame, -10); ctx.lineTo(-31, -4); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-31, 4); ctx.lineTo(-31 - flame, 10); ctx.lineTo(-31, 16); ctx.fill();
 
-  ctx.shadowBlur = 18;
+  ctx.fillStyle = "#8da9c4";
+  ctx.fillRect(4, -24, 22, 3.5);
+  ctx.fillRect(4, 20.5, 22, 3.5);
+  ctx.fillStyle = sp.col;
+  ctx.fillRect(24, -24, 5, 3.5);
+  ctx.fillRect(24, 20.5, 5, 3.5);
+
+  ctx.shadowBlur = 22;
   ctx.shadowColor = sp.col;
-  let bodyGrd = ctx.createLinearGradient(0, -36, 0, 36);
+  let bodyGrd = ctx.createLinearGradient(0, -38, 0, 38);
   bodyGrd.addColorStop(0, sp.col);
-  bodyGrd.addColorStop(0.3, "#25355a");
-  bodyGrd.addColorStop(0.5, "#6b88b8");
-  bodyGrd.addColorStop(0.7, "#18223c");
+  bodyGrd.addColorStop(0.28, "#2b3d66");
+  bodyGrd.addColorStop(0.5, "#8faadc");
+  bodyGrd.addColorStop(0.72, "#162038");
   bodyGrd.addColorStop(1, sp.sec);
 
   ctx.fillStyle = bodyGrd;
   ctx.beginPath();
-  ctx.moveTo(54, 0);
-  ctx.lineTo(16, -13);
-  ctx.lineTo(-12, -38);
-  ctx.lineTo(-36, -28);
-  ctx.lineTo(-28, -12);
-  ctx.lineTo(-35, 0);
-  ctx.lineTo(-28, 12);
-  ctx.lineTo(-36, 28);
-  ctx.lineTo(-12, 38);
-  ctx.lineTo(16, 13);
+  ctx.moveTo(56, 0);
+  ctx.lineTo(18, -14);
+  ctx.lineTo(-10, -40);
+  ctx.lineTo(-36, -30);
+  ctx.lineTo(-28, -13);
+  ctx.lineTo(-36, 0);
+  ctx.lineTo(-28, 13);
+  ctx.lineTo(-36, 30);
+  ctx.lineTo(-10, 40);
+  ctx.lineTo(18, 14);
   ctx.closePath();
   ctx.fill();
   ctx.lineWidth = 1.8;
-  ctx.strokeStyle = "rgba(224, 247, 255, 0.85)";
+  ctx.strokeStyle = "rgba(230, 250, 255, 0.9)";
   ctx.stroke();
 
   ctx.shadowBlur = 0;
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.45)";
-  ctx.lineWidth = 1.2;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.55)";
+  ctx.lineWidth = 1.3;
   ctx.beginPath();
-  ctx.moveTo(10, -12); ctx.lineTo(-26, -24);
-  ctx.moveTo(10, 12); ctx.lineTo(-26, 24);
+  ctx.moveTo(14, -12); ctx.lineTo(-26, -26);
+  ctx.moveTo(14, 12); ctx.lineTo(-26, 26);
+  ctx.moveTo(-6, -34); ctx.lineTo(-22, -14);
+  ctx.moveTo(-6, 34); ctx.lineTo(-22, 14);
   ctx.stroke();
 
-  let coreGrd = ctx.createLinearGradient(45, 0, -25, 0);
+  ctx.fillStyle = "#ff2a55";
+  ctx.beginPath(); ctx.arc(-12, -38, 2.2, 0, 6.28); ctx.fill();
+  ctx.fillStyle = "#00ff88";
+  ctx.beginPath(); ctx.arc(-12, 38, 2.2, 0, 6.28); ctx.fill();
+
+  let coreGrd = ctx.createLinearGradient(48, 0, -24, 0);
   coreGrd.addColorStop(0, "#ffffff");
-  coreGrd.addColorStop(0.35, sp.col);
-  coreGrd.addColorStop(1, sp.sec);
+  coreGrd.addColorStop(0.3, sp.col);
+  coreGrd.addColorStop(0.85, sp.sec);
+  coreGrd.addColorStop(1, "#0b132b");
   ctx.fillStyle = coreGrd;
   ctx.beginPath();
-  ctx.moveTo(46, 0);
-  ctx.lineTo(-6, -11);
-  ctx.lineTo(-22, 0);
-  ctx.lineTo(-6, 11);
+  ctx.moveTo(48, 0);
+  ctx.lineTo(-4, -12);
+  ctx.lineTo(-24, 0);
+  ctx.lineTo(-4, 12);
   ctx.closePath();
   ctx.fill();
 
-  let glassGrd = ctx.createLinearGradient(22, -7, 0, 7);
+  let glassGrd = ctx.createLinearGradient(24, -7, 0, 7);
   glassGrd.addColorStop(0, "#ffffff");
-  glassGrd.addColorStop(0.35, "#00d8ff");
-  glassGrd.addColorStop(0.8, "#001a33");
+  glassGrd.addColorStop(0.3, "#00e5ff");
+  glassGrd.addColorStop(0.75, "#001d3d");
   glassGrd.addColorStop(1, "#000814");
   ctx.fillStyle = glassGrd;
   ctx.beginPath();
-  ctx.ellipse(11, 0, 16, 6.2, 0, 0, 6.28);
+  ctx.ellipse(12, 0, 17, 6.5, 0, 0, 6.28);
   ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.8)";
-  ctx.lineWidth = 1.1;
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 1.2;
   ctx.stroke();
 
+  ctx.fillStyle = "rgba(255,255,255,0.7)";
+  ctx.beginPath();
+  ctx.ellipse(15, -2.2, 8, 1.5, -0.1, 0, 6.28);
+  ctx.fill();
+
   ctx.fillStyle = "#1b263b";
-  ctx.fillRect(-35, -16, 6, 10);
-  ctx.fillRect(-35, 6, 6, 10);
+  ctx.fillRect(-36, -17, 7, 11);
+  ctx.fillRect(-36, 6, 7, 11);
   ctx.restore();
 
-  ctx.fillStyle = "rgba(0,0,0,0.65)";
-  ctx.fillRect(x - 28, y - 54, 56, 6);
+  ctx.fillStyle = "rgba(0,0,0,0.7)";
+  ctx.fillRect(x - 34, y - 68, 68, 7);
   ctx.fillStyle = hp > 50 ? "#00ff88" : (hp > 25 ? "#ffaa00" : "#ff2244");
-  ctx.fillRect(x - 27, y - 53, 54 * Math.max(0, hp / 100), 4);
+  ctx.fillRect(x - 33, y - 67, 66 * Math.max(0, hp / 100), 5);
 
   ctx.fillStyle = "#fff";
-  ctx.font = "bold 13px 'Segoe UI',sans-serif";
+  ctx.font = "bold 14px 'Segoe UI',sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(lbl, x, y - 60);
+  ctx.fillText(lbl, x, y - 75);
 }
 
 requestAnimationFrame(loop);
