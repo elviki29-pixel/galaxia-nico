@@ -3,32 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Galaxia Nico 3.0 Pro</title>
-<link rel="manifest" href="/manifest.json">
+<title>Galaxia Nico 3.5 Pro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none}
 body{background:#02010a;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
 canvas{display:block;width:100vw;height:100vh}
-.top-bar{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px;flex-wrap:wrap}
+.top-bar{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px}
 .hud-left{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
-.bars-box{background:rgba(5,10,25,.85);border:1px solid rgba(0,243,255,.55);border-radius:12px;padding:8px 12px;min-width:235px;backdrop-filter:blur(6px)}
+.bars-box{background:rgba(5,10,25,.85);border:1px solid rgba(0,243,255,.55);border-radius:12px;padding:7px 11px;min-width:215px;backdrop-filter:blur(6px)}
 .bar-row{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:3px;color:#bde0fe}
-.bar-bg{width:100%;height:10px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-bottom:6px}
-.bar-fill-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff2a55,#00ff88);transition:width .15s}
-.bar-fill-shd{width:100%;height:100%;background:linear-gradient(90deg,#0077ff,#00f3ff);transition:width .15s}
-.pill{background:rgba(5,10,25,.82);border:1px solid rgba(0,243,255,.5);border-radius:20px;padding:6px 14px;pointer-events:auto;backdrop-filter:blur(6px);font-size:13px;display:flex;align-items:center;gap:10px}
-.btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:none;color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;transition:transform .12s}
-.btn:active{transform:scale(.96)}
+.bar-bg{width:100%;height:9px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-bottom:5px}
+.bar-fill-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff2a55,#00ff88);transition:width .12s}
+.bar-fill-shd{width:100%;height:100%;background:linear-gradient(90deg,#0077ff,#00f3ff);transition:width .12s}
+.pill{background:rgba(5,10,25,.82);border:1px solid rgba(0,243,255,.5);border-radius:20px;padding:5px 12px;pointer-events:auto;backdrop-filter:blur(6px);font-size:12px;display:flex;align-items:center;gap:8px}
+.btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:none;color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
 .btn-gold{background:linear-gradient(135deg,#ffd700,#ff8800);color:#000}
 .btn-purp{background:linear-gradient(135deg,#b000ff,#ff0077);color:#fff}
-.drawer{display:none;position:fixed;top:56px;right:12px;background:rgba(6,12,30,.95);border:1px solid #00f3ff;border-radius:14px;padding:12px;z-index:18;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.8)}
+.drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(6,12,30,.96);border:1px solid #00f3ff;border-radius:14px;padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
 .modal{display:none;position:fixed;inset:4%;background:rgba(5,9,24,.97);border:2px solid #00f3ff;border-radius:16px;padding:20px;z-index:35;overflow-y:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:12px}
 .card{background:linear-gradient(180deg,#101b42,#080e24);border:1px solid #2b4c7e;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
 .price-tag{background:rgba(0,0,0,.45);border-radius:6px;padding:4px;margin:6px 0;font-size:12px;color:#ffd700;font-weight:bold}
 .spec-tag{background:rgba(0,243,255,.12);border:1px solid rgba(0,243,255,.35);border-radius:6px;padding:4px;margin-top:5px;font-size:11px;color:#7df9ff}
-#joy{position:fixed;bottom:22px;left:22px;width:105px;height:105px;border-radius:50%;background:rgba(0,243,255,.1);border:2px solid rgba(0,243,255,.5);z-index:15;touch-action:none}
-#fireBtn{position:fixed;bottom:26px;right:26px;width:80px;height:80px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 18px rgba(255,17,85,.7);touch-action:none}
+#joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.12);border:2px solid rgba(0,243,255,.55);z-index:15;touch-action:none}
+#fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 20px rgba(255,17,85,.75);touch-action:none}
 .full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(12,24,64,.88) 0%,rgba(2,4,14,.96) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
 #endOverlay{display:none;z-index:40}
 </style>
@@ -36,7 +34,7 @@ canvas{display:block;width:100vw;height:100vh}
 <body>
 <div id="startMenu" class="full-screen-menu">
   <div style="font-size:13px;letter-spacing:3px;color:#00f3ff;margin-bottom:6px;font-weight:bold">EDICIÓN ESPACIAL HD</div>
-  <h1 style="font-size:42px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 3.0 PRO</h1>
+  <h1 style="font-size:40px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 3.5 PRO</h1>
   <p style="color:#a0c4ff;font-size:15px;max-width:460px;margin-bottom:26px">Elige tu nave, equipa tu armamento y domina la arena galáctica contra pilotos inteligentes.</p>
   <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:290px">
     <button class="btn btn-gold" style="padding:15px;font-size:18px" onclick="enterGame()">🚀 JUGAR PARTIDA</button>
@@ -49,21 +47,23 @@ canvas{display:block;width:100vw;height:100vh}
 <div class="top-bar">
   <div class="hud-left">
     <div class="bars-box">
-      <div class="bar-row"><span>❤️ INTEGRIDAD DE NAVE</span><span id="hpText">250 / 250 (100%)</span></div>
+      <div class="bar-row"><span>❤️ INTEGRIDAD</span><span id="hpText">250 / 250 (100%)</span></div>
       <div class="bar-bg"><div id="hpBar" class="bar-fill-hp"></div></div>
-      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO DE PLASMA</span><span id="shdText">60 / 60</span></div>
-      <div class="bar-bg" style="margin-bottom:0;height:7px"><div id="shdBar" class="bar-fill-shd"></div></div>
+      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO</span><span id="shdText">60 / 60</span></div>
+      <div class="bar-bg" style="margin-bottom:0;height:6px"><div id="shdBar" class="bar-fill-shd"></div></div>
     </div>
-    <div class="pill" style="padding:5px 12px">
+    <div class="pill">
       <span>⭐ Nv.<b id="lvl">1</b></span>
       <span>💎 <b id="gems">500</b></span>
       <span>💀 <b id="kills">0</b></span>
       <span>🛸 <b id="alive">21</b></span>
     </div>
   </div>
-  <div class="pill">⏳ <b id="timer">15:00</b></div>
-  <div class="pill" style="padding:4px 8px">
-    <button class="btn" style="padding:6px 12px" onclick="toggleDrawer()">☰ MENÚ</button>
+  <div style="display:flex;gap:6px;align-items:center">
+    <div class="pill">⏳ <b id="timer">15:00</b></div>
+    <div class="pill" style="padding:4px 8px">
+      <button class="btn" style="padding:6px 12px" onclick="toggleDrawer()">☰ MENÚ</button>
+    </div>
   </div>
 </div>
 
@@ -113,6 +113,10 @@ canvas{display:block;width:100vw;height:100vh}
 <button id="fireBtn">FUEGO</button>
 <canvas id="c"></canvas>
 <script>
+if ("caches" in window) {
+  caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+}
+
 const c = document.getElementById("c"), ctx = c.getContext("2d");
 let W, H;
 function resize() { W = c.width = innerWidth; H = c.height = innerHeight; }
@@ -161,7 +165,6 @@ const shopItems = [
 ];
 
 const realNames = ["Carlos_RD","SantiGamer","Valeria99","AlexPro","MateoX","Elena_Star","Diego_21","SofiPlay","Lucas_77","Camila_V","Javi_88","Andres_GT","Lucia_PR","Kevin_05","Nata_X","SebasPro","Dani_94","Majo_Star","Cris_RD","Tomy_23"];
-
 function toggleDrawer() {
   let d = document.getElementById("menuDrawer");
   d.style.display = d.style.display === "flex" ? "none" : "flex";
@@ -253,10 +256,10 @@ function speakWelcome() {
   }
 }
 
-const CAM_ZOOM = 0.78; // Cámara más amplia para mayor campo de visión
+const CAM_ZOOM = 0.65;
 let me = {id:"p_"+Math.floor(Math.random()*99999),x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:st.shieldLvl===3?240:(st.shieldLvl===2?120:60),maxShd:st.shieldLvl===3?240:(st.shieldLvl===2?120:60),shdHit:0,kills:0,dead:false};
 let cam = {x:0, y:0};
-let keys = {}, joy = {x:0,y:0,active:false}, mode = "21", ws = null, matchEnded = false, inMenu = true, lastShotTime = 0, isFiringHold = false;
+let keys = {}, joy = {x:0,y:0,active:false,touchId:null}, mode = "21", ws = null, matchEnded = false, inMenu = true, lastShotTime = 0, isFiringHold = false;
 let world = {players:{},bullets:[],boxes:[],heals:[],zone:2400,time:900}, parts = [], stars = [], nebulae = [];
 
 for (let i = 0; i < 240; i++) {
@@ -301,6 +304,7 @@ function startNewMatch() {
   matchEnded = false;
   me.dead = false;
   isFiringHold = false;
+  joy.x = 0; joy.y = 0; joy.active = false; joy.touchId = null;
   me.x = 0; me.y = 0; me.vx = 0; me.vy = 0; me.angle = 0; me.targetAng = 0; me.turnRate = 0; me.shdHit = 0;
   cam.x = 0; cam.y = 0;
   me.hp = me.maxHp;
@@ -325,7 +329,6 @@ function showEndScreen(title, sub, isWin) {
   document.getElementById("endSub").textContent = sub + " | Bajas totales: " + me.kills;
   document.getElementById("endOverlay").style.display = "flex";
 }
-
 for (let i = 0; i < 25; i++) {
   let a = Math.random() * 6.28, d = 200 + Math.random() * 1850;
   world.boxes.push({id:i,x:Math.cos(a)*d,y:Math.sin(a)*d});
@@ -379,7 +382,6 @@ addEventListener("keyup", e => {
   if (e.code === "Space") isFiringHold = false;
 });
 
-// Solo actualiza el ángulo con ratón real (ignora eventos táctiles para evitar temblor al disparar)
 addEventListener("pointermove", e => {
   if (e.pointerType !== "mouse" || inMenu || me.dead || matchEnded || joy.active) return;
   let wx = (e.clientX - W / 2) / CAM_ZOOM + cam.x;
@@ -394,22 +396,48 @@ addEventListener("pointerup", e => {
 });
 
 const fireBtn = document.getElementById("fireBtn");
-fireBtn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); isFiringHold = true; shoot(); });
-fireBtn.addEventListener("pointerup", e => { e.preventDefault(); e.stopPropagation(); isFiringHold = false; });
-fireBtn.addEventListener("pointercancel", () => { isFiringHold = false; });
+fireBtn.addEventListener("touchstart", e => { e.preventDefault(); e.stopPropagation(); isFiringHold = true; shoot(); }, {passive:false});
+fireBtn.addEventListener("touchend", e => { e.preventDefault(); e.stopPropagation(); isFiringHold = false; }, {passive:false});
+fireBtn.addEventListener("touchcancel", () => { isFiringHold = false; });
 
 const jEl = document.getElementById("joy");
-jEl.addEventListener("touchstart", e => { e.preventDefault(); joy.active = true; }, {passive:false});
+jEl.addEventListener("touchstart", e => {
+  e.preventDefault();
+  if (joy.touchId === null && e.changedTouches.length > 0) {
+    let t = e.changedTouches[0];
+    joy.touchId = t.identifier;
+    joy.active = true;
+  }
+}, {passive:false});
+
 jEl.addEventListener("touchmove", e => {
   e.preventDefault();
   if (inMenu || me.dead || matchEnded) return;
-  joy.active = true;
-  let t = e.touches[0], r = jEl.getBoundingClientRect();
-  let dx = t.clientX - (r.left + 52), dy = t.clientY - (r.top + 52), m = Math.hypot(dx, dy) || 1;
-  joy.x = dx / m; joy.y = dy / m;
-  if (m > 10) me.targetAng = Math.atan2(dy, dx);
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    let t = e.changedTouches[i];
+    if (t.identifier === joy.touchId) {
+      let r = jEl.getBoundingClientRect();
+      let dx = t.clientX - (r.left + r.width / 2);
+      let dy = t.clientY - (r.top + r.height / 2);
+      let m = Math.hypot(dx, dy) || 1;
+      joy.x = dx / m;
+      joy.y = dy / m;
+      if (m > 12) me.targetAng = Math.atan2(dy, dx);
+      break;
+    }
+  }
 }, {passive:false});
-jEl.addEventListener("touchend", () => { joy.x = 0; joy.y = 0; joy.active = false; });
+
+function resetJoy(e) {
+  for (let i = 0; i < e.changedTouches.length; i++) {
+    if (e.changedTouches[i].identifier === joy.touchId) {
+      joy.x = 0; joy.y = 0; joy.active = false; joy.touchId = null;
+      break;
+    }
+  }
+}
+jEl.addEventListener("touchend", resetJoy);
+jEl.addEventListener("touchcancel", resetJoy);
 
 function boom(x, y, col, count = 22) {
   for (let i = 0; i < count; i++) {
@@ -527,6 +555,7 @@ function shoot() {
 let last = performance.now();
 function loop(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
+  let arenaWall = world.zone - 85;
 
   if (!inMenu && !me.dead && !matchEnded) {
     if (isFiringHold) shoot();
@@ -554,26 +583,19 @@ function loop(now) {
     }
 
     let angDiff = ((me.targetAng - me.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-    let maxPlayerTurn = 6.2 * dt;
-    let appliedTurn = Math.max(-maxPlayerTurn, Math.min(maxPlayerTurn, angDiff * 0.4));
+    let maxPlayerTurn = 6.5 * dt;
+    let appliedTurn = Math.max(-maxPlayerTurn, Math.min(maxPlayerTurn, angDiff * 0.45));
     me.angle += appliedTurn;
     me.turnRate = me.turnRate * 0.82 + appliedTurn * 10;
 
-    // Cámara rígidamente anclada al jugador (cero temblor)
+    let dist = Math.hypot(me.x, me.y);
+    if (dist > arenaWall) {
+      me.x *= arenaWall / dist;
+      me.y *= arenaWall / dist;
+    }
+
     cam.x = me.x;
     cam.y = me.y;
-
-    let dist = Math.hypot(me.x, me.y);
-    if (dist > 2350) { me.x *= 2350 / dist; me.y *= 2350 / dist; }
-    if (dist > world.zone) {
-      me.hp = Math.max(0, me.hp - 10 * dt);
-      if (me.hp <= 0) {
-        me.dead = true;
-        playSfx(180, 40, 0.4);
-        boom(me.x, me.y, "#ff4400", 45);
-        showEndScreen("¡NAVE DESTRUIDA!", "Caíste fuera de la zona segura.", false);
-      }
-    }
 
     let hpPct = Math.max(0, Math.min(100, Math.ceil((me.hp / me.maxHp) * 100)));
     document.getElementById("hpText").textContent = `${Math.ceil(me.hp)} / ${me.maxHp} (${hpPct}%)`;
@@ -585,29 +607,26 @@ function loop(now) {
     if (ws && ws.readyState === 1) ws.send(JSON.stringify({type:"state",x:me.x,y:me.y,angle:me.angle,ship:st.ship,weapon:st.weapon,level:st.lvl}));
   }
 
-  // IA TÁCTICA AGRESIVA CON LÍMITE ESTRICTO DENTRO DE LA ARENA
   let allIds = Object.keys(world.players);
-  let safeLimit = world.zone - 140;
+  let botBoundary = arenaWall - 90;
 
   allIds.forEach((k, idx) => {
     let p = world.players[k];
     if (!p) return;
 
     let distFromCenter = Math.hypot(p.x, p.y);
-    let outOfBounds = distFromCenter > safeLimit - 120;
+    let nearEdge = distFromCenter > botBoundary - 140;
 
-    // 1. Si tiene poca vida (< 110 HP), busca curación cercana
     let targetHeal = null;
-    if ((p.hp || 250) < 110 && world.heals.length > 0 && !outOfBounds) {
+    if ((p.hp || 250) < 115 && world.heals.length > 0 && !nearEdge) {
       let bestH = 1100;
       for (let h of world.heals) {
         let dh = Math.hypot(h.x - p.x, h.y - p.y);
-        if (dh < bestH && Math.hypot(h.x, h.y) < safeLimit) { bestH = dh; targetHeal = h; }
+        if (dh < bestH && Math.hypot(h.x, h.y) < botBoundary) { bestH = dh; targetHeal = h; }
       }
     }
 
-    // 2. Busca enemigo en toda la arena (rango ampliado a 1650px para más acción)
-    let nearest = null, minD = 1650;
+    let nearest = null, minD = 2200;
     if (!inMenu && !me.dead) {
       let dToMe = Math.hypot(me.x - p.x, me.y - p.y);
       if (dToMe < minD) { minD = dToMe; nearest = {x:me.x,y:me.y,vx:me.vx,vy:me.vy,id:me.id}; }
@@ -622,78 +641,73 @@ function loop(now) {
     }
 
     let prevBotAng = p.angle || 0;
-    if (outOfBounds) {
-      // Si se acerca al borde de la arena, gira firmemente hacia el interior
+    if (nearEdge) {
       let toCenterAng = Math.atan2(-p.y, -p.x);
       let diff = ((toCenterAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      p.angle += Math.max(-2.6 * dt, Math.min(2.6 * dt, diff));
-      p.vx = Math.cos(p.angle) * 380;
-      p.vy = Math.sin(p.angle) * 380;
+      p.angle += Math.max(-3.0 * dt, Math.min(3.0 * dt, diff));
+      p.vx = Math.cos(p.angle) * 400;
+      p.vy = Math.sin(p.angle) * 400;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
     } else if (targetHeal) {
       let hAng = Math.atan2(targetHeal.y - p.y, targetHeal.x - p.x);
       let diff = ((hAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      p.angle += Math.max(-2.1 * dt, Math.min(2.1 * dt, diff));
-      p.vx = Math.cos(p.angle) * 370;
-      p.vy = Math.sin(p.angle) * 370;
+      p.angle += Math.max(-2.3 * dt, Math.min(2.3 * dt, diff));
+      p.vx = Math.cos(p.angle) * 390;
+      p.vy = Math.sin(p.angle) * 390;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
     } else if (nearest) {
-      // Predicción balística avanzada
       let bulletSpd = 1180;
       let timeToHit = minD / bulletSpd;
-      let predX = nearest.x + (nearest.vx || 0) * timeToHit * 0.85;
-      let predY = nearest.y + (nearest.vy || 0) * timeToHit * 0.85;
+      let predX = nearest.x + (nearest.vx || 0) * timeToHit * 0.9;
+      let predY = nearest.y + (nearest.vy || 0) * timeToHit * 0.9;
 
-      // Esquiva balas enemigas cercanas
       let incomingBullet = false;
       for (let b of world.bullets) {
-        if (b.owner !== k && Math.hypot(b.x - p.x, b.y - p.y) < 190) {
+        if (b.owner !== k && Math.hypot(b.x - p.x, b.y - p.y) < 200) {
           incomingBullet = true; break;
         }
       }
 
-      if (minD < 280) p.retreat = now + 1500;
+      if (minD < 260) p.retreat = now + 1300;
       let moveAng;
       if ((p.retreat || 0) > now) {
-        moveAng = Math.atan2(p.y - nearest.y, p.x - nearest.x) + (p.dodgeDir * 0.35);
+        moveAng = Math.atan2(p.y - nearest.y, p.x - nearest.x) + (p.dodgeDir * 0.4);
       } else {
         moveAng = Math.atan2(predY - p.y, predX - p.x);
-        if (incomingBullet) moveAng += p.dodgeDir * 0.65;
+        if (incomingBullet) moveAng += p.dodgeDir * 0.7;
       }
 
       let diff = ((moveAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      let maxTurn = 2.1 * dt;
+      let maxTurn = 2.4 * dt;
       p.angle += Math.max(-maxTurn, Math.min(maxTurn, diff));
 
-      p.vx = Math.cos(p.angle) * 365;
-      p.vy = Math.sin(p.angle) * 365;
+      p.vx = Math.cos(p.angle) * 385;
+      p.vy = Math.sin(p.angle) * 385;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
-      // Disparo agresivo con puntería inteligente (cada ~650ms cuando tiene ángulo de tiro)
       let aimAng = Math.atan2(predY - p.y, predX - p.x);
       let aimError = Math.abs(((aimAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI);
-      if (!inMenu && !matchEnded && aimError < 0.24 && minD < 980 && now - (p.ls || 0) > 650 + (idx % 4) * 110) {
+      if (!inMenu && !matchEnded && aimError < 0.32 && minD < 1150 && now - (p.ls || 0) > 460 + (idx % 4) * 90) {
         p.ls = now;
         fireShipPattern(p.x, p.y, aimAng, ships[p.ship % ships.length], k, "laser");
       }
     } else {
       p.ad = (p.ad || p.angle) + Math.sin(now * 0.0007 + idx) * 0.015;
       let diff = ((p.ad - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-      p.angle += Math.max(-1.6 * dt, Math.min(1.6 * dt, diff));
-      p.vx = Math.cos(p.angle) * 320;
-      p.vy = Math.sin(p.angle) * 320;
+      p.angle += Math.max(-1.8 * dt, Math.min(1.8 * dt, diff));
+      p.vx = Math.cos(p.angle) * 340;
+      p.vy = Math.sin(p.angle) * 340;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
     }
 
-    // Barrera física absoluta: ningún bot puede salir jamás de la arena
     let finalDist = Math.hypot(p.x, p.y);
-    if (finalDist > safeLimit) {
-      p.x *= safeLimit / finalDist;
-      p.y *= safeLimit / finalDist;
+    if (finalDist > botBoundary) {
+      p.x *= botBoundary / finalDist;
+      p.y *= botBoundary / finalDist;
       p.angle = Math.atan2(-p.y, -p.x);
     }
 
@@ -768,7 +782,7 @@ function loop(now) {
         st.gems += 30; st.xp += 20;
         if (st.xp >= 100 && st.lvl < 1000) { st.lvl++; st.xp = 0; }
         save();
-        let a = Math.random() * 6.28, d = 200 + Math.random() * (safeLimit - 250);
+        let a = Math.random() * 6.28, d = 200 + Math.random() * (botBoundary - 200);
         world.boxes[idx] = {id:b.id,x:Math.cos(a)*d,y:Math.sin(a)*d};
       }
     });
@@ -779,7 +793,7 @@ function loop(now) {
       playSfx(400, 900, 0.2); boom(h.x, h.y, "#00ff88", 16);
       me.hp = Math.min(me.maxHp, me.hp + 75);
       me.shd = Math.min(me.maxShd, me.shd + 35);
-      let a = Math.random() * 6.28, d = 200 + Math.random() * (safeLimit - 250);
+      let a = Math.random() * 6.28, d = 200 + Math.random() * (botBoundary - 200);
       world.heals[idx] = {id:h.id,x:Math.cos(a)*d,y:Math.sin(a)*d};
       return;
     }
@@ -788,7 +802,7 @@ function loop(now) {
       if (p && Math.hypot(p.x - h.x, p.y - h.y) < 60) {
         p.hp = Math.min(250, (p.hp || 250) + 75);
         p.shd = Math.min(60, (p.shd || 0) + 30);
-        let a = Math.random() * 6.28, d = 200 + Math.random() * (safeLimit - 250);
+        let a = Math.random() * 6.28, d = 200 + Math.random() * (botBoundary - 200);
         world.heals[idx] = {id:h.id,x:Math.cos(a)*d,y:Math.sin(a)*d};
         break;
       }
@@ -804,7 +818,6 @@ function loop(now) {
     ctx.fillRect(sx, sy, s.s, s.s);
   });
 
-  // Cámara ampliada (CAM_ZOOM = 0.78) y centrada sin redondeo brusco
   ctx.save();
   ctx.translate(W / 2, H / 2);
   ctx.scale(CAM_ZOOM, CAM_ZOOM);
@@ -829,8 +842,10 @@ function loop(now) {
   }
   ctx.restore();
 
-  ctx.strokeStyle = "#ff1155"; ctx.lineWidth = 8;
+  ctx.strokeStyle = "#ff1155"; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28); ctx.stroke();
+  ctx.strokeStyle = "rgba(0, 243, 255, 0.35)"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(0, 0, arenaWall, 0, 6.28); ctx.stroke();
 
   world.boxes.forEach(b => {
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(now * 0.002);
@@ -880,22 +895,24 @@ function loop(now) {
   }
   ctx.restore();
 
-  ctx.save();
-  ctx.translate(W - 85, H - 85);
-  ctx.fillStyle = "rgba(5,10,25,0.75)";
-  ctx.beginPath(); ctx.arc(0, 0, 68, 0, 6.28); ctx.fill();
-  ctx.strokeStyle = "#00f3ff"; ctx.lineWidth = 2; ctx.stroke();
-  for (let k in world.players) {
-    let p = world.players[k];
-    if (!p) continue;
-    ctx.fillStyle = "#ff2a85";
-    ctx.fillRect((p.x / 2400) * 64 - 2, (p.y / 2400) * 64 - 2, 4, 4);
+  if (!inMenu) {
+    ctx.save();
+    ctx.translate(W - 66, 112);
+    ctx.fillStyle = "rgba(5,10,25,0.75)";
+    ctx.beginPath(); ctx.arc(0, 0, 48, 0, 6.28); ctx.fill();
+    ctx.strokeStyle = "rgba(0,243,255,0.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+    for (let k in world.players) {
+      let p = world.players[k];
+      if (!p) continue;
+      ctx.fillStyle = "#ff2a85";
+      ctx.fillRect((p.x / 2400) * 44 - 2, (p.y / 2400) * 44 - 2, 4, 4);
+    }
+    if (!me.dead) {
+      ctx.fillStyle = "#00f3ff";
+      ctx.fillRect((me.x / 2400) * 44 - 2.5, (me.y / 2400) * 44 - 2.5, 5, 5);
+    }
+    ctx.restore();
   }
-  if (!inMenu && !me.dead) {
-    ctx.fillStyle = "#00f3ff";
-    ctx.fillRect((me.x / 2400) * 64 - 3, (me.y / 2400) * 64 - 3, 6, 6);
-  }
-  ctx.restore();
 
   let m = Math.floor(world.time / 60), s = world.time % 60;
   document.getElementById("timer").textContent = m + ":" + (s < 10 ? "0" : "") + s;
