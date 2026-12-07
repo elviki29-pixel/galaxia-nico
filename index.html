@@ -9,568 +9,50 @@
     body, html { width: 100%; height: 100%; overflow: hidden; background: #03060f; font-family: 'Segoe UI', Roboto, monospace; color: #e0f7ff; }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* Interfaz Sci-Fi */
     .sci-panel {
-      background: linear-gradient(135deg, rgba(8, 15, 32, 0.94), rgba(16, 32, 60, 0.88));
-      border: 1px solid rgba(0, 243, 255, 0.5);
-      box-shadow: 0 0 25px rgba(0, 243, 255, 0.18), inset 0 0 15px rgba(0, 243, 255, 0.08);
-      backdrop-filter: blur(10px);
-      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+      background: rgba(6, 14, 28, 0.72);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.12), inset 0 0 12px rgba(0, 243, 255, 0.06);
+      backdrop-filter: blur(8px);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     }
     .sci-btn {
-      background: linear-gradient(90deg, rgba(0, 160, 255, 0.22), rgba(0, 243, 255, 0.42));
-      border: 1px solid #00f3ff;
-      color: #fff;
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid rgba(0, 243, 255, 0.65);
+      color: #e0f7ff;
       text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: bold;
-      padding: 9px 15px;
+      padding: 8px 13px;
       cursor: pointer;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-      transition: 0.18s ease;
-      text-shadow: 0 0 6px rgba(0, 243, 255, 0.8);
-      font-size: 12px;
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+      transition: 0.16s ease;
+      text-shadow: 0 0 6px rgba(0, 243, 255, 0.7);
+      font-size: 11px;
     }
-    .sci-btn:hover, .sci-btn:active { background: #00f3ff; color: #040914; box-shadow: 0 0 15px #00f3ff; }
-    .sci-btn.gold { border-color: #fbbf24; background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.45)); text-shadow: 0 0 6px #fbbf24; }
-    .sci-btn.gold:hover { background: #fbbf24; color: #040914; box-shadow: 0 0 15px #fbbf24; }
-
-    /* HUD Superior */
+    .sci-btn:hover, .sci-btn:active { background: rgba(0, 243, 255, 0.85); color: #030712; box-shadow: 0 0 14px #00f3ff; }
+    .sci-btn.gold { border-color: rgba(251, 191, 36, 0.75); background: rgba(245, 158, 11, 0.14); text-shadow: 0 0 6px #fbbf24; }
+    .sci-btn.gold:hover { background: #fbbf24; color: #030712; box-shadow: 0 0 14px #fbbf24; }
     #topHud {
-      position: fixed; top: 12px; left: 12px; right: 170px; z-index: 10;
+      position: fixed; top: 12px; left: 12px; right: 165px; z-index: 10;
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none;
     }
-    .hud-badge {
-      pointer-events: auto; padding: 6px 12px; font-size: 13px; font-weight: bold;
-      display: flex; align-items: center; gap: 6px;
-    }
+    .hud-badge { pointer-events: auto; padding: 6px 12px; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
 
-    /* Modales (Tienda, Modos, PayPal) */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(2, 6, 18, 0.82); z-index: 50;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-box { width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; padding: 20px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,243,255,0.3); padding-bottom: 10px; margin-bottom: 14px; }
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
-    .card-item {
-      background: rgba(10, 22, 46, 0.85); border: 1px solid rgba(0, 243, 255, 0.3);
-      padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    }
-    .card-item.equipped { border-color: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35); }
-
-    /* Controles táctiles móvil */
-    #mobileControls { position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 15; display: flex; justify-content: space-between; pointer-events: none; }
-    #joyZone { width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(0,243,255,0.35); background: rgba(0,243,255,0.06); pointer-events: auto; position: relative; }
-    #joyKnob { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,243,255,0.5); position: absolute; top: 35px; left: 35px; }
-    #fireBtn { width: 84px; height: 84px; border-radius: 50%; border: 2px solid #f43f5e; background: rgba(244,63,94,0.28); color: #fff; font-weight: bold; pointer-events: auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(244,63,94,0.4); }
-  </style>
-</head>
-<body>
-  <canvas id="gameCanvas"></canvas>
-
-  <!-- HUD Superior -->
-  <div id="topHud">
-    <div class="sci-panel hud-badge">⭐ NIVEL <span id="hudLevel">1</span></div>
-    <div class="sci-panel hud-badge">💎 <span id="hudGems">0</span></div>
-    <button class="sci-btn" onclick="openModal('shopModal')">🚀 HANGAR & ARMAS</button>
-    <button class="sci-btn" onclick="openModal('modeModal')">⚔️ MODO: <span id="hudMode">3v3</span></button>
-    <button class="sci-btn" id="micBtn" onclick="toggleSquadMic()">🎙️ ESCUADRA: OFF</button>
-    <button class="sci-btn gold" onclick="openModal('paypalModal')">💳 + GEMAS</button>
-  </div>
-
-  <!-- Controles Táctiles -->
-  <div id="mobileControls">
-    <div id="joyZone"><div id="joyKnob"></div></div>
-    <div id="fireBtn">FUEGO</div>
-  </div>
-  <!-- MODAL TIENDA / HANGAR -->
-  <div id="shopModal" class="modal-overlay">
-    <div class="sci-panel modal-box">
-      <div class="modal-header">
-        <h3>🚀 HANGAR DE NAVES (20 MODELOS) Y ARMAMENTO</h3>
-        <button class="sci-btn" onclick="closeModals()">X</button>
-      </div>
-      <h4 style="margin-bottom:8px; color:#38bdf8;">⚡ MEJORAS DE ARMAS Y ESCUDOS (7 NIVELES)</h4>
-      <div id="upgradesGrid" class="grid-cards" style="margin-bottom:18px;"></div>
-      <h4 style="margin-bottom:8px; color:#38bdf8;">🛸 FLOTA ESTELAR METÁLICA</h4>
-      <div id="shipsGrid" class="grid-cards"></div>
-    </div>
-  </div>
-
-  <!-- MODAL MODOS DE JUEGO -->
-  <div id="modeModal" class="modal-overlay">
-    <div class="sci-panel modal-box" style="max-width:460px;">
-      <div class="modal-header">
-        <h3>⚔️ SELECCIONAR MODO DE COMBATE</h3>
-        <button class="sci-btn" onclick="closeModals()">X</button>
-      </div>
-      <div class="grid-cards" style="grid-template-columns: 1fr 1fr;">
-        <button class="sci-btn" onclick="setGameMode('1v1')">1v1 DUELO</button>
-        <button class="sci-btn" onclick="setGameMode('4')">4 PILOTOS (FFA)</button>
-        <button class="sci-btn" onclick="setGameMode('6')">6 PILOTOS (FFA)</button>
-        <button class="sci-btn" onclick="setGameMode('2v2')">2v2 ESCUADRA</button>
-        <button class="sci-btn" onclick="setGameMode('3v3')">3v3 ESCUADRA</button>
-        <button class="sci-btn gold" onclick="setGameMode('21')">21 PILOTOS (7x3)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PAYPAL -->
-  <div id="paypalModal" class="modal-overlay">
-    <div class="sci-panel modal-box" style="max-width:480px;">
-      <div class="modal-header">
-        <h3>💎 RECARGA DE GEMAS (PAYPAL)</h3>
-        <button class="sci-btn" onclick="closeModals()">X</button>
-      </div>
-      <p style="font-size:12px; margin-bottom:10px; color:#94a3b8;">
-        Cuenta receptora actual: <b id="ppAccountLabel" style="color:#00f3ff;">No configurada</b>
-        <button class="sci-btn" style="padding:3px 8px; font-size:10px; margin-left:6px;" onclick="setPayPalAccount()">CONFIGURAR</button>
-      </p>
-      <div class="grid-cards">
-        <div class="card-item"><b>500 💎</b><span>$1.99 USD</span><button class="sci-btn gold" onclick="buyPayPal(500, 1.99)">COMPRAR</button></div>
-        <div class="card-item"><b>1,500 💎</b><span>$4.99 USD</span><button class="sci-btn gold" onclick="buyPayPal(1500, 4.99)">COMPRAR</button></div>
-        <div class="card-item"><b>5,000 💎</b><span>$12.99 USD</span><button class="sci-btn gold" onclick="buyPayPal(5000, 12.99)">COMPRAR</button></div>
-      </div>
-    </div>
-  </div>
-
-<script>
-// === CONFIGURACIÓN Y GUARDADO INTACTO (gn_save3) ===
-const SAVE_KEY = "gn_save3";
-const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 800;
-const CAM_ZOOM = isMobile ? 0.54 : 0.70;
-const SHIP_SCALE = 1.95;
-const WORLD_SIZE = 3200;
-
-let saveData = {
-  level: 1,
-  xp: 0,
-  gems: 250,
-  selectedShip: 0,
-  unlockedShips:,
-  upgrades: { damage: 1, fireRate: 1, speed: 1, shield: 1, multishot: 1, plasma: 1, magnet: 1 }
-};
-
-function loadProgress() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      saveData = Object.assign(saveData, parsed);
-      if (!saveData.upgrades) saveData.upgrades = { damage: 1, fireRate: 1, speed: 1, shield: 1, multishot: 1, plasma: 1, magnet: 1 };
-    }
-  } catch (e) { console.warn("Error leyendo gn_save3:", e); }
-  updateHUD();
-}
-
-function saveProgress() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
-  updateHUD();
-}
-
-function updateHUD() {
-  document.getElementById("hudLevel").textContent = saveData.level || 1;
-  document.getElementById("hudGems").textContent = Math.floor(saveData.gems || 0);
-}
-// === PARTE 3: 20 NAVES METÁLICAS, TIENDA, PAYPAL Y PARALLAX ===
-const SHIPS_CATALOG = Array.from({ length: 20 }, (_, i) => {
-  const palettes = [
-    ["#38bdf8", "#0284c7"], ["#f43f5e", "#9f1239"], ["#22c55e", "#15803d"], ["#eab308", "#a16207"],
-    ["#a855f7", "#6b21a8"], ["#f97316", "#c2410c"], ["#14b8a6", "#0f766e"], ["#ec4899", "#9d174d"],
-    ["#6366f1", "#3730a3"], ["#84cc16", "#4d7c0f"], ["#06b6d4", "#155e75"], ["#e11d48", "#881337"],
-    ["#8b5cf6", "#4c1d95"], ["#10b981", "#065f46"], ["#f59e0b", "#92400e"], ["#3b82f6", "#1d4ed8"],
-    ["#d946ef", "#86198f"], ["#64748b", "#334155"], ["#fb7185", "#be123c"], ["#fde047", "#ca8a04"]
-  ];
-  const names = [
-    "Viper MK-I", "Halcón Solar", "Fénix Carmesí", "Espectro Azul", "Titán Acero",
-    "Cobra Plasma", "Valquiria X", "Centinela", "Nébula Nova", "Depredador",
-    "Orion Prime", "Sombra Estelar", "Quásar V8", "Dragón Blanco", "Relámpago",
-    "Coloso Omega", "Interceptor Z", "Aegis Dorado", "Hiperión", "Soberano Galáctico"
-  ];
-  return {
-    id: i,
-    name: names[i],
-    cost: i === 0 ? 0 : i * 180,
-    c1: palettes[i][0],
-    c2: palettes[i][1],
-    wings: (i % 4) + 1,
-    speed: 4.4 + (i * 0.12),
-    hp: 110 + (i * 18)
-  };
-});
-
-const UPGRADES_LIST = [
-  { key: "damage", name: "Cañón Láser", baseCost: 120 },
-  { key: "fireRate", name: "Cadencia Turbo", baseCost: 130 },
-  { key: "speed", name: "Propulsores", baseCost: 110 },
-  { key: "shield", name: "Blindaje Titanio", baseCost: 140 },
-  { key: "multishot", name: "Disparo Múltiple", baseCost: 220 },
-  { key: "plasma", name: "Núcleo Plasma", baseCost: 180 },
-  { key: "magnet", name: "Imán de Gemas", baseCost: 100 }
-];
-
-// Dibujo detallado de nave con panelado, luces metálicas y cabina
-function drawDetailedShip(ctx, shipId, radius, angle) {
-  const spec = SHIPS_CATALOG[shipId] || SHIPS_CATALOG[0];
-  ctx.save();
-  ctx.rotate(angle);
-
-  // Sombra interior / volumen metálico
-  const bodyGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
-  bodyGrad.addColorStop(0, spec.c1);
-  bodyGrad.addColorStop(0.55, spec.c2);
-  bodyGrad.addColorStop(1, "#090d16");
-
-  ctx.fillStyle = bodyGrad;
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 1.6;
-
-  // Fuselaje principal con variación por modelo
-  ctx.beginPath();
-  ctx.moveTo(radius * 1.15, 0);
-  ctx.lineTo(radius * 0.1, -radius * (0.45 + spec.wings * 0.08));
-  ctx.lineTo(-radius * 0.85, -radius * (0.75 + (shipId % 3) * 0.12));
-  ctx.lineTo(-radius * 0.55, 0);
-  ctx.lineTo(-radius * 0.85, radius * (0.75 + (shipId % 3) * 0.12));
-  ctx.lineTo(radius * 0.1, radius * (0.45 + spec.wings * 0.08));
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Líneas de panelado mecánico y remaches
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.55)";
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.moveTo(-radius * 0.4, -radius * 0.5);
-  ctx.lineTo(radius * 0.25, 0);
-  ctx.lineTo(-radius * 0.4, radius * 0.5);
-  ctx.moveTo(-radius * 0.55, 0);
-  ctx.lineTo(radius * 0.75, 0);
-  ctx.stroke();
-
-  // Brillo especular metálico superior
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.moveTo(-radius * 0.35, -radius * 0.32);
-  ctx.lineTo(radius * 0.65, -radius * 0.08);
-  ctx.stroke();
-
-  // Turbinas laterales
-  ctx.fillStyle = "#1e293b";
-  ctx.fillRect(-radius * 0.72, -radius * 0.32, radius * 0.28, radius * 0.16);
-  ctx.fillRect(-radius * 0.72, radius * 0.16, radius * 0.28, radius * 0.16);
-
-  // Cabina de cristal con reflejo
-  const glass = ctx.createLinearGradient(0, -radius * 0.18, radius * 0.45, radius * 0.18);
-  glass.addColorStop(0, "#020617");
-  glass.addColorStop(0.5, "#0ea5e9");
-  glass.addColorStop(1, "#f0f9ff");
-  ctx.fillStyle = glass;
-  ctx.beginPath();
-  ctx.ellipse(radius * 0.18, 0, radius * 0.32, radius * 0.15, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-// Renderizar tienda con vistas previas en <canvas>
-function renderShop() {
-  const upGrid = document.getElementById("upgradesGrid");
-  upGrid.innerHTML = "";
-  UPGRADES_LIST.forEach(u => {
-    const lvl = saveData.upgrades[u.key] || 1;
-    const cost = u.baseCost * lvl;
-    const maxed = lvl >= 10;
-    const div = document.createElement("div");
-    div.className = "card-item";
-    div.innerHTML = `<b>${u.name}</b><span style="font-size:11px;color:#38bdf8;">Nivel ${lvl}/10</span>
-      <button class="sci-btn ${maxed ? '' : 'gold'}" onclick="buyUpgrade('${u.key}', ${cost})">
-      ${maxed ? 'MÁXIMO' : '💎 ' + cost}</button>`;
-    upGrid.appendChild(div);
-  });
-
-  const sGrid = document.getElementById("shipsGrid");
-  sGrid.innerHTML = "";
-  SHIPS_CATALOG.forEach(s => {
-    const unlocked = saveData.unlockedShips.includes(s.id);
-    const equipped = saveData.selectedShip === s.id;
-    const div = document.createElement("div");
-    div.className = "card-item" + (equipped ? " equipped" : "");
-    const cv = document.createElement("canvas");
-    cv.width = 74; cv.height = 74;
-    const cctx = cv.getContext("2d");
-    cctx.translate(37, 37);
-    drawDetailedShip(cctx, s.id, 24, -Math.PI / 4);
-
-    div.innerHTML = `<b>${s.name}</b><span style="font-size:11px;color:#94a3b8;">HP: ${s.hp}</span>`;
-    div.insertBefore(cv, div.children[1]);
-
-    const btn = document.createElement("button");
-    btn.className = "sci-btn" + (!unlocked ? " gold" : "");
-    btn.textContent = equipped ? "EQUIPADA" : unlocked ? "USAR" : `💎 ${s.cost}`;
-    btn.onclick = () => selectOrBuyShip(s);
-    div.appendChild(btn);
-    sGrid.appendChild(div);
-  });
-}
-
-function buyUpgrade(key, cost) {
-  if ((saveData.upgrades[key] || 1) >= 10) return;
-  if (saveData.gems < cost) return alert("No tienes suficientes gemas 💎");
-  saveData.gems -= cost;
-  saveData.upgrades[key] = (saveData.upgrades[key] || 1) + 1;
-  saveProgress();
-  renderShop();
-}
-
-function selectOrBuyShip(s) {
-  if (saveData.unlockedShips.includes(s.id)) {
-    saveData.selectedShip = s.id;
-    saveProgress();
-    renderShop();
-    respawnPlayer();
-  } else if (saveData.gems >= s.cost) {
-    saveData.gems -= s.cost;
-    saveData.unlockedShips.push(s.id);
-    saveData.selectedShip = s.id;
-    saveProgress();
-    renderShop();
-    respawnPlayer();
-  } else {
-    alert("Te faltan gemas 💎 para desbloquear esta nave.");
-  }
-}
-
-// PayPal
-function updatePayPalLabel() {
-  const acc = localStorage.getItem("gn_paypal_email") || "No configurada";
-  document.getElementById("ppAccountLabel").textContent = acc;
-}
-function setPayPalAccount() {
-  const val = prompt("Ingresa tu correo de PayPal o usuario de PayPal.me:", localStorage.getItem("gn_paypal_email") || "");
-  if (val && val.trim()) {
-    localStorage.setItem("gn_paypal_email", val.trim());
-    updatePayPalLabel();
-  }
-}
-function buyPayPal(gems, usd) {
-  const acc = localStorage.getItem("gn_paypal_email");
-  if (!acc) { alert("Primero configura tu cuenta de PayPal."); return setPayPalAccount(); }
-  const url = acc.includes("@")
-    ? `https://paypal.com{encodeURIComponent(acc)}&item_name=${gems}+Gemas+Galaxia+Nico&amount=${usd}&currency_code=USD`
-    : `https://paypal.me{encodeURIComponent(acc)}/${usd}`;
-  window.open(url, "_blank");
-  if (confirm(`¿Confirmas que completaste el pago de $${usd} USD para acreditar ${gems} 💎?`)) {
-    saveData.gems += gems;
-    saveProgress();
-    alert(`¡Se acreditaron +${gems} 💎 a tu cuenta!`);
-  }
-}
-
-// Fondo Parallax Espacial (Nebulosas, Planetas y Estrellas)
-const spaceLayers = {
-  stars: Array.from({ length: 150 }, () => ({
-    x: Math.random() * 4000, y: Math.random() * 4000,
-    size: Math.random() * 2.2 + 0.6, speed: Math.random() * 0.25 + 0.05,
-    color: ["#ffffff", "#fde68a", "#bae6fd"][Math.floor(Math.random() * 3)]
-  })),
-  nebulas: [
-    { x: 300, y: 250, r: 520, c1: "rgba(109, 40, 217, 0.24)", c2: "rgba(3, 6, 15, 0)", speed: 0.08 },
-    { x: 1100, y: 750, r: 620, c1: "rgba(14, 165, 233, 0.20)", c2: "rgba(3, 6, 15, 0)", speed: 0.12 }
-  ],
-  planets: [
-    { x: 420, y: 220, r: 95, c1: "#38bdf8", c2: "#1e1b4b", ring: true, speed: 0.16 },
-    { x: 1250, y: 680, r: 60, c1: "#fb923c", c2: "#431407", ring: false, speed: 0.22 }
-  ]
-};
-
-function drawParallaxSpace(ctx, camX, camY, w, h) {
-  ctx.fillStyle = "#03060f";
-  ctx.fillRect(0, 0, w, h);
-
-  spaceLayers.nebulas.forEach(n => {
-    const px = ((n.x - camX * n.speed) % (w + n.r * 2) + (w + n.r * 2)) % (w + n.r * 2) - n.r;
-    const py = ((n.y - camY * n.speed) % (h + n.r * 2) + (h + n.r * 2)) % (h + n.r * 2) - n.r;
-    const g = ctx.createRadialGradient(px, py, 10, px, py, n.r);
-    g.addColorStop(0, n.c1); g.addColorStop(1, n.c2);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  });
-
-  spaceLayers.planets.forEach(p => {
-    const px = ((p.x - camX * p.speed) % (w + 400) + (w + 400)) % (w + 400) - 200;
-    const py = ((p.y - camY * p.speed) % (h + 400) + (h + 400)) % (h + 400) - 200;
-    ctx.save();
-    const g = ctx.createRadialGradient(px - p.r * 0.3, py - p.r * 0.3, p.r * 0.1, px, py, p.r);
-    g.addColorStop(0, p.c1); g.addColorStop(1, p.c2);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
-    if (p.ring) {
-      ctx.strokeStyle = "rgba(186, 230, 253, 0.35)"; ctx.lineWidth = 7;
-      ctx.beginPath(); ctx.ellipse(px, py, p.r * 1.75, p.r * 0.38, -0.35, 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.restore();
-  });
-
-  spaceLayers.stars.forEach(s => {
-    const sx = ((s.x - camX * s.speed) % w + w) % w;
-    const sy = ((s.y - camY * s.speed) % h + h) % h;
-    ctx.fillStyle = s.color;
-    ctx.fillRect(sx, sy, s.size, s.size);
-  });
-}
-// === PARTE 4: MUNDO PLANETARIO, METEORITOS Y MOTOR VFX ===
-const volcanicRocks = Array.from({ length: 14 }, (_, i) => ({
-  x: Math.cos(i * 0.9) * (600 + (i % 4) * 380),
-  y: Math.sin(i * 0.9) * (600 + (i % 4) * 380),
-  r: 55 + (i % 3) * 22
-}));
-
-const meteors = [];
-const craters = [];
-const vfxParticles = [];
-const gemDrops = [];
-
-function spawnVFX(x, y, type, color = "#00f3ff") {
-  const count = type === "explosion" ? 26 : type === "hit" ? 8 : 2;
-  for (let i = 0; i < count; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const spd = type === "explosion" ? Math.random() * 5.5 + 1 : Math.random() * 2 + 0.5;
-    vfxParticles.push({
-      x, y,
-      vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd,
-      life: 1,
-      decay: type === "explosion" ? 0.025 : 0.06,
-      size: type === "explosion" ? Math.random() * 7 + 3 : Math.random() * 4 + 2,
-      color
-    });
-  }
-}
-
-function drawWorldEnvironment(ctx, time) {
-  // Plataforma planetaria central con césped y arena
-  const planetR = WORLD_SIZE * 0.52;
-  const sandGrad = ctx.createRadialGradient(0, 0, planetR * 0.5, 0, 0, planetR);
-  sandGrad.addColorStop(0, "#14532d");
-  sandGrad.addColorStop(0.78, "#166534");
-  sandGrad.addColorStop(0.92, "#ca8a04");
-  sandGrad.addColorStop(1, "rgba(161, 98, 7, 0)");
-  ctx.fillStyle = sandGrad;
-  ctx.beginPath(); ctx.arc(0, 0, planetR, 0, Math.PI * 2); ctx.fill();
-
-  // Lagos con ondas dinámicas
-  const lakes = [{ x: -420, y: -320, r: 170 }, { x: 480, y: 360, r: 190 }];
-  lakes.forEach(l => {
-    ctx.fillStyle = "rgba(14, 165, 233, 0.55)";
-    ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
-    ctx.lineWidth = 2;
-    const waveR = (time * 25) % l.r;
-    ctx.beginPath(); ctx.arc(l.x, l.y, waveR, 0, Math.PI * 2); ctx.stroke();
-  });
-
-  // Templos antiguos
-  [[-260, 320], [320, -280]].forEach(([tx, ty]) => {
-    ctx.fillStyle = "#475569";
-    ctx.fillRect(tx - 45, ty - 45, 90, 90);
-    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2;
-    ctx.strokeRect(tx - 35, ty - 35, 70, 70);
-  });
-
-  // Arcoíris dinámico
-  ctx.save();
-  ctx.globalAlpha = 0.22;
-  ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#a855f7"].forEach((col, idx) => {
-    ctx.strokeStyle = col; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.arc(0, -150, 420 + idx * 8, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
-  });
-  ctx.restore();
-
-  // Cráteres de meteoritos
-  craters.forEach(c => {
-    ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-  });
-
-  // 14 Rocas volcánicas de cobertura (bloquean disparos)
-  volcanicRocks.forEach(rk => {
-    const g = ctx.createRadialGradient(rk.x - 15, rk.y - 15, 8, rk.x, rk.y, rk.r);
-    g.addColorStop(0, "#57534e"); g.addColorStop(0.7, "#292524"); g.addColorStop(1, "#0c0a09");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#ea580c"; ctx.lineWidth = 2; ctx.stroke();
-  });
-}
-
-function updateAndDrawVFX(ctx) {
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter"; // Efecto Glow / Bloom
-  for (let i = vfxParticles.length - 1; i >= 0; i--) {
-    const p = vfxParticles[i];
-    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-    if (p.life <= 0) { vfxParticles.splice(i, 1); continue; }
-    ctx.globalAlpha = p.life;
-    ctx.fillStyle = p.color;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore();
-}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Galaxia Nico 4.0 Pro — Edición Ultra HD</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: #03060f; font-family: 'Segoe UI', Roboto, monospace; color: #e0f7ff; }
-    canvas { display: block; width: 100%; height: 100%; }
-
-    .sci-panel {
-      background: linear-gradient(135deg, rgba(8, 15, 32, 0.94), rgba(16, 32, 60, 0.88));
-      border: 1px solid rgba(0, 243, 255, 0.5);
-      box-shadow: 0 0 25px rgba(0, 243, 255, 0.18), inset 0 0 15px rgba(0, 243, 255, 0.08);
-      backdrop-filter: blur(10px);
-      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-    }
-    .sci-btn {
-      background: linear-gradient(90deg, rgba(0, 160, 255, 0.22), rgba(0, 243, 255, 0.42));
-      border: 1px solid #00f3ff;
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: bold;
-      padding: 9px 14px;
-      cursor: pointer;
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-      transition: 0.18s ease;
-      text-shadow: 0 0 6px rgba(0, 243, 255, 0.8);
-      font-size: 12px;
-    }
-    .sci-btn:hover, .sci-btn:active { background: #00f3ff; color: #040914; box-shadow: 0 0 15px #00f3ff; }
-    .sci-btn.gold { border-color: #fbbf24; background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.45)); text-shadow: 0 0 6px #fbbf24; }
-    .sci-btn.gold:hover { background: #fbbf24; color: #040914; box-shadow: 0 0 15px #fbbf24; }
-
-    #topHud {
-      position: fixed; top: 12px; left: 12px; right: 165px; z-index: 10;
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none;
-    }
-    .hud-badge { pointer-events: auto; padding: 6px 12px; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(2, 6, 18, 0.84); z-index: 50;
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-box { width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; padding: 20px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,243,255,0.3); padding-bottom: 10px; margin-bottom: 14px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,243,255,0.28); padding-bottom: 10px; margin-bottom: 14px; }
     .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .card-item { background: rgba(10, 22, 46, 0.85); border: 1px solid rgba(0, 243, 255, 0.3); padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .card-item { background: rgba(8, 18, 38, 0.78); border: 1px solid rgba(0, 243, 255, 0.25); padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .card-item.equipped { border-color: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.35); }
 
     #mobileControls { position: fixed; bottom: 18px; left: 18px; right: 18px; z-index: 15; display: flex; justify-content: space-between; pointer-events: none; }
-    #joyZone { width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(0,243,255,0.35); background: rgba(0,243,255,0.06); pointer-events: auto; position: relative; }
-    #joyKnob { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,243,255,0.5); position: absolute; top: 35px; left: 35px; }
-    #fireBtn { width: 84px; height: 84px; border-radius: 50%; border: 2px solid #f43f5e; background: rgba(244,63,94,0.28); color: #fff; font-weight: bold; pointer-events: auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(244,63,94,0.4); }
+    #joyZone { width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(0,243,255,0.4); background: rgba(0,243,255,0.05); pointer-events: auto; position: relative; }
+    #joyKnob { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,243,255,0.45); position: absolute; top: 35px; left: 35px; }
+    #fireBtn { width: 84px; height: 84px; border-radius: 50%; border: 1px solid #f43f5e; background: rgba(244,63,94,0.22); color: #fff; font-weight: bold; pointer-events: auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(244,63,94,0.35); }
   </style>
 </head>
 <body>
@@ -589,16 +71,15 @@ function updateAndDrawVFX(ctx) {
     <div id="joyZone"><div id="joyKnob"></div></div>
     <div id="fireBtn">FUEGO</div>
   </div>
-
   <div id="shopModal" class="modal-overlay">
     <div class="sci-panel modal-box">
       <div class="modal-header">
-        <h3>🚀 HANGAR DE NAVES (20 MODELOS) Y ARMAMENTO</h3>
+        <h3>🚀 HANGAR DE NAVES (20 SILUETAS) Y ARMAMENTO</h3>
         <button class="sci-btn" onclick="closeModals()">X</button>
       </div>
       <h4 style="margin-bottom:8px; color:#38bdf8;">⚡ MEJORAS DE ARMAS Y ESCUDOS</h4>
       <div id="upgradesGrid" class="grid-cards" style="margin-bottom:18px;"></div>
-      <h4 style="margin-bottom:8px; color:#38bdf8;">🛸 FLOTA ESTELAR METÁLICA</h4>
+      <h4 style="margin-bottom:8px; color:#38bdf8;">🛸 FLOTA ESTELAR</h4>
       <div id="shipsGrid" class="grid-cards"></div>
     </div>
   </div>
@@ -645,10 +126,7 @@ const SHIP_SCALE = 1.95;
 const WORLD_SIZE = 3200;
 
 let saveData = {
-  level: 1,
-  xp: 0,
-  gems: 250,
-  selectedShip: 0,
+  level: 1, xp: 0, gems: 250, selectedShip: 0,
   unlockedShips: new Array(1).fill(0),
   upgrades: { damage: 1, fireRate: 1, speed: 1, shield: 1, multishot: 1, plasma: 1, magnet: 1 }
 };
@@ -659,14 +137,10 @@ function loadProgress() {
     if (raw) {
       const parsed = JSON.parse(raw);
       saveData = Object.assign(saveData, parsed);
-      if (!Array.isArray(saveData.unlockedShips) || saveData.unlockedShips.length === 0) {
-        saveData.unlockedShips = new Array(1).fill(0);
-      }
-      if (!saveData.upgrades) {
-        saveData.upgrades = { damage: 1, fireRate: 1, speed: 1, shield: 1, multishot: 1, plasma: 1, magnet: 1 };
-      }
+      if (!Array.isArray(saveData.unlockedShips) || saveData.unlockedShips.length === 0) saveData.unlockedShips = new Array(1).fill(0);
+      if (!saveData.upgrades) saveData.upgrades = { damage: 1, fireRate: 1, speed: 1, shield: 1, multishot: 1, plasma: 1, magnet: 1 };
     }
-  } catch (e) { console.warn("Error leyendo gn_save3:", e); }
+  } catch (e) {}
   updateHUD();
 }
 
@@ -689,20 +163,15 @@ const SHIPS_CATALOG = Array.from({ length: 20 }, (_, i) => {
     ["#d946ef", "#86198f"], ["#64748b", "#334155"], ["#fb7185", "#be123c"], ["#fde047", "#ca8a04"]
   ];
   const names = [
-    "Viper MK-I", "Halcón Solar", "Fénix Carmesí", "Espectro Azul", "Titán Acero",
-    "Cobra Plasma", "Valquiria X", "Centinela", "Nébula Nova", "Depredador",
-    "Orion Prime", "Sombra Estelar", "Quásar V8", "Dragón Blanco", "Relámpago",
-    "Coloso Omega", "Interceptor Z", "Aegis Dorado", "Hiperión", "Soberano Galáctico"
+    "Viper Aguja", "Acorazado Solar", "Mantis Carmesí", "Sigilo Delta", "Tridente Azul",
+    "Cobra Plasma", "Titán Acero", "Valquiria Inv.", "Espectro Delta", "Nébula Tridente",
+    "Orion Aguja", "Coloso Omega", "Fénix Invertido", "Halcón Delta", "Quásar Tridente",
+    "Interceptor Z", "Aegis Pesado", "Sombra Mantis", "Hiperión Delta", "Soberano Prime"
   ];
   return {
-    id: i,
-    name: names[i],
-    cost: i === 0 ? 0 : i * 180,
-    c1: palettes[i][0],
-    c2: palettes[i][1],
-    wings: (i % 4) + 1,
-    speed: 4.4 + (i * 0.12),
-    hp: 110 + (i * 18)
+    id: i, name: names[i], cost: i === 0 ? 0 : i * 180,
+    c1: palettes[i][0], c2: palettes[i][1],
+    speed: 4.4 + (i * 0.12), hp: 110 + (i * 18)
   };
 });
 
@@ -715,68 +184,89 @@ const UPGRADES_LIST = [
   { key: "plasma", name: "Núcleo Plasma", baseCost: 180 },
   { key: "magnet", name: "Imán de Gemas", baseCost: 100 }
 ];
-
-function drawDetailedShip(ctx, shipId, radius, angle) {
+function drawDetailedShip(ctx, shipId, radius, angle, flash = false) {
   const spec = SHIPS_CATALOG[shipId] || SHIPS_CATALOG[0];
+  const shapeType = shipId % 5;
   ctx.save();
   ctx.rotate(angle);
 
+  ctx.shadowBlur = flash ? 24 : 15;
+  ctx.shadowColor = flash ? "#ffffff" : spec.c1;
+
   const bodyGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
-  bodyGrad.addColorStop(0, spec.c1);
-  bodyGrad.addColorStop(0.55, spec.c2);
-  bodyGrad.addColorStop(1, "#090d16");
+  if (flash) {
+    bodyGrad.addColorStop(0, "#ffffff");
+    bodyGrad.addColorStop(1, "#f8fafc");
+  } else {
+    bodyGrad.addColorStop(0, spec.c1);
+    bodyGrad.addColorStop(0.6, spec.c2);
+    bodyGrad.addColorStop(1, "#070b14");
+  }
 
   ctx.fillStyle = bodyGrad;
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = flash ? "#ffffff" : spec.c1;
+  ctx.lineWidth = 2;
 
   ctx.beginPath();
-  ctx.moveTo(radius * 1.15, 0);
-  ctx.lineTo(radius * 0.1, -radius * (0.45 + spec.wings * 0.08));
-  ctx.lineTo(-radius * 0.85, -radius * (0.75 + (shipId % 3) * 0.12));
-  ctx.lineTo(-radius * 0.55, 0);
-  ctx.lineTo(-radius * 0.85, radius * (0.75 + (shipId % 3) * 0.12));
-  ctx.lineTo(radius * 0.1, radius * (0.45 + spec.wings * 0.08));
+  if (shapeType === 0) {
+    // Silueta 1: Interceptor Aguja (largo y delgado)
+    ctx.moveTo(radius * 1.35, 0);
+    ctx.lineTo(radius * 0.1, -radius * 0.34);
+    ctx.lineTo(-radius * 0.9, -radius * 0.54);
+    ctx.lineTo(-radius * 0.65, 0);
+    ctx.lineTo(-radius * 0.9, radius * 0.54);
+    ctx.lineTo(radius * 0.1, radius * 0.34);
+  } else if (shapeType === 1) {
+    // Silueta 2: Acorazado Pesado (ancho y robusto)
+    ctx.moveTo(radius * 0.95, -radius * 0.25);
+    ctx.lineTo(radius * 0.95, radius * 0.25);
+    ctx.lineTo(radius * 0.2, radius * 0.95);
+    ctx.lineTo(-radius * 0.75, radius * 0.85);
+    ctx.lineTo(-radius * 0.55, 0);
+    ctx.lineTo(-radius * 0.75, -radius * 0.85);
+    ctx.lineTo(radius * 0.2, -radius * 0.95);
+  } else if (shapeType === 2) {
+    // Silueta 3: Alas Invertidas (estilo Mantis)
+    ctx.moveTo(radius * 1.1, 0);
+    ctx.lineTo(-radius * 0.2, -radius * 0.35);
+    ctx.lineTo(radius * 0.45, -radius * 0.95);
+    ctx.lineTo(-radius * 0.85, -radius * 0.65);
+    ctx.lineTo(-radius * 0.5, 0);
+    ctx.lineTo(-radius * 0.85, radius * 0.65);
+    ctx.lineTo(radius * 0.45, radius * 0.95);
+    ctx.lineTo(-radius * 0.2, radius * 0.35);
+  } else if (shapeType === 3) {
+    // Silueta 4: Ala Delta Doble (Sigilo)
+    ctx.moveTo(radius * 1.2, 0);
+    ctx.lineTo(-radius * 0.8, -radius * 1.05);
+    ctx.lineTo(-radius * 0.45, -radius * 0.35);
+    ctx.lineTo(-radius * 0.95, 0);
+    ctx.lineTo(-radius * 0.45, radius * 0.35);
+    ctx.lineTo(-radius * 0.8, radius * 1.05);
+  } else {
+    // Silueta 5: Tridente Estelar (tres puntas frontales)
+    ctx.moveTo(radius * 1.25, 0);
+    ctx.lineTo(radius * 0.3, -radius * 0.25);
+    ctx.lineTo(radius * 0.75, -radius * 0.7);
+    ctx.lineTo(-radius * 0.75, -radius * 0.8);
+    ctx.lineTo(-radius * 0.5, 0);
+    ctx.lineTo(-radius * 0.75, radius * 0.8);
+    ctx.lineTo(radius * 0.75, radius * 0.7);
+    ctx.lineTo(radius * 0.3, radius * 0.25);
+  }
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
-  // Panelado mecánico
-  ctx.strokeStyle = "rgba(0, 0, 0, 0.55)";
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.moveTo(-radius * 0.4, -radius * 0.5);
-  ctx.lineTo(radius * 0.25, 0);
-  ctx.lineTo(-radius * 0.4, radius * 0.5);
-  ctx.moveTo(-radius * 0.55, 0);
-  ctx.lineTo(radius * 0.75, 0);
-  ctx.stroke();
-
-  // Brillo especular superior
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.5)";
   ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.moveTo(-radius * 0.35, -radius * 0.32);
-  ctx.lineTo(radius * 0.65, -radius * 0.08);
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-radius * 0.45, 0); ctx.lineTo(radius * 0.65, 0); ctx.stroke();
 
-  // Turbinas
-  ctx.fillStyle = "#1e293b";
-  ctx.fillRect(-radius * 0.72, -radius * 0.32, radius * 0.28, radius * 0.16);
-  ctx.fillRect(-radius * 0.72, radius * 0.16, radius * 0.28, radius * 0.16);
-
-  // Cabina de cristal
-  const glass = ctx.createLinearGradient(0, -radius * 0.18, radius * 0.45, radius * 0.18);
-  glass.addColorStop(0, "#020617");
-  glass.addColorStop(0.5, "#0ea5e9");
-  glass.addColorStop(1, "#f0f9ff");
-  ctx.fillStyle = glass;
-  ctx.beginPath();
-  ctx.ellipse(radius * 0.18, 0, radius * 0.32, radius * 0.15, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = flash ? "#ffffff" : "#e0f2fe";
+  ctx.beginPath(); ctx.ellipse(radius * 0.18, 0, radius * 0.25, radius * 0.12, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
-
 function renderShop() {
   const upGrid = document.getElementById("upgradesGrid");
   upGrid.innerHTML = "";
@@ -800,10 +290,10 @@ function renderShop() {
     const div = document.createElement("div");
     div.className = "card-item" + (equipped ? " equipped" : "");
     const cv = document.createElement("canvas");
-    cv.width = 74; cv.height = 74;
+    cv.width = 76; cv.height = 76;
     const cctx = cv.getContext("2d");
-    cctx.translate(37, 37);
-    drawDetailedShip(cctx, s.id, 24, -Math.PI / 4);
+    cctx.translate(38, 38);
+    drawDetailedShip(cctx, s.id, 23, -Math.PI / 4, false);
 
     div.innerHTML = `<b>${s.name}</b><span style="font-size:11px;color:#94a3b8;">HP: ${s.hp}</span>`;
     div.insertBefore(cv, div.children[1]);
@@ -829,16 +319,12 @@ function buyUpgrade(key, cost) {
 function selectOrBuyShip(s) {
   if (saveData.unlockedShips.includes(s.id)) {
     saveData.selectedShip = s.id;
-    saveProgress();
-    renderShop();
-    respawnPlayer();
+    saveProgress(); renderShop(); respawnPlayer();
   } else if (saveData.gems >= s.cost) {
     saveData.gems -= s.cost;
     saveData.unlockedShips.push(s.id);
     saveData.selectedShip = s.id;
-    saveProgress();
-    renderShop();
-    respawnPlayer();
+    saveProgress(); renderShop(); respawnPlayer();
   } else {
     alert("Te faltan gemas 💎 para desbloquear esta nave.");
   }
@@ -849,10 +335,7 @@ function updatePayPalLabel() {
 }
 function setPayPalAccount() {
   const val = prompt("Ingresa tu correo de PayPal o usuario de PayPal.me:", localStorage.getItem("gn_paypal_email") || "");
-  if (val && val.trim()) {
-    localStorage.setItem("gn_paypal_email", val.trim());
-    updatePayPalLabel();
-  }
+  if (val && val.trim()) { localStorage.setItem("gn_paypal_email", val.trim()); updatePayPalLabel(); }
 }
 function buyPayPal(gems, usd) {
   const acc = localStorage.getItem("gn_paypal_email");
@@ -862,12 +345,10 @@ function buyPayPal(gems, usd) {
     : `https://paypal.me{encodeURIComponent(acc)}/${usd}`;
   window.open(url, "_blank");
   if (confirm(`¿Confirmas que completaste el pago de $${usd} USD para acreditar ${gems} 💎?`)) {
-    saveData.gems += gems;
-    saveProgress();
+    saveData.gems += gems; saveProgress();
     alert(`¡Se acreditaron +${gems} 💎 a tu cuenta!`);
   }
 }
-// === BLOQUE 3: PARALLAX, PLANETA, METEORITOS Y VFX ===
 const spaceLayers = {
   stars: Array.from({ length: 150 }, () => ({
     x: Math.random() * 4000, y: Math.random() * 4000,
@@ -913,11 +394,36 @@ function drawParallaxSpace(ctx, camX, camY, w, h) {
   spaceLayers.stars.forEach(s => {
     const sx = ((s.x - camX * s.speed) % w + w) % w;
     const sy = ((s.y - camY * s.speed) % h + h) % h;
-    ctx.fillStyle = s.color;
-    ctx.fillRect(sx, sy, s.size, s.size);
+    ctx.fillStyle = s.color; ctx.fillRect(sx, sy, s.size, s.size);
   });
 }
 
+// Estelas difuminadas en las puntas de las alas (Trail Renderer)
+const wingTrails = [];
+function addWingTrails(ship) {
+  const spec = SHIPS_CATALOG[ship.shipId] || SHIPS_CATALOG[0];
+  const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
+  [-1, 1].forEach(side => {
+    const wx = ship.x + (-0.65 * ship.radius * cos - side * 0.7 * ship.radius * sin);
+    const wy = ship.y + (-0.65 * ship.radius * sin + side * 0.7 * ship.radius * cos);
+    wingTrails.push({ x: wx, y: wy, color: spec.c1, life: 1 });
+  });
+  if (wingTrails.length > 260) wingTrails.splice(0, 2);
+}
+
+function drawWingTrails(ctx) {
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = wingTrails.length - 1; i >= 0; i--) {
+    const t = wingTrails[i];
+    t.life -= 0.045;
+    if (t.life <= 0) { wingTrails.splice(i, 1); continue; }
+    ctx.globalAlpha = t.life * 0.55;
+    ctx.fillStyle = t.color;
+    ctx.beginPath(); ctx.arc(t.x, t.y, 3.2 * t.life, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
 const volcanicRocks = Array.from({ length: 14 }, (_, i) => ({
   x: Math.cos(i * 0.9) * (600 + (i % 4) * 380),
   y: Math.sin(i * 0.9) * (600 + (i % 4) * 380),
@@ -930,18 +436,14 @@ const vfxParticles = [];
 const gemDrops = [];
 
 function spawnVFX(x, y, type, color = "#00f3ff") {
-  const count = type === "explosion" ? 26 : type === "hit" ? 8 : 2;
+  const count = type === "explosion" ? 28 : type === "hit" ? 9 : 2;
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
-    const spd = type === "explosion" ? Math.random() * 5.5 + 1 : Math.random() * 2 + 0.5;
+    const spd = type === "explosion" ? Math.random() * 6 + 1.2 : Math.random() * 2.2 + 0.5;
     vfxParticles.push({
-      x, y,
-      vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd,
-      life: 1,
-      decay: type === "explosion" ? 0.025 : 0.06,
-      size: type === "explosion" ? Math.random() * 7 + 3 : Math.random() * 4 + 2,
-      color
+      x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+      life: 1, decay: type === "explosion" ? 0.025 : 0.06,
+      size: type === "explosion" ? Math.random() * 7 + 3 : Math.random() * 4 + 2, color
     });
   }
 }
@@ -956,25 +458,19 @@ function drawWorldEnvironment(ctx, time) {
   ctx.fillStyle = sandGrad;
   ctx.beginPath(); ctx.arc(0, 0, planetR, 0, Math.PI * 2); ctx.fill();
 
-  const lakes = [{ x: -420, y: -320, r: 170 }, { x: 480, y: 360, r: 190 }];
-  lakes.forEach(l => {
+  [{ x: -420, y: -320, r: 170 }, { x: 480, y: 360, r: 190 }].forEach(l => {
     ctx.fillStyle = "rgba(14, 165, 233, 0.55)";
     ctx.beginPath(); ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
-    ctx.lineWidth = 2;
-    const waveR = (time * 25) % l.r;
-    ctx.beginPath(); ctx.arc(l.x, l.y, waveR, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(l.x, l.y, (time * 25) % l.r, 0, Math.PI * 2); ctx.stroke();
   });
 
   [[-260, 320], [320, -280]].forEach(([tx, ty]) => {
-    ctx.fillStyle = "#475569";
-    ctx.fillRect(tx - 45, ty - 45, 90, 90);
-    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2;
-    ctx.strokeRect(tx - 35, ty - 35, 70, 70);
+    ctx.fillStyle = "#475569"; ctx.fillRect(tx - 45, ty - 45, 90, 90);
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2; ctx.strokeRect(tx - 35, ty - 35, 70, 70);
   });
 
-  ctx.save();
-  ctx.globalAlpha = 0.22;
+  ctx.save(); ctx.globalAlpha = 0.22;
   ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#a855f7"].forEach((col, idx) => {
     ctx.strokeStyle = col; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.arc(0, -150, 420 + idx * 8, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
@@ -989,47 +485,38 @@ function drawWorldEnvironment(ctx, time) {
   volcanicRocks.forEach(rk => {
     const g = ctx.createRadialGradient(rk.x - 15, rk.y - 15, 8, rk.x, rk.y, rk.r);
     g.addColorStop(0, "#57534e"); g.addColorStop(0.7, "#292524"); g.addColorStop(1, "#0c0a09");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#ea580c"; ctx.lineWidth = 2; ctx.stroke();
   });
 }
 
 function updateAndDrawVFX(ctx) {
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
   for (let i = vfxParticles.length - 1; i >= 0; i--) {
     const p = vfxParticles[i];
     p.x += p.vx; p.y += p.vy; p.life -= p.decay;
     if (p.life <= 0) { vfxParticles.splice(i, 1); continue; }
-    ctx.globalAlpha = p.life;
-    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life; ctx.fillStyle = p.color;
     ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
-// === BLOQUE 4 (PARTE A): COMBATE, CONTROLES E IA ===
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 let W = 0, H = 0, DPR = 1;
 
 function resizeCanvas() {
   DPR = Math.min(window.devicePixelRatio || 1, 2.5);
-  W = window.innerWidth;
-  H = window.innerHeight;
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
 }
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-let gameMode = "3v3";
-let ships = [];
-let bullets = [];
-let squadMicOn = false;
+let gameMode = "3v3", ships = [], bullets = [], squadMicOn = false, screenShake = 0;
 const keys = {};
 let mouse = { x: W / 2, y: H / 2, down: false };
-let joy = { active: false, dx: 0, dy: 0 };
+let joy = { active: false, dx: 0, dy: 0 }, mobileFiring = false;
 
 function openModal(id) {
   closeModals();
@@ -1037,9 +524,7 @@ function openModal(id) {
   if (id === "paypalModal") updatePayPalLabel();
   document.getElementById(id).style.display = "flex";
 }
-function closeModals() {
-  document.querySelectorAll(".modal-overlay").forEach(m => m.style.display = "none");
-}
+function closeModals() { document.querySelectorAll(".modal-overlay").forEach(m => m.style.display = "none"); }
 
 function toggleSquadMic() {
   squadMicOn = !squadMicOn;
@@ -1049,25 +534,19 @@ function toggleSquadMic() {
 }
 
 function setGameMode(mode) {
-  gameMode = mode;
-  document.getElementById("hudMode").textContent = mode;
-  closeModals();
-  initBattle();
+  gameMode = mode; document.getElementById("hudMode").textContent = mode;
+  closeModals(); initBattle();
 }
 
 function createPilot(id, name, squad, isPlayer, shipId) {
   const spec = SHIPS_CATALOG[shipId] || SHIPS_CATALOG[0];
-  const bonusHp = isPlayer ? (saveData.upgrades.shield - 1) * 35 : saveData.level * 12;
-  const maxHp = spec.hp + bonusHp;
-  const angle = Math.random() * Math.PI * 2;
-  const dist = isPlayer ? 0 : 450 + Math.random() * 900;
+  const maxHp = spec.hp + (isPlayer ? (saveData.upgrades.shield - 1) * 35 : saveData.level * 12);
+  const angle = Math.random() * Math.PI * 2, dist = isPlayer ? 0 : 450 + Math.random() * 900;
   return {
     id, name, squad, isPlayer, shipId,
-    x: Math.cos(angle) * dist,
-    y: Math.sin(angle) * dist,
-    angle: 0, hp: maxHp, maxHp,
-    radius: 22 * SHIP_SCALE,
-    cooldown: 0, respawnTimer: 0
+    x: Math.cos(angle) * dist, y: Math.sin(angle) * dist,
+    angle: 0, hp: maxHp, maxHp, radius: 22 * SHIP_SCALE,
+    cooldown: 0, respawnTimer: 0, flashTimer: 0
   };
 }
 
@@ -1078,8 +557,7 @@ function respawnPlayer() {
 }
 
 function initBattle() {
-  ships = [];
-  bullets = [];
+  ships = []; bullets = [];
   ships.push(createPilot(0, "NICO (TÚ)", 0, true, saveData.selectedShip));
   const configs = {
     "1v1": { total: 2, squadSize: 1 }, "4": { total: 4, squadSize: 1 },
@@ -1089,8 +567,7 @@ function initBattle() {
   const cfg = configs[gameMode] || configs["3v3"];
   for (let i = 1; i < cfg.total; i++) {
     const squad = cfg.squadSize === 1 ? i : Math.floor(i / cfg.squadSize);
-    const rShip = Math.min(19, Math.floor(Math.random() * (saveData.level + 3)));
-    ships.push(createPilot(i, `PILOTO-${i}`, squad, false, rShip));
+    ships.push(createPilot(i, `PILOTO-${i}`, squad, false, Math.min(19, Math.floor(Math.random() * (saveData.level + 3)))));
   }
 }
 
@@ -1100,13 +577,10 @@ function fireLaser(ship) {
   const dmg = isP ? 18 + saveData.upgrades.damage * 7 + saveData.upgrades.plasma * 4 : 14 + saveData.level * 2;
   const color = isP ? "#00f3ff" : ship.squad === 0 ? "#38bdf8" : "#f43f5e";
   for (let m = 0; m < multi; m++) {
-    const spread = (m - (multi - 1) / 2) * 0.14;
-    const a = ship.angle + spread;
+    const a = ship.angle + (m - (multi - 1) / 2) * 0.14;
     bullets.push({
-      x: ship.x + Math.cos(a) * (ship.radius + 10),
-      y: ship.y + Math.sin(a) * (ship.radius + 10),
-      vx: Math.cos(a) * 14, vy: Math.sin(a) * 14,
-      squad: ship.squad, ownerId: ship.id, dmg, color, life: 75
+      x: ship.x + Math.cos(a) * (ship.radius + 10), y: ship.y + Math.sin(a) * (ship.radius + 10),
+      vx: Math.cos(a) * 14, vy: Math.sin(a) * 14, squad: ship.squad, ownerId: ship.id, dmg, color, life: 75
     });
   }
   ship.cooldown = isP ? Math.max(6, 16 - saveData.upgrades.fireRate) : 18;
@@ -1118,47 +592,45 @@ window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.cli
 window.addEventListener("mousedown", () => mouse.down = true);
 window.addEventListener("mouseup", () => mouse.down = false);
 
-const joyZone = document.getElementById("joyZone");
-const joyKnob = document.getElementById("joyKnob");
+const joyZone = document.getElementById("joyZone"), joyKnob = document.getElementById("joyKnob");
 joyZone.addEventListener("touchstart", e => { joy.active = true; handleJoy(e); });
 joyZone.addEventListener("touchmove", e => { e.preventDefault(); handleJoy(e); }, { passive: false });
 joyZone.addEventListener("touchend", () => { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = "translate(0,0)"; });
-
 function handleJoy(e) {
-  const rect = joyZone.getBoundingClientRect();
-  const t = e.touches[0];
-  let dx = t.clientX - (rect.left + rect.width / 2);
-  let dy = t.clientY - (rect.top + rect.height / 2);
+  const rect = joyZone.getBoundingClientRect(), t = e.touches[0];
+  let dx = t.clientX - (rect.left + rect.width / 2), dy = t.clientY - (rect.top + rect.height / 2);
   const dist = Math.hypot(dx, dy);
   if (dist > 40) { dx = (dx / dist) * 40; dy = (dy / dist) * 40; }
-  joy.dx = dx / 40; joy.dy = dy / 40;
-  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  joy.dx = dx / 40; joy.dy = dy / 40; joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
 }
-
-let mobileFiring = false;
 const fireBtn = document.getElementById("fireBtn");
 fireBtn.addEventListener("touchstart", e => { e.preventDefault(); mobileFiring = true; });
 fireBtn.addEventListener("touchend", () => mobileFiring = false);
-// === BLOQUE 4 (PARTE B): BUCLE DE JUEGO, RADAR Y CIERRE ===
 function updateGame() {
   const player = ships.find(s => s.isPlayer);
+  if (screenShake > 0) screenShake *= 0.85;
 
   if (Math.random() < 0.015 && meteors.length < 5) {
     meteors.push({ x: (Math.random() - 0.5) * WORLD_SIZE, y: (Math.random() - 0.5) * WORLD_SIZE, timer: 90, r: 45 + Math.random() * 25 });
   }
   for (let i = meteors.length - 1; i >= 0; i--) {
-    meteors[i].timer--;
-    if (meteors[i].timer <= 0) {
+    if (--meteors[i].timer <= 0) {
       const m = meteors[i];
       spawnVFX(m.x, m.y, "explosion", "#f97316");
       craters.push({ x: m.x, y: m.y, r: m.r * 0.8 });
       if (craters.length > 15) craters.shift();
-      ships.forEach(s => { if (s.hp > 0 && Math.hypot(s.x - m.x, s.y - m.y) < m.r + s.radius) s.hp -= 35; });
+      ships.forEach(s => {
+        if (s.hp > 0 && Math.hypot(s.x - m.x, s.y - m.y) < m.r + s.radius) {
+          s.hp -= 35; s.flashTimer = 4;
+          if (s.isPlayer) screenShake = 12;
+        }
+      });
       meteors.splice(i, 1);
     }
   }
 
   ships.forEach(s => {
+    if (s.flashTimer > 0) s.flashTimer--;
     if (s.hp <= 0) {
       if (--s.respawnTimer <= 0) { s.hp = s.maxHp; s.x = (Math.random() - 0.5) * 1400; s.y = (Math.random() - 0.5) * 1400; }
       return;
@@ -1173,10 +645,9 @@ function updateGame() {
       if (joy.active) { mx = joy.dx; my = joy.dy; }
       const len = Math.hypot(mx, my);
       if (len > 0.05) {
-        s.x += (mx / Math.max(1, len)) * spd;
-        s.y += (my / Math.max(1, len)) * spd;
+        s.x += (mx / Math.max(1, len)) * spd; s.y += (my / Math.max(1, len)) * spd;
         if (joy.active) s.angle = Math.atan2(my, mx);
-        spawnVFX(s.x - Math.cos(s.angle) * s.radius, s.y - Math.sin(s.angle) * s.radius, "trail", "#38bdf8");
+        addWingTrails(s);
       }
       if (!isMobile) s.angle = Math.atan2(mouse.y - H / 2, mouse.x - W / 2);
       if ((mouse.down || keys[" "] || mobileFiring) && s.cooldown <= 0) fireLaser(s);
@@ -1190,7 +661,7 @@ function updateGame() {
       });
       if (target) {
         s.angle = Math.atan2(target.y - s.y, target.x - s.x);
-        if (bestD > 260) { s.x += Math.cos(s.angle) * spd * 0.78; s.y += Math.sin(s.angle) * spd * 0.78; }
+        if (bestD > 260) { s.x += Math.cos(s.angle) * spd * 0.78; s.y += Math.sin(s.angle) * spd * 0.78; addWingTrails(s); }
         if (bestD < 680 && s.cooldown <= 0) fireLaser(s);
       }
     }
@@ -1217,10 +688,12 @@ function updateGame() {
     for (let j = 0; j < ships.length; j++) {
       const s = ships[j];
       if (s.hp > 0 && s.squad !== b.squad && Math.hypot(b.x - s.x, b.y - s.y) < s.radius) {
-        s.hp -= b.dmg;
+        s.hp -= b.dmg; s.flashTimer = 3; // Flash blanco 0.05s
+        if (s.isPlayer) screenShake = Math.max(screenShake, 7);
         spawnVFX(b.x, b.y, "hit", b.color);
         if (s.hp <= 0) {
           s.respawnTimer = 150;
+          if (b.ownerId === 0 || s.isPlayer) screenShake = 15; // Screen Shake fuerte al destruir
           spawnVFX(s.x, s.y, "explosion", "#f43f5e");
           gemDrops.push({ x: s.x, y: s.y, val: 15 + saveData.level * 2 });
           if (b.ownerId === 0) {
@@ -1246,16 +719,20 @@ function updateGame() {
 
 function drawGame(time) {
   const player = ships.find(s => s.isPlayer) || { x: 0, y: 0 };
+  const shakeX = screenShake > 0.5 ? (Math.random() - 0.5) * screenShake : 0;
+  const shakeY = screenShake > 0.5 ? (Math.random() - 0.5) * screenShake : 0;
+
   ctx.save();
   ctx.scale(DPR, DPR);
   drawParallaxSpace(ctx, player.x, player.y, W, H);
 
   ctx.save();
-  ctx.translate(W / 2, H / 2);
+  ctx.translate(W / 2 + shakeX, H / 2 + shakeY);
   ctx.scale(CAM_ZOOM, CAM_ZOOM);
   ctx.translate(-player.x, -player.y);
 
   drawWorldEnvironment(ctx, time);
+  drawWingTrails(ctx);
 
   meteors.forEach(m => {
     ctx.strokeStyle = "rgba(249, 115, 22, 0.75)"; ctx.lineWidth = 3;
@@ -1266,10 +743,9 @@ function drawGame(time) {
     ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(g.x, g.y, 9, 0, Math.PI * 2); ctx.fill();
   });
 
-  ctx.save();
-  ctx.globalCompositeOperation = "lighter";
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
   bullets.forEach(b => {
-    ctx.shadowBlur = 12; ctx.shadowColor = b.color; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4;
+    ctx.shadowBlur = 14; ctx.shadowColor = b.color; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * 1.4, b.y - b.vy * 1.4); ctx.stroke();
   });
   ctx.restore();
@@ -1277,47 +753,52 @@ function drawGame(time) {
   ships.forEach(s => {
     if (s.hp <= 0) return;
     ctx.save(); ctx.translate(s.x, s.y);
-    drawDetailedShip(ctx, s.shipId, s.radius, s.angle);
+    drawDetailedShip(ctx, s.shipId, s.radius, s.angle, s.flashTimer > 0);
     ctx.restore();
   });
 
   updateAndDrawVFX(ctx);
   ctx.restore();
 
-  // HUD Anti-Superposición
-  const labels = ships.filter(s => s.hp > 0).map(s => ({
+  // HUD Minimalista (Aliados solo muestran barra compacta si están heridos; sin superposición)
+  const labels = ships.filter(s => s.hp > 0 && (s.isPlayer || s.squad !== 0 || s.hp < s.maxHp)).map(s => ({
     ship: s,
     x: W / 2 + (s.x - player.x) * CAM_ZOOM,
-    y: H / 2 + (s.y - player.y) * CAM_ZOOM - (s.radius * CAM_ZOOM + 16)
+    y: H / 2 + (s.y - player.y) * CAM_ZOOM - (s.radius * CAM_ZOOM + 12)
   })).sort((a, b) => a.y - b.y);
 
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) {
-      if (Math.abs(labels[i].x - labels[j].x) < 82 && Math.abs(labels[i].y - labels[j].y) < 26) {
-        labels[j].y = labels[i].y - 26;
+      if (Math.abs(labels[i].x - labels[j].x) < 68 && Math.abs(labels[i].y - labels[j].y) < 18) {
+        labels[j].y = labels[i].y - 18;
       }
     }
   }
 
   labels.forEach(({ ship, x, y }) => {
     const pct = Math.max(0, ship.hp / ship.maxHp);
+    const isAlly = !ship.isPlayer && ship.squad === 0;
+    const barW = isAlly ? 44 : 62;
     ctx.save();
-    ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+    ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
     if (ship.isPlayer && squadMicOn) {
-      ctx.fillStyle = "#22c55e"; ctx.fillText("🎙️ ESCUADRA", x, y - 18);
+      ctx.fillStyle = "#22c55e"; ctx.fillText("🎙️ ESCUADRA", x, y - 14);
     }
-    ctx.fillStyle = "rgba(3, 8, 20, 0.78)"; ctx.fillRect(x - 40, y - 13, 80, 13);
-    ctx.fillStyle = ship.squad === 0 ? "#38bdf8" : "#f87171"; ctx.fillText(ship.name, x, y - 3);
-    ctx.fillStyle = "rgba(0,0,0,0.85)"; ctx.fillRect(x - 36, y + 2, 72, 6);
+    if (!isAlly) {
+      ctx.fillStyle = ship.isPlayer ? "#38bdf8" : "#f87171";
+      ctx.fillText(ship.name, x, y - 3);
+    }
+    ctx.fillStyle = "rgba(0,0,0,0.75)";
+    ctx.fillRect(x - barW / 2, y + 1, barW, 4);
     ctx.fillStyle = pct > 0.5 ? "#22c55e" : pct > 0.25 ? "#eab308" : "#ef4444";
-    ctx.fillRect(x - 35, y + 3, 70 * pct, 4);
+    ctx.fillRect(x - barW / 2, y + 1, barW * pct, 4);
     ctx.restore();
   });
 
   // Minimapa Radar
   const mapR = 62, mapX = W - mapR - 14, mapY = mapR + 14;
   ctx.save();
-  ctx.fillStyle = "rgba(6, 14, 30, 0.85)"; ctx.strokeStyle = "#00f3ff"; ctx.lineWidth = 2;
+  ctx.fillStyle = "rgba(6, 14, 30, 0.82)"; ctx.strokeStyle = "#00f3ff"; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.arc(mapX, mapY, mapR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   ships.forEach(s => {
     if (s.hp <= 0) return;
