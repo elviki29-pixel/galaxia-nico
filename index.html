@@ -119,11 +119,11 @@ const canvas = document.getElementById("c");
 const ctx = canvas.getContext("2d");
 let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
 addEventListener("resize", () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
-let st = { lvl: 1, xp: 0, gems: 500, ship: 0, unlocked:, weapon: "laser", shieldLvl: 1 };
+let st = { lvl: 1, xp: 0, gems: 500, ship: 0, unlocked: new Array(1).fill(0), weapon: "laser", shieldLvl: 1 };
 try {
   let saved = JSON.parse(localStorage.getItem("gn_save3"));
   if (saved) st = Object.assign(st, saved);
-  if (!Array.isArray(st.unlocked) || st.unlocked.length === 0) st.unlocked =;
+  if (!Array.isArray(st.unlocked) || st.unlocked.length === 0) st.unlocked = new Array(1).fill(0);
 } catch (e) {}
 function save() {
   try { localStorage.setItem("gn_save3", JSON.stringify(st)); } catch (e) {}
@@ -131,6 +131,7 @@ function save() {
   document.getElementById("gems").textContent = st.gems;
 }
 save();
+
 
 const ships = [
   { name: "Viper PS2", col: "#00f3ff", sec: "#003566", spd: 520, spec: "Láser Rápido", lvl: 1, price: 0, shot: "single" },
