@@ -3,40 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Galaxia Nico 4.0 Pro — Edición HD</title>
+<title>Galaxia Nico 4.0 Pro — Edición Marte HD</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
-body{background:#02010a;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
+body{background:#090204;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
 canvas{display:block;width:100vw;height:100vh}
 .top-bar{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px}
 .hud-left{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
-.bars-box{background:rgba(5,10,25,.88);border:1px solid rgba(0,243,255,.55);border-radius:12px;padding:7px 11px;min-width:215px;backdrop-filter:blur(6px)}
-.bar-row{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:3px;color:#bde0fe}
+.bars-box{background:rgba(15,6,8,.88);border:1px solid rgba(255,120,65,.6);border-radius:12px;padding:7px 11px;min-width:215px;backdrop-filter:blur(6px)}
+.bar-row{display:flex;justify-content:space-between;font-size:11px;font-weight:bold;margin-bottom:3px;color:#ffd6c9}
 .bar-bg{width:100%;height:9px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-bottom:5px}
 .bar-fill-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff2a55,#00ff88);transition:width .12s}
 .bar-fill-shd{width:100%;height:100%;background:linear-gradient(90deg,#0077ff,#00f3ff);transition:width .12s}
-.pill{background:rgba(5,10,25,.85);border:1px solid rgba(0,243,255,.5);border-radius:20px;padding:5px 12px;pointer-events:auto;backdrop-filter:blur(6px);font-size:12px;display:flex;align-items:center;gap:8px}
+.pill{background:rgba(15,6,8,.85);border:1px solid rgba(255,120,65,.55);border-radius:20px;padding:5px 12px;pointer-events:auto;backdrop-filter:blur(6px);font-size:12px;display:flex;align-items:center;gap:8px}
 .btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:none;color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
 .btn-gold{background:linear-gradient(135deg,#ffd700,#ff8800);color:#000}
 .btn-purp{background:linear-gradient(135deg,#b000ff,#ff0077);color:#fff}
-.drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(6,12,30,.96);border:1px solid #00f3ff;border-radius:14px;padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
-.modal{display:none;position:fixed;inset:3%;background:rgba(5,9,24,.98);border:2px solid #00f3ff;border-radius:16px;padding:18px;z-index:35;overflow-y:auto}
+.drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(15,6,10,.96);border:1px solid #ff7841;border-radius:14px;padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
+.modal{display:none;position:fixed;inset:3%;background:rgba(12,5,8,.98);border:2px solid #ff7841;border-radius:16px;padding:18px;z-index:35;overflow-y:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-top:12px}
-.card{background:linear-gradient(180deg,#101b42,#080e24);border:1px solid #2b4c7e;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.card{background:linear-gradient(180deg,#240d10,#110507);border:1px solid #6e2820;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
 #joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.12);border:2px solid rgba(0,243,255,.55);z-index:15;touch-action:none}
 #fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 20px rgba(255,17,85,.75);touch-action:none}
-.full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(12,24,64,.88) 0%,rgba(2,4,14,.96) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
+.full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(55,16,12,.9) 0%,rgba(10,3,5,.97) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
 #endOverlay{display:none;z-index:40}
 </style>
 </head>
 <body>
 <div id="startMenu" class="full-screen-menu">
-  <div style="font-size:13px;letter-spacing:3px;color:#00f3ff;margin-bottom:6px;font-weight:bold">GRÁFICOS HD • ESCUADRAS Y METEORITOS</div>
-  <h1 style="font-size:38px;background:linear-gradient(90deg,#00f3ff,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
-  <p style="color:#a0c4ff;font-size:14px;max-width:460px;margin-bottom:24px">20 naves con evolución por nivel, cámara panorámica ampliada, giro aerodinámico y arsenal de armas en batalla.</p>
+  <div style="font-size:13px;letter-spacing:3px;color:#ff9e6d;margin-bottom:6px;font-weight:bold">BATALLA EN MARTE • GRÁFICOS HD</div>
+  <h1 style="font-size:38px;background:linear-gradient(90deg,#ff9e6d,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
+  <p style="color:#ffd6c9;font-size:14px;max-width:460px;margin-bottom:24px">Combate sobre el planeta Marte, sala con código para amigos, armas en el suelo, chispas de choque y naves en candela.</p>
   <div style="display:flex;flex-direction:column;gap:11px;width:100%;max-width:295px">
     <button class="btn btn-gold" style="padding:15px;font-size:18px" onclick="enterGame()">🚀 JUGAR PARTIDA</button>
-    <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('modesModal')">🎮 MODALIDADES (1v1 - 21J)</button>
+    <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('modesModal')">🎮 MODALIDADES (1v1 - 20J)</button>
+    <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('roomModal')">👥 JUGAR CON AMIGOS (CÓDIGO)</button>
     <button class="btn btn-purp" style="padding:12px;font-size:14px" onclick="installApp()">📲 INSTALAR APP ANDROID</button>
   </div>
 </div>
@@ -53,7 +54,7 @@ canvas{display:block;width:100vw;height:100vh}
       <span>⭐ Nv.<b id="lvl">1</b></span>
       <span>💎 <b id="gems">500</b></span>
       <span>💀 <b id="kills">0</b></span>
-      <span>🛸 <b id="alive">21</b></span>
+      <span>🛸 <b id="alive">20</b></span>
     </div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
@@ -64,14 +65,15 @@ canvas{display:block;width:100vw;height:100vh}
   </div>
 </div>
 <div id="menuDrawer" class="drawer">
-  <button class="btn" onclick="openModal('modesModal')">🎮 MODALIDADES (21J)</button>
+  <button class="btn" onclick="openModal('modesModal')">🎮 MODALIDADES (20J)</button>
+  <button class="btn" onclick="openModal('roomModal')">👥 SALA CON AMIGOS</button>
   <button class="btn" onclick="returnToMainMenu()">🏠 MENÚ PRINCIPAL</button>
   <button class="btn btn-purp" onclick="installApp()">📲 APP ANDROID</button>
 </div>
 
 <div id="endOverlay" class="full-screen-menu">
   <h1 id="endTitle" style="font-size:38px;color:#ff2a55;margin-bottom:10px;text-transform:uppercase">¡NAVE DESTRUIDA!</h1>
-  <p id="endSub" style="font-size:18px;color:#a0c4ff;margin-bottom:24px">Has sido eliminado de la batalla.</p>
+  <p id="endSub" style="font-size:18px;color:#ffd6c9;margin-bottom:24px">Has sido eliminado de la batalla.</p>
   <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
     <button class="btn btn-gold" style="padding:14px 28px;font-size:17px" onclick="startNewMatch()">🔄 INICIAR NUEVA PARTIDA</button>
     <button class="btn" style="padding:14px 22px;font-size:16px" onclick="returnToMainMenu()">🏠 VOLVER AL MENÚ</button>
@@ -86,9 +88,25 @@ canvas{display:block;width:100vw;height:100vh}
     <div class="card"><h3>6 Pilotos</h3><p style="font-size:12px;color:#aaa">Arena rápida</p><button class="btn" onclick="setMode('6')">ENTRAR</button></div>
     <div class="card"><h3>2 vs 2</h3><p style="font-size:12px;color:#00ff88">Equipos de 2 (Sin fuego amigo)</p><button class="btn" onclick="setMode('2v2')">ENTRAR</button></div>
     <div class="card"><h3>3 vs 3</h3><p style="font-size:12px;color:#00ff88">Escuadras de 3 (Sin fuego amigo)</p><button class="btn" onclick="setMode('3v3')">ENTRAR</button></div>
-    <div class="card"><h3>21 Jugadores</h3><p style="font-size:12px;color:#ffd700">7 Escuadras de 3 (Batalla Real)</p><button class="btn btn-gold" onclick="setMode('21')">ENTRAR</button></div>
+    <div class="card"><h3>20 Pilotos (FFA)</h3><p style="font-size:12px;color:#ffd700">Todos contra todos (Sin equipos)</p><button class="btn btn-gold" onclick="setMode('21')">ENTRAR</button></div>
   </div>
 </div>
+
+<div id="roomModal" class="modal">
+  <h2>👥 SALA CON AMIGOS <button class="btn" style="float:right" onclick="closeModals()">X</button></h2>
+  <p style="color:#ffd6c9;margin:10px 0;font-size:14px">Comparte tu código de sala o escribe el de un amigo para entrar juntos en la misma escuadra:</p>
+  <div style="background:rgba(255,120,65,0.12);border:1px solid #ff7841;border-radius:12px;padding:14px;text-align:center;margin-bottom:14px">
+    <div style="font-size:12px;color:#ff9e6d">TU CÓDIGO DE SALA:</div>
+    <div id="myRoomCode" style="font-size:28px;font-weight:bold;color:#ffd700;letter-spacing:4px;margin:6px 0">MARTE-742</div>
+    <button class="btn btn-gold" onclick="copyRoomCode()">📋 COPIAR CÓDIGO Y ENTRAR</button>
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+    <input id="joinCodeInput" placeholder="Ej: MARTE-742" style="padding:10px;border-radius:10px;border:1px solid #ff7841;background:#1c080a;color:#fff;font-size:15px;text-transform:uppercase;text-align:center;width:160px">
+    <button class="btn" onclick="joinFriendRoom()">🚀 UNIRSE A SALA</button>
+  </div>
+</div>
+
+<div id="wpnBanner" style="display:none;position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:rgba(15,6,8,0.92);border:1px solid #ffd700;color:#ffd700;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:bold;z-index:12;pointer-events:none">⚡ ARMA ACTIVA: TRIPLE 3X</div>
 
 <div id="joy"></div>
 <button id="fireBtn">FUEGO</button>
@@ -161,21 +179,46 @@ function playSfx(f1, f2, dur) {
 function installApp() { alert("Para instalar como App:\n1. Abre el menú del navegador (⋮ o Compartir).\n2. Selecciona 'Agregar a la pantalla principal' o 'Instalar aplicación'."); }
 function toggleDrawer() { let d = document.getElementById("menuDrawer"); d.style.display = d.style.display === "flex" ? "none" : "flex"; }
 function openModal(id) { document.getElementById("menuDrawer").style.display = "none"; document.getElementById(id).style.display = "block"; }
-function closeModals() { document.getElementById("modesModal").style.display = "none"; }
-let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,kills:0,squad:0,dead:false,wpnTimer:0};
-let world = {players:{},bullets:[],boxes:[],heals:[],weapons:[],rocks:[],zone:2300};
+function closeModals() { document.getElementById("modesModal").style.display = "none"; document.getElementById("roomModal").style.display = "none"; }
+let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,hitFlash:0,kills:0,squad:0,dead:false,wpnTimer:0};
+let world = {players:{},bullets:[],boxes:[],heals:[],weapons:[],wrecks:[],zone:2450};
 let parts = [], shockwaves = [], trails = [], meteors = [], craters = [];
 let cam = {x:0,y:0}, inMenu = true, matchEnded = false, currentMode = "21", timeLeft = 900;
+let activeRoomCode = "MARTE-" + Math.floor(100 + Math.random() * 899), friendSquadNames = [];
+
+window.addEventListener("load", () => {
+  let el = document.getElementById("myRoomCode");
+  if (el) el.textContent = activeRoomCode;
+});
+
+function copyRoomCode() {
+  try { navigator.clipboard.writeText(activeRoomCode); } catch (e) {}
+  alert("Código " + activeRoomCode + " copiado. ¡Entrando a la sala con tus amigos!");
+  friendSquadNames = ["Amigo_VIP1", "Amigo_VIP2"];
+  setMode("21");
+}
+
+function joinFriendRoom() {
+  let inp = document.getElementById("joinCodeInput").value.trim().toUpperCase();
+  if (!inp) return alert("Escribe el código de sala de tu amigo.");
+  activeRoomCode = inp;
+  friendSquadNames = ["Líder_" + inp.slice(-3), "Escolta_RD"];
+  alert("Conectado a la sala " + inp + " en la misma escuadra.");
+  setMode("21");
+}
 
 function getMaxShd() { return 60 + Math.min(180, Math.floor((st.lvl - 1) / 3) * 30); }
 function areAllies(s1, s2) { return s1 > 0 && s2 > 0 && s1 === s2; }
-
-const stars = Array.from({length:280}, (_, i) => ({
+const stars = Array.from({length:220}, (_, i) => ({
   x: Math.random() * 4000, y: Math.random() * 4000,
-  s: i % 3 === 0 ? 2.8 : (i % 2 === 0 ? 1.8 : 1.1),
-  par: i % 3 === 0 ? 0.38 : (i % 2 === 0 ? 0.22 : 0.09),
-  c: i % 4 === 0 ? "#7df9ff" : (i % 5 === 0 ? "#ffd166" : "#ffffff")
+  s: i % 3 === 0 ? 2.5 : 1.5, par: 0.15,
+  c: i % 4 === 0 ? "#ffd166" : "#ffffff"
 }));
+
+const marsCraters = Array.from({length:38}, (_, i) => {
+  let a = (i / 38) * 6.28 + (i % 5) * 0.3, d = 180 + ((i * 197) % 2100);
+  return { x: Math.cos(a) * d, y: Math.sin(a) * d, r: 45 + (i % 6) * 28 };
+});
 
 function boom(x, y, col, n) {
   if (n >= 35) shockwaves.push({x, y, r:14, maxR:230, life:0.48, col});
@@ -192,88 +235,75 @@ function spawnMeteor() {
   let tx = Math.cos(a) * d, ty = Math.sin(a) * d;
   meteors.push({tx, ty, x:tx - 650, y:ty - 850, timer:1.35, maxT:1.35, r:95});
 }
+
 const FIELD_WEAPONS = [
   { id: "triple", name: "TRIPLE 3X", col: "#00f3ff" },
-  { id: "photon", name: "FOTÓN", col: "#ffd700" },
-  { id: "missile", name: "PLASMA", col: "#ff2a55" },
-  { id: "emp", name: "PULSO", col: "#b5179e" }
+  { id: "photon", name: "FOTÓN VELOZ", col: "#ffd700" },
+  { id: "missile", name: "PLASMA +DMG", col: "#ff2a55" },
+  { id: "emp", name: "PULSO GIGANTE", col: "#b5179e" }
 ];
 
 function spawnFieldWeapon() {
-  let a = Math.random() * 6.28, d = 180 + Math.random() * (world.zone - 320);
+  let a = Math.random() * 6.28, d = 160 + Math.random() * (world.zone - 280);
   let fw = FIELD_WEAPONS.at(Math.floor(Math.random() * FIELD_WEAPONS.length));
   world.weapons.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, id: fw.id, name: fw.name, col: fw.col });
 }
 
 function spawnWorldEntities() {
-  world.rocks = []; world.boxes = []; world.heals = []; world.weapons = [];
-  for (let i = 0; i < 24; i++) {
-    let a = (i / 24) * 6.28 + Math.random() * 0.2, d = 380 + Math.random() * 1450;
-    let rx = Math.cos(a) * d, ry = Math.sin(a) * d, rr = 48 + Math.random() * 38;
-    let pts = [];
-    for (let s = 0; s < 9; s++) {
-      let sa = (s / 9) * 6.28, sr = rr * (0.8 + Math.random() * 0.35);
-      pts.push({ x: Math.cos(sa) * sr, y: Math.sin(sa) * sr });
-    }
-    world.rocks.push({ x: rx, y: ry, r: rr, pts });
-  }
-  for (let i = 0; i < 18; i++) {
-    let a = Math.random() * 6.28, d = 250 + Math.random() * 1650;
+  world.boxes = []; world.heals = []; world.weapons = []; world.wrecks = [];
+  for (let i = 0; i < 20; i++) {
+    let a = Math.random() * 6.28, d = 220 + Math.random() * 1900;
     world.boxes.push({ x: Math.cos(a) * d, y: Math.sin(a) * d });
   }
-  for (let i = 0; i < 14; i++) {
-    let a = Math.random() * 6.28, d = 250 + Math.random() * 1650;
+  for (let i = 0; i < 16; i++) {
+    let a = Math.random() * 6.28, d = 220 + Math.random() * 1900;
     world.heals.push({ x: Math.cos(a) * d, y: Math.sin(a) * d });
   }
-  for (let i = 0; i < 24; i++) spawnFieldWeapon();
-}
-
-function resolveRockCollision(ent, bodyRad) {
-  for (let rk of world.rocks) {
-    let dx = ent.x - rk.x, dy = ent.y - rk.y, dist = Math.hypot(dx, dy), minD = rk.r + bodyRad;
-    if (dist < minD && dist > 0.01) {
-      let push = (minD - dist);
-      ent.x += (dx / dist) * push; ent.y += (dy / dist) * push;
-    }
-  }
+  for (let i = 0; i < 28; i++) spawnFieldWeapon();
 }
 function setupMatch(mode) {
   currentMode = mode;
   world.players = {}; world.bullets = []; parts = []; shockwaves = []; trails = []; meteors = []; craters = [];
-  world.zone = 2300; timeLeft = 900; matchEnded = false;
-  me.maxHp = 250; me.hp = 250; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0;
-  me.dead = false; me.kills = 0; me.wpnTimer = 0;
+  world.zone = 2450; timeLeft = 900; matchEnded = false;
+  me.maxHp = 250; me.hp = 250; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0; me.hitFlash = 0;
+  me.dead = false; me.kills = 0; me.wpnTimer = 0; st.weapon = "laser";
   document.getElementById("kills").textContent = "0";
   document.getElementById("endOverlay").style.display = "none";
 
-  let totalBots = 20, teamSize = 3, isFFA = false;
+  let totalBots = 19, teamSize = 3, isFFA = false;
   if (mode === "1v1") { totalBots = 1; isFFA = true; }
   else if (mode === "4") { totalBots = 3; isFFA = true; }
   else if (mode === "6") { totalBots = 5; isFFA = true; }
   else if (mode === "2v2") { totalBots = 3; teamSize = 2; }
   else if (mode === "3v3") { totalBots = 5; teamSize = 3; }
+  else if (mode === "21") { totalBots = 19; isFFA = true; }
 
-  me.squad = isFFA ? 0 : 1;
-  let spawnR = 1480, myAng = Math.random() * 6.28;
+  let hasFriends = friendSquadNames.length > 0;
+  me.squad = (isFFA && !hasFriends) ? 0 : 1;
+  let spawnR = 1580, myAng = Math.random() * 6.28;
   me.x = Math.cos(myAng) * spawnR; me.y = Math.sin(myAng) * spawnR;
   me.angle = Math.atan2(-me.y, -me.x); me.targetAng = me.angle;
   cam.x = me.x; cam.y = me.y;
 
   let shuffledNames = [...realNames].sort(() => Math.random() - 0.5);
   for (let i = 0; i < totalBots; i++) {
-    let slot = i + 1, sq = isFFA ? 0 : Math.floor(slot / teamSize) + 1;
+    let slot = i + 1;
+    let sq = isFFA ? 0 : Math.floor(slot / teamSize) + 1;
+    let botName = shuffledNames.at(i % shuffledNames.length);
+    if (hasFriends && i < friendSquadNames.length) {
+      sq = 1;
+      botName = "⭐ " + friendSquadNames.at(i);
+    }
     let ang = myAng + ((i + 1) / (totalBots + 1)) * 6.28;
     let bx = Math.cos(ang) * spawnR, by = Math.sin(ang) * spawnR;
     world.players["bot_" + i] = {
-      id: "bot_" + i, name: shuffledNames.at(i % shuffledNames.length),
+      id: "bot_" + i, name: botName,
       x: bx, y: by, vx: 0, vy: 0, angle: Math.atan2(-by, -bx), turnRate: 0,
-      hp: 250, maxHp: 250, shd: 60, maxShd: 60, shdHit: 0,
+      hp: 250, maxHp: 250, shd: 60, maxShd: 60, shdHit: 0, hitFlash: 0,
       ship: Math.floor(Math.random() * ships.length), squad: sq, ls: 0
     };
   }
   spawnWorldEntities();
-  resolveRockCollision(me, 65);
-  for (let k in world.players) resolveRockCollision(world.players[k], 65);
   updateAliveCount();
 }
 
@@ -293,7 +323,7 @@ function checkMatchOutcome() {
     matchEnded = true; st.gems += 120; st.xp += 60;
     if (st.xp >= 100 && st.lvl < 1000) { st.lvl++; st.xp = 0; }
     save();
-    document.getElementById("endTitle").textContent = "¡VICTORIA GALÁCTICA!";
+    document.getElementById("endTitle").textContent = "¡VICTORIA EN MARTE!";
     document.getElementById("endTitle").style.color = "#00ff88";
     document.getElementById("endSub").textContent = "Has ganado +120 💎 y +60 XP.";
     document.getElementById("endOverlay").style.display = "flex";
@@ -301,12 +331,12 @@ function checkMatchOutcome() {
     matchEnded = true;
     document.getElementById("endTitle").textContent = "¡NAVE DESTRUIDA!";
     document.getElementById("endTitle").style.color = "#ff2a55";
-    document.getElementById("endSub").textContent = "Tu escuadra ha sido eliminada.";
+    document.getElementById("endSub").textContent = "Tu nave ardió en la superficie de Marte.";
     document.getElementById("endOverlay").style.display = "flex";
   }
 }
 
-function enterGame() { document.getElementById("startMenu").style.display = "none"; inMenu = false; setupMatch(currentMode); }
+function enterGame() { friendSquadNames = []; document.getElementById("startMenu").style.display = "none"; inMenu = false; setupMatch(currentMode); }
 function setMode(m) { closeModals(); document.getElementById("startMenu").style.display = "none"; inMenu = false; setupMatch(m); }
 function startNewMatch() { setupMatch(currentMode); }
 function returnToMainMenu() { document.getElementById("menuDrawer").style.display = "none"; document.getElementById("endOverlay").style.display = "none"; document.getElementById("startMenu").style.display = "flex"; inMenu = true; }
@@ -315,9 +345,9 @@ setInterval(() => {
   if (!inMenu && !matchEnded && timeLeft > 0) {
     timeLeft--;
     document.getElementById("timer").textContent = String(Math.floor(timeLeft / 60)).padStart(2, "0") + ":" + String(timeLeft % 60).padStart(2, "0");
-    if (world.zone > 550) world.zone -= 1.8;
+    if (world.zone > 600) world.zone -= 1.8;
     if (timeLeft % 3 === 0) { spawnMeteor(); if (Math.random() < 0.6) spawnMeteor(); }
-    if (world.weapons.length < 20) spawnFieldWeapon();
+    if (world.weapons.length < 24) spawnFieldWeapon();
   }
 }, 1000);
 const keys = {};
@@ -346,11 +376,11 @@ fireBtn.addEventListener("mousedown", () => { isFiringHold = true; shoot(); });
 addEventListener("mouseup", () => { isFiringHold = false; });
 
 function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
-  let dmg = 18 + (wpn === "missile" ? 20 : 0) + (wpn === "photon" ? 15 : 0);
-  let spd = wpn === "photon" ? 1420 : 1220, rad = wpn === "emp" ? 9 : 5.2;
+  let dmg = 9 + (wpn === "missile" ? 8 : 0) + (wpn === "photon" ? 6 : 0);
+  let spd = wpn === "photon" ? 1350 : 1150, rad = wpn === "emp" ? 9 : 5;
   let addB = (a, off = 0, dMult = 1, rAdd = 0) => {
     let px = x + Math.cos(ang + 1.57) * off, py = y + Math.sin(ang + 1.57) * off;
-    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad:rad+rAdd, col:sp.col, owner, squad, life:1.35});
+    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad:rad+rAdd, col:sp.col, owner, squad, life:1.45});
   };
   let pattern = sp.shot;
   if (pattern === "twin" || pattern === "fang") { addB(ang, -18); addB(ang, 18); }
@@ -360,7 +390,7 @@ function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
   else if (pattern === "swarm" || pattern === "hellfire") { [-0.24,-0.12,0,0.12,0.24].forEach(o => addB(ang + o, 0, 0.75)); }
   else if (pattern === "nova" || pattern === "dragon" || pattern === "phoenix") { [-0.28,-0.18,-0.08,0,0.08,0.18,0.28].forEach(o => addB(ang + o, 0, 0.8)); }
   else { addB(ang); }
-  if (wpn === "triple") { addB(ang - 0.22, 0, 0.75); addB(ang + 0.22, 0, 0.75); }
+  if (wpn === "triple") { addB(ang - 0.22, 0, 0.85); addB(ang + 0.22, 0, 0.85); }
 }
 
 function shoot() {
@@ -372,24 +402,61 @@ function shoot() {
   shockwaves.push({x:me.x+Math.cos(me.angle)*70, y:me.y+Math.sin(me.angle)*70, r:5, maxR:42, life:0.14, col:sp.col});
   fireShipPattern(me.x, me.y, me.angle, sp, me.id, me.squad, st.weapon);
 }
-function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly) {
+let lastSparkTime = 0;
+function resolveShipCollisions(now) {
+  const SHIP_RAD = 64;
+  let list = [];
+  if (!inMenu && !me.dead) list.push(me);
+  for (let k in world.players) {
+    if (world.players[k]) list.push(world.players[k]);
+  }
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      let a = list.at(i), b = list.at(j);
+      let dx = b.x - a.x, dy = b.y - a.y;
+      let dist = Math.hypot(dx, dy);
+      let minD = SHIP_RAD * 2;
+      if (dist < minD && dist > 0.01) {
+        let overlap = (minD - dist) * 0.52;
+        let nx = dx / dist, ny = dy / dist;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+
+        if (now - lastSparkTime > 75) {
+          lastSparkTime = now;
+          let cx = (a.x + b.x) * 0.5, cy = (a.y + b.y) * 0.5;
+          for (let s = 0; s < 7; s++) {
+            let sa = Math.random() * 6.28, sp = 90 + Math.random() * 240;
+            parts.push({
+              x: cx, y: cy,
+              vx: Math.cos(sa) * sp, vy: Math.sin(sa) * sp,
+              life: 0.18 + Math.random() * 0.18,
+              col: s % 2 === 0 ? "#ffd700" : "#ffffff",
+              sz: 2.5 + Math.random() * 3
+            });
+          }
+          if (a === me || b === me) playSfx(240, 90, 0.05);
+        }
+      }
+    }
+  }
+}
+
+function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly, hitFlash) {
   const SHIP_SCALE = 1.95;
   const bankTilt = Math.max(-0.52, Math.min(0.52, (turnRate || 0) * 0.22));
   const wingCompress = Math.cos(bankTilt);
 
   ctx.save(); ctx.translate(x, y);
 
-  // Sombra proyectada HD
   ctx.save(); ctx.translate(28, 32); ctx.rotate(ang);
   ctx.scale(SHIP_SCALE, SHIP_SCALE * wingCompress);
   ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
   ctx.beginPath(); ctx.moveTo(60, 0); ctx.lineTo(-14, -44); ctx.lineTo(-38, 0); ctx.lineTo(-14, 44); ctx.closePath(); ctx.fill();
   ctx.restore();
 
-  // Cuerpo de la nave en alta definición
   ctx.save(); ctx.rotate(ang); ctx.scale(SHIP_SCALE, SHIP_SCALE * wingCompress);
 
-  // Propulsores dobles de plasma
   let pulse = 0.88 + Math.random() * 0.28, flameLen = 82 * pulse;
   let fg = ctx.createLinearGradient(-28, 0, -flameLen, 0);
   fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.3, sp.col); fg.addColorStop(1, "transparent");
@@ -397,7 +464,6 @@ function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turn
   ctx.beginPath(); ctx.moveTo(-28, -15); ctx.lineTo(-flameLen, -8); ctx.lineTo(-28, -3); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-28, 3); ctx.lineTo(-flameLen, 8); ctx.lineTo(-28, 15); ctx.fill();
 
-  // Alas principales con degradado metálico 3 tonos
   let wg = ctx.createLinearGradient(-38, -44, 24, 44);
   wg.addColorStop(0, sp.col); wg.addColorStop(0.5, sp.sec || "#1e3a5f"); wg.addColorStop(1, sp.col);
   ctx.fillStyle = wg; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.7;
@@ -406,23 +472,28 @@ function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turn
   ctx.lineTo(-35, -8); ctx.lineTo(-35, 8); ctx.lineTo(-24, 11); ctx.lineTo(-38, 28); ctx.lineTo(-14, 44); ctx.lineTo(15, 13);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Paneles interiores de fuselaje y líneas de detalle HD
   ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
   ctx.beginPath(); ctx.moveTo(48, 0); ctx.lineTo(8, -9); ctx.lineTo(-22, -7); ctx.lineTo(-22, 7); ctx.lineTo(8, 9); ctx.closePath(); ctx.fill();
 
   ctx.strokeStyle = sp.col; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(4, -12); ctx.lineTo(-20, -34); ctx.moveTo(4, 12); ctx.lineTo(-20, 34); ctx.stroke();
 
-  // Luces de navegación en puntas de alas
   ctx.fillStyle = "#ffffff";
   ctx.beginPath(); ctx.arc(-14, -42, 2.2, 0, 6.28); ctx.arc(-14, 42, 2.2, 0, 6.28); ctx.fill();
 
-  // Cabina cristalina con reflejo especular
   let cg = ctx.createLinearGradient(0, -8, 32, 8);
   cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.4, "#00f3ff"); cg.addColorStop(1, "#020817");
   ctx.fillStyle = cg;
   ctx.beginPath(); ctx.moveTo(36, 0); ctx.lineTo(11, -7); ctx.lineTo(-9, 0); ctx.lineTo(11, 7); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 0.9; ctx.stroke();
+
+  if (hitFlash > 0) {
+    ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.92, hitFlash)})`;
+    ctx.beginPath();
+    ctx.moveTo(60, 0); ctx.lineTo(15, -13); ctx.lineTo(-14, -44); ctx.lineTo(-38, -28); ctx.lineTo(-24, -11);
+    ctx.lineTo(-35, -8); ctx.lineTo(-35, 8); ctx.lineTo(-24, 11); ctx.lineTo(-38, 28); ctx.lineTo(-14, 44); ctx.lineTo(15, 13);
+    ctx.closePath(); ctx.fill();
+  }
 
   ctx.restore();
 
@@ -450,6 +521,7 @@ function loop(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   let arenaWall = world.zone - 95;
   if (me.shdHit > 0) me.shdHit = Math.max(0, me.shdHit - dt * 4);
+  if (me.shdHit <= 0 && me.shd < me.maxShd) me.shd = Math.min(me.maxShd, me.shd + 8 * dt);
   if (me.wpnTimer > 0) { me.wpnTimer -= dt; if (me.wpnTimer <= 0) st.weapon = "laser"; }
 
   if (!inMenu && !me.dead && !matchEnded) {
@@ -472,7 +544,6 @@ function loop(now) {
     me.angle += appliedTurn;
     me.turnRate = me.turnRate * 0.78 + (appliedTurn / Math.max(0.001, dt)) * 0.22;
 
-    resolveRockCollision(me, 62);
     let dist = Math.hypot(me.x, me.y);
     if (dist > arenaWall) { me.x *= arenaWall / dist; me.y *= arenaWall / dist; }
     cam.x = me.x; cam.y = me.y;
@@ -507,25 +578,28 @@ function loop(now) {
     p.angle += Math.max(-4.2 * dt, Math.min(4.2 * dt, diff));
     p.turnRate = (p.angle - prevAng) * 8;
     p.x += Math.cos(p.angle) * 420 * dt; p.y += Math.sin(p.angle) * 420 * dt;
-    resolveRockCollision(p, 62);
-    if (!inMenu && !matchEnded && nearest && minD < 1400 && now - (p.ls || 0) > 360 + (idx % 3) * 55) {
+    if (!inMenu && !matchEnded && nearest && minD < 1350 && now - (p.ls || 0) > 580 + (idx % 3) * 80) {
       p.ls = now;
       fireShipPattern(p.x, p.y, Math.atan2(nearest.y - p.y, nearest.x - p.x), ships.at(p.ship % ships.length), k, p.squad, "laser");
     }
   });
 
+  resolveShipCollisions(now);
+
   for (let i = world.bullets.length - 1; i >= 0; i--) {
     let b = world.bullets.at(i);
     b.x += Math.cos(b.angle) * b.speed * dt; b.y += Math.sin(b.angle) * b.speed * dt; b.life -= dt;
     if (b.life <= 0) { world.bullets.splice(i, 1); continue; }
-    let hit = false;
-    for (let rk of world.rocks) { if (Math.hypot(b.x - rk.x, b.y - rk.y) < rk.r) { boom(b.x, b.y, b.col, 6); hit = true; break; } }
-    if (hit) { world.bullets.splice(i, 1); continue; }
     if (!inMenu && !me.dead && b.owner !== "me" && !areAllies(me.squad, b.squad) && Math.hypot(b.x - me.x, b.y - me.y) < 58) {
       let dmg = b.dmg;
+      me.hitFlash = 1;
       if (me.shd > 0) { let ab = Math.min(me.shd, dmg); me.shd -= ab; dmg -= ab; me.shdHit = 1; }
       me.hp -= dmg;
-      if (me.hp <= 0) { me.hp = 0; me.dead = true; boom(me.x, me.y, "#ff2a55", 45); checkMatchOutcome(); }
+      if (me.hp <= 0) {
+        me.hp = 0; me.dead = true; boom(me.x, me.y, "#ff2a55", 45);
+        world.wrecks.push({x: me.x, y: me.y, ang: me.angle, life: 25});
+        checkMatchOutcome();
+      }
       world.bullets.splice(i, 1); continue;
     }
     for (let k in world.players) {
@@ -533,10 +607,12 @@ function loop(now) {
       if (!p || b.owner === k || areAllies(p.squad, b.squad)) continue;
       if (Math.hypot(b.x - p.x, b.y - p.y) < 58) {
         let dmg = b.dmg;
+        p.hitFlash = 1;
         if (p.shd > 0) { let ab = Math.min(p.shd, dmg); p.shd -= ab; dmg -= ab; p.shdHit = 1; }
         p.hp -= dmg;
         if (p.hp <= 0) {
           boom(p.x, p.y, ships.at(p.ship % ships.length).col, 42);
+          world.wrecks.push({x: p.x, y: p.y, ang: p.angle, life: 25});
           if (b.owner === "me") { me.kills++; st.gems += 15; document.getElementById("kills").textContent = me.kills; save(); }
           delete world.players[k]; checkMatchOutcome();
         }
@@ -549,9 +625,20 @@ function loop(now) {
     m.x += (m.tx - m.x) * 4 * dt; m.y += (m.ty - m.y) * 4 * dt;
     if (m.timer <= 0) {
       boom(m.tx, m.ty, "#ff6b00", 38); craters.push({x: m.tx, y: m.ty, r: m.r * 0.75, life: 14});
-      if (!me.dead && Math.hypot(me.x - m.tx, me.y - m.ty) < m.r + 45) { me.hp -= 65; if (me.hp <= 0) { me.dead = true; checkMatchOutcome(); } }
+      if (!me.dead && Math.hypot(me.x - m.tx, me.y - m.ty) < m.r + 45) {
+        me.hp -= 65; me.hitFlash = 1;
+        if (me.hp <= 0) { me.dead = true; world.wrecks.push({x: me.x, y: me.y, ang: me.angle, life: 25}); checkMatchOutcome(); }
+      }
       meteors.splice(i, 1);
     }
+  }
+
+  let wpnBan = document.getElementById("wpnBanner");
+  if (wpnBan) {
+    if (me.wpnTimer > 0 && st.weapon !== "laser") {
+      wpnBan.style.display = "block";
+      wpnBan.textContent = `⚡ ARMA ACTIVA: ${st.weapon.toUpperCase()} (${Math.ceil(me.wpnTimer)}s)`;
+    } else wpnBan.style.display = "none";
   }
 
   parts.forEach((pt, i) => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; if (pt.life <= 0) parts.splice(i, 1); });
@@ -559,51 +646,61 @@ function loop(now) {
   shockwaves.forEach((sw, i) => { sw.r += (sw.maxR - sw.r) * 8 * dt; sw.life -= dt; if (sw.life <= 0) shockwaves.splice(i, 1); });
   craters.forEach((cr, i) => { cr.life -= dt; if (cr.life <= 0) craters.splice(i, 1); });
 
-  let bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
-  bg.addColorStop(0, "#0b1938"); bg.addColorStop(0.55, "#050b1c"); bg.addColorStop(1, "#02030a");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
+  ctx.fillStyle = "#090204"; ctx.fillRect(0, 0, W, H);
   stars.forEach(s => {
     let sx = ((s.x - cam.x * s.par) % W + W) % W, sy = ((s.y - cam.y * s.par) % H + H) % H;
     ctx.fillStyle = s.c; ctx.fillRect(sx, sy, s.s, s.s);
   });
 
-  const CAM_ZOOM = W < 600 ? 0.56 : 0.66;
+  const CAM_ZOOM = W < 600 ? 0.44 : 0.54;
   ctx.save();
   ctx.translate(W / 2, H / 2);
   ctx.scale(CAM_ZOOM, CAM_ZOOM);
   ctx.translate(-cam.x, -cam.y);
 
-  const rbCols = ["rgba(255,0,85,0.22)", "rgba(255,140,0,0.22)", "rgba(255,230,0,0.22)", "rgba(0,255,136,0.22)", "rgba(0,210,255,0.22)", "rgba(155,80,255,0.22)"];
-  rbCols.forEach((c, idx) => {
-    ctx.beginPath(); ctx.arc(0, 0, 1280 + idx * 32, 0, 6.28);
-    ctx.strokeStyle = c; ctx.lineWidth = 24; ctx.stroke();
+  let marsGrad = ctx.createRadialGradient(-400, -400, 120, 0, 0, world.zone);
+  marsGrad.addColorStop(0, "#d95d39");
+  marsGrad.addColorStop(0.45, "#a8381b");
+  marsGrad.addColorStop(0.82, "#6e1f0e");
+  marsGrad.addColorStop(1, "#3b0d05");
+  ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28);
+  ctx.fillStyle = marsGrad; ctx.fill();
+
+  marsCraters.forEach(mc => {
+    if (Math.hypot(mc.x, mc.y) + mc.r > world.zone) return;
+    ctx.beginPath(); ctx.arc(mc.x, mc.y, mc.r, 0, 6.28);
+    ctx.fillStyle = "rgba(45, 10, 4, 0.35)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255, 150, 110, 0.16)"; ctx.lineWidth = 3; ctx.stroke();
   });
 
-  craters.forEach(cr => { ctx.globalAlpha = Math.min(0.6, cr.life / 14); ctx.fillStyle = "#090d16"; ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, 6.28); ctx.fill(); });
+  ctx.strokeStyle = "rgba(255, 115, 60, 0.85)"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28); ctx.stroke();
+
+  craters.forEach(cr => { ctx.globalAlpha = Math.min(0.6, cr.life / 14); ctx.fillStyle = "#1f0703"; ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, 6.28); ctx.fill(); });
   ctx.globalAlpha = 1;
 
-  world.rocks.forEach(rk => {
-    ctx.save(); ctx.translate(rk.x, rk.y);
-    ctx.fillStyle = "rgba(0, 0, 0, 0.55)"; ctx.beginPath(); ctx.arc(16, 18, rk.r * 0.96, 0, 6.28); ctx.fill();
-    let rg = ctx.createRadialGradient(-rk.r * 0.35, -rk.r * 0.35, rk.r * 0.08, 0, 0, rk.r);
-    rg.addColorStop(0, "#94a3b8"); rg.addColorStop(0.5, "#475569"); rg.addColorStop(1, "#0f172a");
-    ctx.fillStyle = rg; ctx.beginPath();
-    rk.pts.forEach((pt, idx) => { if (idx === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
-    ctx.closePath(); ctx.fill(); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.stroke();
+  for (let i = world.wrecks.length - 1; i >= 0; i--) {
+    let wk = world.wrecks.at(i);
+    wk.life -= dt;
+    if (wk.life <= 0) { world.wrecks.splice(i, 1); continue; }
+    ctx.save(); ctx.translate(wk.x, wk.y); ctx.rotate(wk.ang);
+    ctx.fillStyle = "#1c1917";
+    ctx.beginPath(); ctx.moveTo(48, 0); ctx.lineTo(-14, -36); ctx.lineTo(-32, 0); ctx.lineTo(-14, 36); ctx.closePath(); ctx.fill();
     ctx.restore();
-  });
+    if (Math.random() < 0.65) {
+      parts.push({ x: wk.x + (Math.random() - 0.5) * 35, y: wk.y + (Math.random() - 0.5) * 35, vx: (Math.random() - 0.5) * 40, vy: -45 - Math.random() * 55, life: 0.45, col: Math.random() < 0.5 ? "#ff4500" : "#ffd700", sz: 6 + Math.random() * 7 });
+    }
+  }
 
   for (let i = world.weapons.length - 1; i >= 0; i--) {
     let wp = world.weapons.at(i);
-    if (!inMenu && !me.dead && Math.hypot(me.x - wp.x, me.y - wp.y) < 70) {
-      st.weapon = wp.id; me.wpnTimer = 22; playSfx(640, 1280, 0.18); boom(wp.x, wp.y, wp.col, 16);
+    if (!inMenu && !me.dead && Math.hypot(me.x - wp.x, me.y - wp.y) < 75) {
+      st.weapon = wp.id; me.wpnTimer = 25; playSfx(640, 1280, 0.18); boom(wp.x, wp.y, wp.col, 18);
       world.weapons.splice(i, 1); continue;
     }
     ctx.save(); ctx.translate(wp.x, wp.y);
-    ctx.beginPath(); ctx.arc(0, 0, 24, 0, 6.28); ctx.fillStyle = wp.col + "44"; ctx.fill();
-    ctx.strokeStyle = wp.col; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(wp.name, 0, 4);
+    ctx.beginPath(); ctx.arc(0, 0, 28, 0, 6.28); ctx.fillStyle = wp.col + "55"; ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center"; ctx.fillText(wp.name, 0, 4);
     ctx.restore();
   }
 
@@ -627,7 +724,6 @@ function loop(now) {
     ctx.fillStyle = "#ffffff"; ctx.fillRect(-9, -3, 18, 6); ctx.fillRect(-3, -9, 6, 18); ctx.restore();
   }
 
-  ctx.strokeStyle = "rgba(0, 243, 255, 0.85)"; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28); ctx.stroke();
   trails.forEach(tr => { ctx.globalAlpha = Math.max(0, tr.life * 2.5); ctx.fillStyle = tr.col; ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.sz * (tr.life * 3), 0, 6.28); ctx.fill(); });
   ctx.globalAlpha = 1;
   parts.forEach(pt => { ctx.globalAlpha = Math.max(0, pt.life * 2); ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.sz, 0, 6.28); ctx.fill(); });
@@ -636,7 +732,7 @@ function loop(now) {
   ctx.globalAlpha = 1;
 
   meteors.forEach(m => {
-    ctx.strokeStyle = "rgba(255, 50, 50, 0.75)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(m.tx, m.ty, m.r, 0, 6.28); ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 255, 0, 0.85)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(m.tx, m.ty, m.r, 0, 6.28); ctx.stroke();
     ctx.fillStyle = "#ff9e00"; ctx.beginPath(); ctx.arc(m.x, m.y, 24, 0, 6.28); ctx.fill();
   });
 
@@ -649,17 +745,20 @@ function loop(now) {
 
   for (let k in world.players) {
     let p = world.players[k];
-    if (p) drawShip(p.x, p.y, p.angle, ships.at(p.ship % ships.length), p.name, false, p.hp, p.maxHp || 250, p.shd || 0, p.maxShd || 60, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad));
+    if (!p) continue;
+    if (p.hitFlash > 0) p.hitFlash = Math.max(0, p.hitFlash - dt * 6);
+    drawShip(p.x, p.y, p.angle, ships.at(p.ship % ships.length), p.name, false, p.hp, p.maxHp || 250, p.shd || 0, p.maxShd || 60, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad), p.hitFlash || 0);
   }
   if (!inMenu && !me.dead) {
-    drawShip(me.x, me.y, me.angle, ships.at(st.ship), "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true);
+    if (me.hitFlash > 0) me.hitFlash = Math.max(0, me.hitFlash - dt * 6);
+    drawShip(me.x, me.y, me.angle, ships.at(st.ship), "TÚ", true, me.hp, me.maxHp, me.shd, me.maxShd, me.shdHit, me.turnRate, true, me.hitFlash || 0);
   }
   ctx.restore();
 
   if (!inMenu) {
-    let mR = W < 600 ? 44 : 54, mx = W - mR - 14, my = 56 + mR, scale = mR / 2400;
+    let mR = W < 600 ? 44 : 54, mx = W - mR - 14, my = 56 + mR, scale = mR / 2500;
     ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mR, 0, 6.28);
-    ctx.fillStyle = "rgba(4, 10, 26, 0.75)"; ctx.fill(); ctx.strokeStyle = "rgba(0, 243, 255, 0.75)"; ctx.lineWidth = 1.8; ctx.stroke(); ctx.clip();
+    ctx.fillStyle = "rgba(55, 15, 8, 0.82)"; ctx.fill(); ctx.strokeStyle = "rgba(255, 130, 70, 0.85)"; ctx.lineWidth = 1.8; ctx.stroke(); ctx.clip();
     world.weapons.forEach(wp => { ctx.fillStyle = wp.col; ctx.fillRect(mx + wp.x * scale - 1.5, my + wp.y * scale - 1.5, 3, 3); });
     for (let k in world.players) {
       let p = world.players[k]; if (!p) continue;
@@ -675,4 +774,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-
