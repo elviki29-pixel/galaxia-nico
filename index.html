@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Galaxia Nico 4.0 Pro — Edición Marte HD</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{background:#090204;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
 canvas{display:block;width:100vw;height:100vh}
 .top-bar{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10;gap:8px}
@@ -16,15 +16,19 @@ canvas{display:block;width:100vw;height:100vh}
 .bar-fill-hp{width:100%;height:100%;background:linear-gradient(90deg,#ff2a55,#00ff88);transition:width .12s}
 .bar-fill-shd{width:100%;height:100%;background:linear-gradient(90deg,#0077ff,#00f3ff);transition:width .12s}
 .pill{background:rgba(15,6,8,.85);border:1px solid rgba(255,120,65,.55);border-radius:20px;padding:5px 12px;pointer-events:auto;backdrop-filter:blur(6px);font-size:12px;display:flex;align-items:center;gap:8px}
-.btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:none;color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}
+.btn{background:linear-gradient(135deg,#00f3ff,#0066ff);border:2px solid rgba(255,255,255,.35);color:#000;font-weight:bold;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px;transition:box-shadow .12s,filter .12s}
+.btn:hover,.btn:active{box-shadow:0 0 26px #00f3ff,0 0 52px #00f3ff;filter:brightness(1.35);border-color:#ffffff}
 .btn-gold{background:linear-gradient(135deg,#ffd700,#ff8800);color:#000}
+.btn-gold:hover,.btn-gold:active{box-shadow:0 0 28px #ffd700,0 0 56px #ffaa00;filter:brightness(1.35);border-color:#ffffff}
 .btn-purp{background:linear-gradient(135deg,#b000ff,#ff0077);color:#fff}
+.btn-purp:hover,.btn-purp:active{box-shadow:0 0 28px #ff0077,0 0 56px #d500f9;filter:brightness(1.35);border-color:#ffffff}
 .drawer{display:none;position:fixed;top:52px;right:12px;background:rgba(15,6,10,.96);border:1px solid #ff7841;border-radius:14px;padding:12px;z-index:22;flex-direction:column;gap:8px;min-width:190px;box-shadow:0 8px 25px rgba(0,0,0,.85)}
 .modal{display:none;position:fixed;inset:3%;background:rgba(12,5,8,.98);border:2px solid #ff7841;border-radius:16px;padding:18px;z-index:35;overflow-y:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px;margin-top:12px}
 .card{background:linear-gradient(180deg,#240d10,#110507);border:1px solid #6e2820;border-radius:12px;padding:12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
 #joy{position:fixed;bottom:22px;left:22px;width:110px;height:110px;border-radius:50%;background:rgba(0,243,255,.12);border:2px solid rgba(0,243,255,.55);z-index:15;touch-action:none}
-#fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 20px rgba(255,17,85,.75);touch-action:none}
+#fireBtn{position:fixed;bottom:24px;right:24px;width:86px;height:86px;border-radius:50%;background:radial-gradient(#ff1155,#880022);border:2px solid #fff;color:#fff;font-weight:bold;z-index:15;box-shadow:0 0 18px rgba(255,17,85,.65);touch-action:none}
+#fireBtn:active{box-shadow:0 0 32px #ff2a55,0 0 56px #ffffff;filter:brightness(1.25)}
 .full-screen-menu{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(55,16,12,.9) 0%,rgba(10,3,5,.97) 100%);z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;backdrop-filter:blur(8px)}
 #endOverlay{display:none;z-index:40}
 </style>
@@ -45,9 +49,9 @@ canvas{display:block;width:100vw;height:100vh}
 <div class="top-bar">
   <div class="hud-left">
     <div class="bars-box">
-      <div class="bar-row"><span>❤️ INTEGRIDAD</span><span id="hpText">250 / 250 (100%)</span></div>
+      <div class="bar-row"><span>❤️ INTEGRIDAD</span><span id="hpText">600 / 600 (100%)</span></div>
       <div class="bar-bg"><div id="hpBar" class="bar-fill-hp"></div></div>
-      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO</span><span id="shdText">60 / 60</span></div>
+      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO</span><span id="shdText">120 / 120</span></div>
       <div class="bar-bg" style="margin-bottom:0;height:6px"><div id="shdBar" class="bar-fill-shd"></div></div>
     </div>
     <div class="pill">
@@ -171,7 +175,7 @@ function playSfx(f1, f2, dur) {
     let o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = "sawtooth"; o.frequency.setValueAtTime(f1, audioCtx.currentTime);
     o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
-    g.gain.setValueAtTime(0.05, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    g.gain.setValueAtTime(0.04, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
   } catch (e) {}
 }
@@ -180,8 +184,8 @@ function installApp() { alert("Para instalar como App:\n1. Abre el menú del nav
 function toggleDrawer() { let d = document.getElementById("menuDrawer"); d.style.display = d.style.display === "flex" ? "none" : "flex"; }
 function openModal(id) { document.getElementById("menuDrawer").style.display = "none"; document.getElementById(id).style.display = "block"; }
 function closeModals() { document.getElementById("modesModal").style.display = "none"; document.getElementById("roomModal").style.display = "none"; }
-let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:250,maxHp:250,shd:60,maxShd:60,shdHit:0,hitFlash:0,kills:0,squad:0,dead:false,wpnTimer:0};
-let world = {players:{},bullets:[],boxes:[],heals:[],weapons:[],wrecks:[],zone:2450};
+let me = {id:"me",x:0,y:0,vx:0,vy:0,angle:0,targetAng:0,turnRate:0,hp:600,maxHp:600,shd:120,maxShd:120,shdHit:0,hitFlash:0,kills:0,squad:0,dead:false,wpnTimer:0};
+let world = {players:{},bullets:[],boxes:[],heals:[],weapons:[],wrecks:[],zone:2900};
 let parts = [], shockwaves = [], trails = [], meteors = [], craters = [];
 let cam = {x:0,y:0}, inMenu = true, matchEnded = false, currentMode = "21", timeLeft = 900;
 let activeRoomCode = "MARTE-" + Math.floor(100 + Math.random() * 899), friendSquadNames = [];
@@ -207,7 +211,7 @@ function joinFriendRoom() {
   setMode("21");
 }
 
-function getMaxShd() { return 60 + Math.min(180, Math.floor((st.lvl - 1) / 3) * 30); }
+function getMaxShd() { return 120 + Math.min(180, Math.floor((st.lvl - 1) / 3) * 30); }
 function areAllies(s1, s2) { return s1 > 0 && s2 > 0 && s1 === s2; }
 const stars = Array.from({length:220}, (_, i) => ({
   x: Math.random() * 4000, y: Math.random() * 4000,
@@ -215,8 +219,8 @@ const stars = Array.from({length:220}, (_, i) => ({
   c: i % 4 === 0 ? "#ffd166" : "#ffffff"
 }));
 
-const marsCraters = Array.from({length:38}, (_, i) => {
-  let a = (i / 38) * 6.28 + (i % 5) * 0.3, d = 180 + ((i * 197) % 2100);
+const marsCraters = Array.from({length:44}, (_, i) => {
+  let a = (i / 44) * 6.28 + (i % 5) * 0.3, d = 180 + ((i * 211) % 2500);
   return { x: Math.cos(a) * d, y: Math.sin(a) * d, r: 45 + (i % 6) * 28 };
 });
 
@@ -231,7 +235,7 @@ function boom(x, y, col, n) {
 
 function spawnMeteor() {
   if (inMenu || matchEnded) return;
-  let a = Math.random() * 6.28, d = Math.random() * (world.zone - 220);
+  let a = Math.random() * 6.28, d = Math.random() * (world.zone - 240);
   let tx = Math.cos(a) * d, ty = Math.sin(a) * d;
   meteors.push({tx, ty, x:tx - 650, y:ty - 850, timer:1.35, maxT:1.35, r:95});
 }
@@ -244,28 +248,28 @@ const FIELD_WEAPONS = [
 ];
 
 function spawnFieldWeapon() {
-  let a = Math.random() * 6.28, d = 160 + Math.random() * (world.zone - 280);
+  let a = Math.random() * 6.28, d = 180 + Math.random() * (world.zone - 320);
   let fw = FIELD_WEAPONS.at(Math.floor(Math.random() * FIELD_WEAPONS.length));
   world.weapons.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, id: fw.id, name: fw.name, col: fw.col });
 }
 
 function spawnWorldEntities() {
   world.boxes = []; world.heals = []; world.weapons = []; world.wrecks = [];
-  for (let i = 0; i < 20; i++) {
-    let a = Math.random() * 6.28, d = 220 + Math.random() * 1900;
+  for (let i = 0; i < 22; i++) {
+    let a = Math.random() * 6.28, d = 240 + Math.random() * 2300;
     world.boxes.push({ x: Math.cos(a) * d, y: Math.sin(a) * d });
   }
-  for (let i = 0; i < 16; i++) {
-    let a = Math.random() * 6.28, d = 220 + Math.random() * 1900;
+  for (let i = 0; i < 18; i++) {
+    let a = Math.random() * 6.28, d = 240 + Math.random() * 2300;
     world.heals.push({ x: Math.cos(a) * d, y: Math.sin(a) * d });
   }
-  for (let i = 0; i < 28; i++) spawnFieldWeapon();
+  for (let i = 0; i < 30; i++) spawnFieldWeapon();
 }
 function setupMatch(mode) {
   currentMode = mode;
   world.players = {}; world.bullets = []; parts = []; shockwaves = []; trails = []; meteors = []; craters = [];
-  world.zone = 2450; timeLeft = 900; matchEnded = false;
-  me.maxHp = 250; me.hp = 250; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0; me.hitFlash = 0;
+  world.zone = 2900; timeLeft = 900; matchEnded = false;
+  me.maxHp = 600; me.hp = 600; me.maxShd = getMaxShd(); me.shd = me.maxShd; me.shdHit = 0; me.hitFlash = 0;
   me.dead = false; me.kills = 0; me.wpnTimer = 0; st.weapon = "laser";
   document.getElementById("kills").textContent = "0";
   document.getElementById("endOverlay").style.display = "none";
@@ -280,7 +284,7 @@ function setupMatch(mode) {
 
   let hasFriends = friendSquadNames.length > 0;
   me.squad = (isFFA && !hasFriends) ? 0 : 1;
-  let spawnR = 1580, myAng = Math.random() * 6.28;
+  let spawnR = 1950, myAng = Math.random() * 6.28;
   me.x = Math.cos(myAng) * spawnR; me.y = Math.sin(myAng) * spawnR;
   me.angle = Math.atan2(-me.y, -me.x); me.targetAng = me.angle;
   cam.x = me.x; cam.y = me.y;
@@ -299,7 +303,7 @@ function setupMatch(mode) {
     world.players["bot_" + i] = {
       id: "bot_" + i, name: botName,
       x: bx, y: by, vx: 0, vy: 0, angle: Math.atan2(-by, -bx), turnRate: 0,
-      hp: 250, maxHp: 250, shd: 60, maxShd: 60, shdHit: 0, hitFlash: 0,
+      hp: 450, maxHp: 450, shd: 90, maxShd: 90, shdHit: 0, hitFlash: 0,
       ship: Math.floor(Math.random() * ships.length), squad: sq, ls: 0
     };
   }
@@ -345,9 +349,9 @@ setInterval(() => {
   if (!inMenu && !matchEnded && timeLeft > 0) {
     timeLeft--;
     document.getElementById("timer").textContent = String(Math.floor(timeLeft / 60)).padStart(2, "0") + ":" + String(timeLeft % 60).padStart(2, "0");
-    if (world.zone > 600) world.zone -= 1.8;
-    if (timeLeft % 3 === 0) { spawnMeteor(); if (Math.random() < 0.6) spawnMeteor(); }
-    if (world.weapons.length < 24) spawnFieldWeapon();
+    if (world.zone > 850) world.zone -= 0.65;
+    if (timeLeft % 4 === 0) spawnMeteor();
+    if (world.weapons.length < 25) spawnFieldWeapon();
   }
 }, 1000);
 const keys = {};
@@ -376,11 +380,11 @@ fireBtn.addEventListener("mousedown", () => { isFiringHold = true; shoot(); });
 addEventListener("mouseup", () => { isFiringHold = false; });
 
 function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
-  let dmg = 9 + (wpn === "missile" ? 8 : 0) + (wpn === "photon" ? 6 : 0);
-  let spd = wpn === "photon" ? 1350 : 1150, rad = wpn === "emp" ? 9 : 5;
+  let dmg = 6 + (wpn === "missile" ? 6 : 0) + (wpn === "photon" ? 4 : 0);
+  let spd = wpn === "photon" ? 1320 : 1120, rad = wpn === "emp" ? 8.5 : 4.8;
   let addB = (a, off = 0, dMult = 1, rAdd = 0) => {
     let px = x + Math.cos(ang + 1.57) * off, py = y + Math.sin(ang + 1.57) * off;
-    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad:rad+rAdd, col:sp.col, owner, squad, life:1.45});
+    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad:rad+rAdd, col:sp.col, owner, squad, life:1.5});
   };
   let pattern = sp.shot;
   if (pattern === "twin" || pattern === "fang") { addB(ang, -18); addB(ang, 18); }
@@ -396,10 +400,9 @@ function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
 function shoot() {
   if (inMenu || me.dead || matchEnded) return;
   let now = performance.now();
-  if (now - lastShotTime < 140) return;
-  lastShotTime = now; playSfx(780, 170, 0.1);
+  if (now - lastShotTime < 155) return;
+  lastShotTime = now; playSfx(760, 180, 0.08);
   let sp = ships.at(st.ship);
-  shockwaves.push({x:me.x+Math.cos(me.angle)*70, y:me.y+Math.sin(me.angle)*70, r:5, maxR:42, life:0.14, col:sp.col});
   fireShipPattern(me.x, me.y, me.angle, sp, me.id, me.squad, st.weapon);
 }
 let lastSparkTime = 0;
@@ -559,26 +562,35 @@ function loop(now) {
   allIds.forEach((k, idx) => {
     let p = world.players[k]; if (!p) return;
     if (p.shdHit > 0) p.shdHit = Math.max(0, p.shdHit - dt * 4);
-    let nearest = null, minD = 2600;
+    let nearest = null, minD = 3200;
     if (!inMenu && !me.dead && !areAllies(p.squad, me.squad)) {
       let dToMe = Math.hypot(me.x - p.x, me.y - p.y);
       if (dToMe < minD) { minD = dToMe; nearest = me; }
     }
+    let sepX = 0, sepY = 0;
     for (let ok of allIds) {
       if (ok === k) continue;
       let o = world.players[ok];
-      if (!o || areAllies(p.squad, o.squad)) continue;
-      let d = Math.hypot(o.x - p.x, o.y - p.y);
-      if (d < minD) { minD = d; nearest = o; }
+      if (!o) continue;
+      let dx = p.x - o.x, dy = p.y - o.y, d = Math.hypot(dx, dy);
+      if (d < 260 && d > 1) { sepX += (dx / d) * 1.4; sepY += (dy / d) * 1.4; }
+      if (!areAllies(p.squad, o.squad) && d < minD) { minD = d; nearest = o; }
     }
     let prevAng = p.angle;
-    let moveAng = nearest ? Math.atan2(nearest.y - p.y, nearest.x - p.x) + Math.sin(now * 0.002 + idx) * 0.35 : p.angle + 0.4 * dt;
-    if (Math.hypot(p.x, p.y) > arenaWall - 120) moveAng = Math.atan2(-p.y, -p.x);
+    let moveAng = p.angle;
+    if (nearest) {
+      let toEnemy = Math.atan2(nearest.y - p.y, nearest.x - p.x);
+      if (minD < 380) moveAng = toEnemy + (idx % 2 === 0 ? 1.35 : -1.35);
+      else moveAng = toEnemy + Math.sin(now * 0.0012 + idx) * 0.25;
+    }
+    if (sepX || sepY) moveAng = Math.atan2(Math.sin(moveAng) + sepY, Math.cos(moveAng) + sepX);
+    if (Math.hypot(p.x, p.y) > arenaWall - 160) moveAng = Math.atan2(-p.y, -p.x);
+
     let diff = ((moveAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-    p.angle += Math.max(-4.2 * dt, Math.min(4.2 * dt, diff));
-    p.turnRate = (p.angle - prevAng) * 8;
-    p.x += Math.cos(p.angle) * 420 * dt; p.y += Math.sin(p.angle) * 420 * dt;
-    if (!inMenu && !matchEnded && nearest && minD < 1350 && now - (p.ls || 0) > 580 + (idx % 3) * 80) {
+    p.angle += Math.max(-3.2 * dt, Math.min(3.2 * dt, diff));
+    p.turnRate = (p.angle - prevAng) * 7;
+    p.x += Math.cos(p.angle) * 390 * dt; p.y += Math.sin(p.angle) * 390 * dt;
+    if (!inMenu && !matchEnded && nearest && minD < 1350 && now - (p.ls || 0) > 650 + (idx % 3) * 95) {
       p.ls = now;
       fireShipPattern(p.x, p.y, Math.atan2(nearest.y - p.y, nearest.x - p.x), ships.at(p.ship % ships.length), k, p.squad, "laser");
     }
@@ -738,8 +750,8 @@ function loop(now) {
 
   world.bullets.forEach(b => {
     ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.angle);
-    ctx.fillStyle = b.col; ctx.beginPath(); ctx.ellipse(0, 0, (b.rad || 5.2) * 4.4, (b.rad || 5.2) * 1.45, 0, 0, 6.28); ctx.fill();
-    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(0, 0, (b.rad || 5.2) * 2.7, (b.rad || 5.2) * 0.78, 0, 0, 6.28); ctx.fill();
+    ctx.fillStyle = b.col; ctx.beginPath(); ctx.ellipse(0, 0, (b.rad || 4.8) * 4.4, (b.rad || 4.8) * 1.45, 0, 0, 6.28); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.ellipse(0, 0, (b.rad || 4.8) * 2.7, (b.rad || 4.8) * 0.78, 0, 0, 6.28); ctx.fill();
     ctx.restore();
   });
 
@@ -747,7 +759,7 @@ function loop(now) {
     let p = world.players[k];
     if (!p) continue;
     if (p.hitFlash > 0) p.hitFlash = Math.max(0, p.hitFlash - dt * 6);
-    drawShip(p.x, p.y, p.angle, ships.at(p.ship % ships.length), p.name, false, p.hp, p.maxHp || 250, p.shd || 0, p.maxShd || 60, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad), p.hitFlash || 0);
+    drawShip(p.x, p.y, p.angle, ships.at(p.ship % ships.length), p.name, false, p.hp, p.maxHp || 450, p.shd || 0, p.maxShd || 90, p.shdHit || 0, p.turnRate || 0, areAllies(me.squad, p.squad), p.hitFlash || 0);
   }
   if (!inMenu && !me.dead) {
     if (me.hitFlash > 0) me.hitFlash = Math.max(0, me.hitFlash - dt * 6);
@@ -756,7 +768,7 @@ function loop(now) {
   ctx.restore();
 
   if (!inMenu) {
-    let mR = W < 600 ? 44 : 54, mx = W - mR - 14, my = 56 + mR, scale = mR / 2500;
+    let mR = W < 600 ? 44 : 54, mx = W - mR - 14, my = 56 + mR, scale = mR / 2950;
     ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mR, 0, 6.28);
     ctx.fillStyle = "rgba(55, 15, 8, 0.82)"; ctx.fill(); ctx.strokeStyle = "rgba(255, 130, 70, 0.85)"; ctx.lineWidth = 1.8; ctx.stroke(); ctx.clip();
     world.weapons.forEach(wp => { ctx.fillStyle = wp.col; ctx.fillRect(mx + wp.x * scale - 1.5, my + wp.y * scale - 1.5, 3, 3); });
