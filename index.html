@@ -32,11 +32,12 @@
   .rrow { display: flex; gap: 8px; width: 100%; max-width: 390px; margin-bottom: 10px; }
   .rrow input { flex: 1; background: #0d0618; border: 2px solid #ffcc00; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 14px; text-transform: uppercase; }
   #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
-  .hbar { display: flex; justify-content: space-between; padding: 10px; gap: 6px; }
-  .hcard { background: rgba(10,14,28,0.85); border: 1px solid #00f3ff66; border-radius: 10px; padding: 7px 10px; font-size: 12px; }
-  .mtr { width: 115px; height: 8px; background: #1d2230; border-radius: 4px; overflow: hidden; margin-top: 4px; }
-  #hpFill { height: 100%; background: #00ff66; width: 100%; }
-  #shFill { height: 100%; background: #00f3ff; width: 100%; }
+  .corner-tl { position: absolute; top: 8px; left: 8px; background: rgba(10,14,28,0.82); border: 1.5px solid #00f3ff77; border-radius: 12px; padding: 7px 10px; font-size: 11px; min-width: 145px; }
+  .mtr { width: 130px; height: 9px; background: #1d2230; border-radius: 5px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.15); }
+  #hpFill { height: 100%; background: linear-gradient(90deg, #ff2a5f, #00ff66); width: 100%; transition: width 0.1s; }
+  #shFill { height: 100%; background: #00f3ff; width: 100%; transition: width 0.1s; }
+  .corner-tc { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(10,14,28,0.75); border: 1px solid #ffffff22; border-radius: 10px; padding: 5px 10px; text-align: center; font-size: 11px; }
+  #pHud { position: absolute; top: 104px; right: 10px; pointer-events: auto; padding: 5px 9px; font-size: 11px; border-radius: 10px; }
   #joyPad { position: absolute; bottom: 24px; left: 24px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid #00f3ff77; pointer-events: auto; }
   #joyKnob { position: absolute; top: 34px; left: 34px; width: 46px; height: 46px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 15px #00f3ff; pointer-events: none; }
   #fireBtn { position: absolute; bottom: 30px; right: 26px; width: 86px; height: 86px; border-radius: 50%; background: #cc0044; border: 3px solid #ffb3cc; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px #ff0055; pointer-events: auto; }
@@ -46,20 +47,19 @@
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
-  <div class="hbar">
-    <div class="hcard">
-      <div id="pLbl" style="font-weight:bold;color:#00f3ff;">Piloto</div>
-      <div class="mtr"><div id="hpFill"></div></div>
-      <div class="mtr"><div id="shFill"></div></div>
-      <div id="wLbl" style="color:#ffcc00;font-weight:bold;margin-top:4px;">LÁSER METAL</div>
-    </div>
-    <div class="hcard" style="text-align:center;">
-      <div id="cLbl" style="font-size:16px;font-weight:900;color:#00f3ff;">15:00</div>
-      <div id="aLbl">Vivos: 20</div>
-      <div id="fLbl" style="color:#ffcc00;font-size:11px;font-weight:bold;"></div>
-    </div>
-    <button id="pHud" class="gbtn" style="pointer-events:auto;padding:7px 10px;font-size:11px;">🎹 ON</button>
+  <div class="corner-tl">
+    <div id="pLbl" style="font-weight:900;color:#00f3ff;">Piloto</div>
+    <div class="mtr"><div id="hpFill"></div></div>
+    <div style="font-size:10px;color:#a7f3d0;margin-top:1px;">VIDA: <b id="hpNum">1000</b></div>
+    <div class="mtr"><div id="shFill"></div></div>
+    <div id="wLbl" style="color:#ffcc00;font-weight:bold;margin-top:4px;">LÁSER METAL</div>
   </div>
+  <div class="corner-tc">
+    <div id="cLbl" style="font-size:14px;font-weight:900;color:#00f3ff;">15:00</div>
+    <div id="aLbl">Vivos: 20</div>
+    <div id="fLbl" style="color:#ffcc00;font-weight:bold;"></div>
+  </div>
+  <button id="pHud" class="gbtn">🎹 ON</button>
   <div id="joyPad"><div id="joyKnob"></div></div>
   <div id="fireBtn">FUEGO</div>
 </div>
@@ -90,7 +90,10 @@
     <input id="codeIn" placeholder="CÓDIGO AMIGOS: MARTE-XXX" maxlength="10">
     <button class="gbtn green" onclick="joinRoom()">UNIRSE</button>
   </div>
-  <button class="gbtn" id="pMenu" style="font-size:11px;padding:8px 14px;">🎹 PIANO GALÁCTICO: ON</button>
+  <div style="display:flex;gap:8px;">
+    <button class="gbtn" id="pMenu" style="font-size:11px;padding:8px 12px;">🎹 PIANO: ON</button>
+    <button class="gbtn gold" onclick="speakWelcome(true)" style="font-size:11px;padding:8px 12px;">🔊 VOZ</button>
+  </div>
 </div>
 <div id="endScr" class="scr hide">
   <h1 id="eHead">¡VICTORIA EN MARTE!</h1>
@@ -152,35 +155,74 @@ function refreshMenu() {
 document.getElementById('bPrev').onclick = function() { saveData.ship = (saveData.ship + 4) % 5; writeSave(); };
 document.getElementById('bNext').onclick = function() { saveData.ship = (saveData.ship + 1) % 5; writeSave(); };
 
+// Voz garantizada al tocar cualquier parte o botón
 let voiceDone = false;
-window.addEventListener('pointerdown', function() {
-  if (voiceDone || !('speechSynthesis' in window)) return;
+function speakWelcome(force) {
+  if (!force && voiceDone) return;
+  if (!('speechSynthesis' in window)) return;
   voiceDone = true;
   try {
-    const u = new SpeechSynthesisUtterance('¡Bienvenido, bienvenido pilotos a la guerra explosiva de Marte!');
-    u.lang = 'es-ES'; u.rate = 1.02; window.speechSynthesis.speak(u);
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance('Bienvenido, bienvenido pilotos a la guerra explosiva de Marte');
+    u.lang = 'es-ES';
+    u.rate = 0.98;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
   } catch (e) {}
-}, { once: true });
+}
+window.addEventListener('touchstart', function() { speakWelcome(false); }, { passive: true });
+window.addEventListener('click', function() { speakWelcome(false); });
 
+// Canción en piano suave (melodía dulce con armónico envolvente)
 let actx = null, pianoOn = true, step = 0;
-const MELODY = new Array(261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25);
-setInterval(function() {
+const SOFT_PIANO = new Array(
+  261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+  220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63,
+  174.61, 220.00, 261.63, 349.23, 392.00, 349.23, 261.63, 220.00,
+  196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94
+);
+
+function playSoftPianoNote() {
   if (!pianoOn) return;
   try {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = 'triangle'; o.frequency.value = MELODY.at(step++ % MELODY.length);
-    g.gain.setValueAtTime(0.04, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.05);
-    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 1.1);
+    const freq = SOFT_PIANO.at(step++ % SOFT_PIANO.length);
+    const now = actx.currentTime;
+
+    const osc1 = actx.createOscillator();
+    const osc2 = actx.createOscillator();
+    const gain = actx.createGain();
+
+    osc1.type = 'sine';
+    osc2.type = 'triangle';
+    osc1.frequency.setValueAtTime(freq, now);
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.038, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+
+    const subGain = actx.createGain();
+    subGain.gain.setValueAtTime(0.18, now);
+
+    osc1.connect(gain);
+    osc2.connect(subGain);
+    subGain.connect(gain);
+    gain.connect(actx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 1.7);
+    osc2.stop(now + 1.7);
   } catch (e) {}
-}, 660);
+}
+setInterval(playSoftPianoNote, 580);
 
 function togglePiano() {
   pianoOn = !pianoOn;
   document.getElementById('pHud').textContent = pianoOn ? '🎹 ON' : '🎹 OFF';
-  document.getElementById('pMenu').textContent = '🎹 PIANO GALÁCTICO: ' + (pianoOn ? 'ON' : 'OFF');
+  document.getElementById('pMenu').textContent = '🎹 PIANO: ' + (pianoOn ? 'ON' : 'OFF');
 }
 document.getElementById('pHud').onclick = togglePiano;
 document.getElementById('pMenu').onclick = togglePiano;
@@ -260,23 +302,71 @@ function drawWorld(camX, camY) {
   ctx.restore();
 }
 
+// Armas 3D HD visibles en el suelo de Marte
+function draw3DPickup(pk, now) {
+  ctx.save();
+  const bob = Math.sin(now * 0.005 + pk.x) * 4;
+  ctx.translate(pk.x, pk.y);
+
+  // Sombra 3D en el suelo
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath(); ctx.ellipse(4, 14, 22, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Aro holográfico de energía en el suelo
+  ctx.strokeStyle = pk.c;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.ellipse(0, 10, 24, 12, 0, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.translate(0, bob - 4);
+
+  // Plataforma metálica 3D
+  const baseG = ctx.createLinearGradient(-16, -12, 16, 12);
+  baseG.addColorStop(0, '#ffffff'); baseG.addColorStop(0.5, pk.c); baseG.addColorStop(1, '#1e293b');
+  ctx.fillStyle = baseG;
+  ctx.beginPath(); ctx.roundRect(-16, -12, 32, 24, 6); ctx.fill();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Modelo 3D del arma encima
+  if (pk.wep === 'MISILES') {
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-11, -5, 18, 10);
+    ctx.fillStyle = '#ff2a5f'; ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(7, -6); ctx.lineTo(7, 6); ctx.fill();
+  } else if (pk.wep === 'ELECTRICIDAD') {
+    ctx.fillStyle = '#00f3ff'; ctx.beginPath();
+    ctx.moveTo(4, -10); ctx.lineTo(-5, 0); ctx.lineTo(1, 0); ctx.lineTo(-4, 10); ctx.lineTo(6, -1); ctx.lineTo(0, -1);
+    ctx.closePath(); ctx.fill();
+  } else if (pk.wep === 'FUEGO') {
+    ctx.fillStyle = '#ff6600'; ctx.beginPath(); ctx.arc(0, 2, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffee00'; ctx.beginPath(); ctx.arc(0, 3, 4.5, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-3, -8, 6, 16); ctx.fillRect(-8, -3, 16, 6);
+  }
+
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(pk.lbl, 0, -17);
+  ctx.restore();
+}
+
+// Naves más grandes (1.38x) con destello blanco al impacto y deterioro progresivo
 function drawShip(s, now) {
   ctx.save(); ctx.translate(s.x, s.y);
+  const scaleSize = 1.38;
+  const hpRatio = Math.max(0, s.hp / s.maxHp);
 
-  ctx.save(); ctx.translate(10, 14); ctx.rotate(s.angle);
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+  ctx.save(); ctx.translate(12, 16); ctx.rotate(s.angle); ctx.scale(scaleSize, scaleSize);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
   ctx.beginPath(); ctx.ellipse(0, 0, 26, 18, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
   if (s.shield > 0) {
-    ctx.strokeStyle = 'rgba(0, 243, 255, 0.42)'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)'; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.stroke();
   }
 
-  ctx.save(); ctx.rotate(s.angle);
-  ctx.scale(1, 1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4));
+  ctx.save();
+  ctx.rotate(s.angle);
+  ctx.scale(scaleSize, scaleSize * (1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4)));
 
-  const thrustLen = 28 + Math.sin(now * 0.04) * 9;
+  const thrustLen = 30 + Math.sin(now * 0.04) * 10;
   let mofles = new Array(0);
   if (s.shipIdx === 0) mofles = new Array(-8, 8);
   else if (s.shipIdx === 1) mofles = new Array(-11, 11);
@@ -294,7 +384,7 @@ function drawShip(s, now) {
   }
 
   const spec = SHIPS_CFG.at(s.shipIdx % 5);
-  const hit = (now - (s.hitTs || 0)) < 85;
+  const hit = (now - (s.hitTs || 0)) < 110;
   const mg = ctx.createLinearGradient(0, -24, 0, 24);
   if (hit) {
     mg.addColorStop(0, '#ffffff'); mg.addColorStop(1, '#ffffff');
@@ -318,16 +408,64 @@ function drawShip(s, now) {
   }
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
+  // Destello blanco extra cuando recibe impacto
+  if (hit) {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fill();
+  }
+
+  // Deterioro progresivo del casco según el daño recibido
+  if (hpRatio < 0.75) {
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(6, -10); ctx.lineTo(-2, -3); ctx.lineTo(-10, -8);
+    if (hpRatio < 0.5) {
+      ctx.moveTo(10, 8); ctx.lineTo(0, 3); ctx.lineTo(-12, 11);
+      ctx.moveTo(-4, -14); ctx.lineTo(-14, -4);
+    }
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+    ctx.beginPath(); ctx.arc(-6, 5, hpRatio < 0.4 ? 8 : 5, 0, Math.PI * 2); ctx.fill();
+  }
+
   const glass = ctx.createLinearGradient(0, -6, 12, 6);
-  glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.4, '#0284c7'); glass.addColorStop(1, '#082f49');
+  glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.4, hit ? '#ffffff' : '#0284c7'); glass.addColorStop(1, '#082f49');
   ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(7, 0, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(-22, -35, 44, 5);
+  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(-26, -46, 52, 5);
   ctx.fillStyle = s.team === 1 ? '#00ff66' : '#ff2a55';
-  ctx.fillRect(-22, -35, 44 * Math.max(0, s.hp / s.maxHp), 5);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(s.name, 0, -39);
+  ctx.fillRect(-26, -46, 52 * hpRatio, 5);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(s.name, 0, -51);
+  ctx.restore();
+}
+
+// Minimapa Radar limpio en la esquina superior derecha
+function drawMinimap() {
+  const r = 42;
+  const cx = window.innerWidth - r - 10;
+  const cy = r + 10;
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(8, 12, 24, 0.72)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(0, 243, 255, 0.55)'; ctx.lineWidth = 1.8; ctx.stroke();
+
+  // Zona Verde central en el radar
+  ctx.beginPath(); ctx.arc(cx, cy, (GREEN_R / ZONE) * r, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0, 255, 102, 0.22)'; ctx.fill();
+
+  // Puntos de pilotos en el radar
+  for (let i = 0; i < pilots.length; i++) {
+    const p = pilots.at(i);
+    if (p.hp <= 0) continue;
+    const px = cx + (p.x / ZONE) * r;
+    const py = cy + (p.y / ZONE) * r;
+    ctx.fillStyle = p.human ? '#ffffff' : (p.team === me.team ? '#00ff66' : '#ff2a55');
+    ctx.beginPath(); ctx.arc(px, py, p.human ? 3 : 2, 0, Math.PI * 2); ctx.fill();
+  }
   ctx.restore();
 }
 let running = false, modeNow = 'CONTRATOS', timerSec = 900, lastTs = 0;
@@ -356,9 +494,9 @@ fireBtn.addEventListener('touchend', function(e) { e.preventDefault(); firing = 
 fireBtn.addEventListener('mousedown', function() { firing = true; }); window.addEventListener('mouseup', function() { firing = false; });
 
 const WEP_CFG = new Array(
-  { type: 'FUEGO', c: '#ff6600', lbl: '🔥 FUEGO' },
-  { type: 'ELECTRICIDAD', c: '#00f3ff', lbl: '⚡ RAYO' },
-  { type: 'MISILES', c: '#ff2a5f', lbl: '🚀 MISILES' }
+  { type: 'FUEGO', c: '#ff6600', lbl: 'FUEGO' },
+  { type: 'ELECTRICIDAD', c: '#00f3ff', lbl: 'RAYO' },
+  { type: 'MISILES', c: '#ff2a5f', lbl: 'MISILES' }
 );
 
 function spawnPilot(idx, human, team, shipIdx) {
@@ -377,7 +515,9 @@ function spawnPilot(idx, human, team, shipIdx) {
     evo: human ? (getEvo() - 1) * 4 : 0, kills: 0, hasFlag: false
   };
 }
+
 function startGame(mode) {
+  speakWelcome(false);
   modeNow = mode; timerSec = 900; flagS1 = 0; flagS2 = 0;
   pilots = new Array(); shots = new Array(); pickups = new Array(); sparks = new Array(); burning = new Array(); flags = new Array();
 
@@ -418,7 +558,6 @@ function toMenu() {
   document.getElementById('menuScr').classList.remove('hide');
   refreshMenu();
 }
-
 function emitSparks(x, y, c, n) {
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 210;
@@ -430,17 +569,17 @@ function firePilot(s, now) {
   const cd = s.wep === 'MISILES' ? 360 : s.wep === 'ELECTRICIDAD' ? 140 : s.wep === 'FUEGO' ? 105 : 240;
   if (now - s.lastShot < cd) return;
   s.lastShot = now;
-  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 28, ny = s.y + Math.sin(s.angle) * 28;
+  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 36, ny = s.y + Math.sin(s.angle) * 36;
   if (s.wep === 'MISILES') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 700, vy: Math.sin(s.angle - 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6 });
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 700, vy: Math.sin(s.angle + 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 700, vy: Math.sin(s.angle - 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 700, vy: Math.sin(s.angle + 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
   } else if (s.wep === 'ELECTRICIDAD') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 960, vy: Math.sin(s.angle) * 960, dmg: dmg * 0.9, life: 0.85, c: '#00f3ff', r: 5 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 960, vy: Math.sin(s.angle) * 960, dmg: dmg * 0.9, life: 0.85, c: '#00f3ff', r: 5.5 });
   } else if (s.wep === 'FUEGO') {
     const sp = (Math.random() - 0.5) * 0.25;
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + sp) * 580, vy: Math.sin(s.angle + sp) * 580, dmg: dmg * 0.8, life: 0.7, c: '#ff6600', r: 7.5 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + sp) * 580, vy: Math.sin(s.angle + sp) * 580, dmg: dmg * 0.8, life: 0.7, c: '#ff6600', r: 8 });
   } else {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 760, vy: Math.sin(s.angle) * 760, dmg: dmg, life: 1.15, c: SHIPS_CFG.at(s.shipIdx % 5).acc, r: 4.5 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 760, vy: Math.sin(s.angle) * 760, dmg: dmg, life: 1.15, c: SHIPS_CFG.at(s.shipIdx % 5).acc, r: 5 });
   }
 }
 
@@ -452,10 +591,11 @@ function dmgPilot(t, dmg, attId, now) {
     t.hp = 0;
     if (t.hasFlag) { t.hasFlag = false; for (let i = 0; i < flags.length; i++) if (flags.at(i).car === t.id) flags.at(i).car = null; }
     burning.push({ x: t.x, y: t.y, t: 5.0 });
-    emitSparks(t.x, t.y, '#ff4500', 26); emitSparks(t.x, t.y, '#ffcc00', 18);
+    emitSparks(t.x, t.y, '#ff4500', 28); emitSparks(t.x, t.y, '#ffcc00', 20);
     for (let i = 0; i < pilots.length; i++) if (pilots.at(i).id === attId) pilots.at(i).kills++;
   }
 }
+
 function wrapA(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
 
 function guide(s, moveA, dt, faceA) {
@@ -491,7 +631,6 @@ function runBot(b, dt, now) {
   guide(b, mvA, dt, aimA);
   if (minD < 780 && Math.abs(wrapA(aimA - b.angle)) < 0.28) firePilot(b, now);
 }
-
 function loop(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
@@ -521,12 +660,16 @@ function loop(now) {
     if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
     s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt); s.x += s.vx * dt; s.y += s.vy * dt;
     const d0 = Math.hypot(s.x, s.y);
-    if (d0 > ZONE - 35) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 35); s.y = ny * (ZONE - 35); s.vx -= nx * 110; s.vy -= ny * 110; }
+    if (d0 > ZONE - 45) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 45); s.y = ny * (ZONE - 45); s.vx -= nx * 110; s.vy -= ny * 110; }
     s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 45 : 6) * dt);
+
+    if (s.hp < s.maxHp * 0.55 && Math.random() < 0.35) {
+      sparks.push({ x: s.x + (Math.random() - 0.5) * 22, y: s.y + (Math.random() - 0.5) * 22, vx: (Math.random() - 0.5) * 25, vy: -30 - Math.random() * 35, life: 0.4, c: s.hp < s.maxHp * 0.3 ? '#ff5500' : '#94a3b8' });
+    }
 
     for (let j = 0; j < pickups.length; j++) {
       const pk = pickups.at(j);
-      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 38) {
+      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 46) {
         if (pk.kind === 'WEP') { s.wep = pk.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 280);
         emitSparks(pk.x, pk.y, pk.c, 10);
         const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 700);
@@ -538,10 +681,10 @@ function loop(now) {
       for (let j = 0; j < flags.length; j++) {
         const f = flags.at(j);
         if (f.car === s.id) { f.x = s.x; f.y = s.y; }
-        else if (!f.car && f.team !== s.team && Math.hypot(s.x - f.x, s.y - f.y) < 40) { f.car = s.id; s.hasFlag = true; }
-        else if (!f.car && f.team === s.team && Math.hypot(s.x - f.x, s.y - f.y) < 40) { f.x = f.bx; f.y = f.by; }
+        else if (!f.car && f.team !== s.team && Math.hypot(s.x - f.x, s.y - f.y) < 45) { f.car = s.id; s.hasFlag = true; }
+        else if (!f.car && f.team === s.team && Math.hypot(s.x - f.x, s.y - f.y) < 45) { f.x = f.bx; f.y = f.by; }
       }
-      if (s.hasFlag && Math.hypot(s.x - (s.team === 1 ? -1700 : 1700), s.y) < 60) {
+      if (s.hasFlag && Math.hypot(s.x - (s.team === 1 ? -1700 : 1700), s.y) < 65) {
         if (s.team === 1) flagS1++; else flagS2++;
         s.hasFlag = false;
         for (let j = 0; j < flags.length; j++) { const f = flags.at(j); if (f.car === s.id) { f.car = null; f.x = f.bx; f.y = f.by; } }
@@ -554,8 +697,8 @@ function loop(now) {
     for (let j = i + 1; j < pilots.length; j++) {
       const a = pilots.at(i), b = pilots.at(j); if (a.hp <= 0 || b.hp <= 0) continue;
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      if (d > 0 && d < 44) {
-        const nx = dx / d, ny = dy / d, ov = (44 - d) * 0.5;
+      if (d > 0 && d < 58) {
+        const nx = dx / d, ny = dy / d, ov = (58 - d) * 0.5;
         a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
         a.vx -= nx * 200; a.vy -= ny * 200; b.vx += nx * 200; b.vy += ny * 200;
         emitSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
@@ -563,13 +706,12 @@ function loop(now) {
       }
     }
   }
-
   for (let i = shots.length - 1; i >= 0; i--) {
     const b = shots.at(i); b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { shots.splice(i, 1); continue; }
     for (let j = 0; j < pilots.length; j++) {
       const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
-      if (Math.hypot(b.x - t.x, b.y - t.y) < 26) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
+      if (Math.hypot(b.x - t.x, b.y - t.y) < 35) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
     }
   }
 
@@ -583,15 +725,11 @@ function loop(now) {
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 15); ctx.lineTo(0, -25); ctx.stroke();
     ctx.fillStyle = f.c; ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(24, -16); ctx.lineTo(0, -7); ctx.fill(); ctx.restore();
   }
-  for (let i = 0; i < pickups.length; i++) {
-    const pk = pickups.at(i); ctx.save(); ctx.translate(pk.x, pk.y);
-    ctx.fillStyle = pk.c + '33'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = pk.c; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pk.lbl, 0, 4); ctx.restore();
-  }
+  for (let i = 0; i < pickups.length; i++) draw3DPickup(pickups.at(i), now);
+
   for (let i = burning.length - 1; i >= 0; i--) {
     const f = burning.at(i); f.t -= dt; if (f.t <= 0) { burning.splice(i, 1); continue; }
-    if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 26, y: f.y + (Math.random() - 0.5) * 26, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
+    if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 32, y: f.y + (Math.random() - 0.5) * 32, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
   }
   for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
   peers.forEach(function(ps) { if (now - ps.ts < 1500) drawShip(ps, now); });
@@ -599,11 +737,14 @@ function loop(now) {
   for (let i = sparks.length - 1; i >= 0; i--) {
     const p = sparks.at(i); p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
     if (p.life <= 0) { sparks.splice(i, 1); continue; }
-    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * 2); ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * 2); ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1; ctx.restore();
 
+  drawMinimap();
+
   document.getElementById('hpFill').style.width = ((me.hp / me.maxHp) * 100) + '%';
+  document.getElementById('hpNum').textContent = Math.ceil(me.hp);
   document.getElementById('shFill').style.width = ((me.shield / me.maxShield) * 100) + '%';
   document.getElementById('wLbl').textContent = me.wep === 'NORMAL' ? 'LÁSER METAL' : me.wep + ' (' + Math.ceil(me.wepT) + 's)';
   document.getElementById('cLbl').textContent = String(Math.floor(timerSec / 60)).padStart(2, '0') + ':' + String(Math.floor(timerSec % 60)).padStart(2, '0');
