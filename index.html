@@ -456,3 +456,179 @@ function dmgPilot(t, dmg, attId, now) {
     for (let i = 0; i < pilots.length; i++) if (pilots.at(i).id === attId) pilots.at(i).kills++;
   }
 }
+function wrapA(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+
+function guide(s, moveA, dt, faceA) {
+  const diff = wrapA(faceA - s.angle);
+  s.angVel = Math.max(-4.2, Math.min(4.2, diff * 6));
+  s.angle = wrapA(s.angle + s.angVel * dt);
+  s.vx += Math.cos(moveA) * 285 * 2.5 * dt; s.vy += Math.sin(moveA) * 285 * 2.5 * dt;
+}
+
+function runBot(b, dt, now) {
+  let dx = 0, dy = 0;
+  for (let i = 0; i < shots.length; i++) {
+    const sh = shots.at(i); if (sh.team === b.team) continue;
+    const d = Math.hypot(sh.x - b.x, sh.y - b.y);
+    if (d < 165) { dx += -(sh.y - b.y) / (d || 1); dy += (sh.x - b.x) / (d || 1); }
+  }
+  if (b.hp < b.maxHp * 0.45) {
+    let med = null, md = Infinity;
+    for (let i = 0; i < pickups.length; i++) { const pk = pickups.at(i); if (pk.kind === 'MED') { const d = Math.hypot(pk.x - b.x, pk.y - b.y); if (d < md) { md = d; med = pk; } } }
+    const ma = Math.atan2((med ? med.y : 0) - b.y + dy * 90, (med ? med.x : 0) - b.x + dx * 90);
+    guide(b, ma, dt, ma); return;
+  }
+  let tgt = null, minD = Infinity;
+  for (let i = 0; i < pilots.length; i++) {
+    const o = pilots.at(i); if (o.id === b.id || o.hp <= 0 || o.team === b.team) continue;
+    const d = Math.hypot(o.x - b.x, o.y - b.y); if (d < minD) { minD = d; tgt = o; }
+  }
+  if (!tgt) return;
+  const lt = Math.min(0.6, minD / 760);
+  const aimA = Math.atan2(tgt.y + tgt.vy * lt - b.y, tgt.x + tgt.vx * lt - b.x);
+  let mvA = minD < 260 ? aimA + Math.PI * 0.65 : minD > 520 ? aimA : aimA + Math.PI * 0.42;
+  if (dx || dy) mvA = Math.atan2(Math.sin(mvA) + dy * 1.4, Math.cos(mvA) + dx * 1.4);
+  guide(b, mvA, dt, aimA);
+  if (minD < 780 && Math.abs(wrapA(aimA - b.angle)) < 0.28) firePilot(b, now);
+}
+
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
+  timerSec -= dt;
+  if (timerSec <= 0) { timerSec = 0; endMatch(me.hp > 0); return; }
+
+  if (me.hp > 0) {
+    let ix = joy.dx, iy = joy.dy;
+    if (keys.get('ArrowLeft') || keys.get('KeyA')) ix -= 1;
+    if (keys.get('ArrowRight') || keys.get('KeyD')) ix += 1;
+    if (keys.get('ArrowUp') || keys.get('KeyW')) iy -= 1;
+    if (keys.get('ArrowDown') || keys.get('KeyS')) iy += 1;
+    const mag = Math.hypot(ix, iy);
+    if (mag > 0.08) {
+      const diff = wrapA(Math.atan2(iy, ix) - me.angle);
+      me.angVel = Math.max(-5, Math.min(5, diff * 8));
+      me.angle = wrapA(me.angle + me.angVel * dt);
+      const cm = Math.min(1, mag);
+      me.vx += Math.cos(me.angle) * 295 * 2.9 * cm * dt; me.vy += Math.sin(me.angle) * 295 * 2.9 * cm * dt;
+    } else me.angVel *= 0.82;
+    if (firing) firePilot(me, now);
+  }
+
+  for (let i = 0; i < pilots.length; i++) {
+    const s = pilots.at(i); if (s.hp <= 0) continue;
+    if (!s.human) runBot(s, dt, now);
+    if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
+    s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt); s.x += s.vx * dt; s.y += s.vy * dt;
+    const d0 = Math.hypot(s.x, s.y);
+    if (d0 > ZONE - 35) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 35); s.y = ny * (ZONE - 35); s.vx -= nx * 110; s.vy -= ny * 110; }
+    s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 45 : 6) * dt);
+
+    for (let j = 0; j < pickups.length; j++) {
+      const pk = pickups.at(j);
+      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 38) {
+        if (pk.kind === 'WEP') { s.wep = pk.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 280);
+        emitSparks(pk.x, pk.y, pk.c, 10);
+        const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 700);
+        pk.x = Math.cos(a) * d; pk.y = Math.sin(a) * d;
+      }
+    }
+
+    if (modeNow === 'BANDERA') {
+      for (let j = 0; j < flags.length; j++) {
+        const f = flags.at(j);
+        if (f.car === s.id) { f.x = s.x; f.y = s.y; }
+        else if (!f.car && f.team !== s.team && Math.hypot(s.x - f.x, s.y - f.y) < 40) { f.car = s.id; s.hasFlag = true; }
+        else if (!f.car && f.team === s.team && Math.hypot(s.x - f.x, s.y - f.y) < 40) { f.x = f.bx; f.y = f.by; }
+      }
+      if (s.hasFlag && Math.hypot(s.x - (s.team === 1 ? -1700 : 1700), s.y) < 60) {
+        if (s.team === 1) flagS1++; else flagS2++;
+        s.hasFlag = false;
+        for (let j = 0; j < flags.length; j++) { const f = flags.at(j); if (f.car === s.id) { f.car = null; f.x = f.bx; f.y = f.by; } }
+        if (flagS1 >= 3 || flagS2 >= 3) { endMatch(s.team === me.team); return; }
+      }
+    }
+  }
+
+  for (let i = 0; i < pilots.length; i++) {
+    for (let j = i + 1; j < pilots.length; j++) {
+      const a = pilots.at(i), b = pilots.at(j); if (a.hp <= 0 || b.hp <= 0) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d < 44) {
+        const nx = dx / d, ny = dy / d, ov = (44 - d) * 0.5;
+        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        a.vx -= nx * 200; a.vy -= ny * 200; b.vx += nx * 200; b.vy += ny * 200;
+        emitSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
+        dmgPilot(a, 18, b.id, now); dmgPilot(b, 18, a.id, now);
+      }
+    }
+  }
+
+  for (let i = shots.length - 1; i >= 0; i--) {
+    const b = shots.at(i); b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+    if (b.life <= 0) { shots.splice(i, 1); continue; }
+    for (let j = 0; j < pilots.length; j++) {
+      const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
+      if (Math.hypot(b.x - t.x, b.y - t.y) < 26) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
+    }
+  }
+
+  if (roomCh && me.hp > 0) roomCh.postMessage({ id: myPeer, ship: { name: me.name, shipIdx: me.shipIdx, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, shield: me.shield, team: 2 } });
+
+  drawWorld(me.x, me.y);
+  ctx.save(); ctx.translate(window.innerWidth / 2 - me.x, window.innerHeight / 2 - me.y);
+
+  for (let i = 0; i < flags.length; i++) {
+    const f = flags.at(i); ctx.save(); ctx.translate(f.x, f.y);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 15); ctx.lineTo(0, -25); ctx.stroke();
+    ctx.fillStyle = f.c; ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(24, -16); ctx.lineTo(0, -7); ctx.fill(); ctx.restore();
+  }
+  for (let i = 0; i < pickups.length; i++) {
+    const pk = pickups.at(i); ctx.save(); ctx.translate(pk.x, pk.y);
+    ctx.fillStyle = pk.c + '33'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = pk.c; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pk.lbl, 0, 4); ctx.restore();
+  }
+  for (let i = burning.length - 1; i >= 0; i--) {
+    const f = burning.at(i); f.t -= dt; if (f.t <= 0) { burning.splice(i, 1); continue; }
+    if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 26, y: f.y + (Math.random() - 0.5) * 26, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
+  }
+  for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
+  peers.forEach(function(ps) { if (now - ps.ts < 1500) drawShip(ps, now); });
+  for (let i = 0; i < shots.length; i++) { const b = shots.at(i); ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks.at(i); p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * 2); ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.restore();
+
+  document.getElementById('hpFill').style.width = ((me.hp / me.maxHp) * 100) + '%';
+  document.getElementById('shFill').style.width = ((me.shield / me.maxShield) * 100) + '%';
+  document.getElementById('wLbl').textContent = me.wep === 'NORMAL' ? 'LÁSER METAL' : me.wep + ' (' + Math.ceil(me.wepT) + 's)';
+  document.getElementById('cLbl').textContent = String(Math.floor(timerSec / 60)).padStart(2, '0') + ':' + String(Math.floor(timerSec % 60)).padStart(2, '0');
+  let aliveCnt = 0, enemyCnt = 0;
+  for (let i = 0; i < pilots.length; i++) { if (pilots.at(i).hp > 0) { aliveCnt++; if (pilots.at(i).team !== me.team) enemyCnt++; } }
+  document.getElementById('aLbl').textContent = 'Vivos: ' + aliveCnt;
+  if (modeNow === 'BANDERA') document.getElementById('fLbl').textContent = '🚩 ' + flagS1 + ' - ' + flagS2;
+
+  if (me.hp <= 0) { endMatch(false); return; }
+  if (enemyCnt === 0) { endMatch(true); return; }
+  requestAnimationFrame(loop);
+}
+
+function endMatch(won) {
+  running = false;
+  const xp = (won ? 250 : 80) + me.kills * 45, gems = (won ? 25 : 5) + me.kills * 4;
+  addRewards(xp, gems);
+  document.getElementById('hud').classList.add('hide');
+  document.getElementById('endScr').classList.remove('hide');
+  document.getElementById('eHead').textContent = won ? '🏆 ¡VICTORIA EN MARTE!' : '💥 NAVE EN CANDELA';
+  document.getElementById('eHead').style.color = won ? '#00ff66' : '#ff2a55';
+  document.getElementById('eDet').innerHTML = 'Bajas: <b>' + me.kills + '</b><br>+' + xp + ' XP • +' + gems + ' 💎<br>Nivel ' + saveData.level + '/1000 (MK-' + getEvo() + ')';
+}
+
+loadSave();
+</script>
+</body>
+</html>
