@@ -363,6 +363,7 @@ function draw3DMetalShip(s, now) {
   // Llamas de fuego saliendo por los mofles traseros
   const thrustLen = 28 + Math.sin(now * 0.04) * 9;
   const mofles = s.shipIdx === 0 ? [-8, 8] : s.shipIdx === 1 ? [-11, 11] : s.shipIdx === 3 ? [-10, 0, 10] :;
+
   mofles.forEach(my => {
     // Tubo de escape metálico (mofle)
     ctx.fillStyle = '#334155';
