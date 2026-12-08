@@ -30,21 +30,21 @@
   .gbtn.purple:hover, .gbtn.purple:active, .gbtn.purple.fglow { background: #c084fc; color: #16042e; box-shadow: 0 0 32px #c084fc, 0 0 65px #a855f7; }
   .scr {
     position: absolute; inset: 0; background: radial-gradient(circle at top, #2a1208, #09030e 85%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; z-index: 20;
   }
   .hide { display: none !important; }
-  h1 { font-size: 26px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 10px; }
-  .pill { display: flex; gap: 14px; background: rgba(255,255,255,0.1); padding: 6px 16px; border-radius: 20px; font-size: 13px; margin-bottom: 10px; }
-  .name-box { width: 100%; max-width: 370px; margin-bottom: 10px; }
+  h1 { font-size: 25px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 8px; }
+  .pill { display: flex; gap: 12px; background: rgba(255,255,255,0.1); padding: 6px 15px; border-radius: 20px; font-size: 12px; margin-bottom: 9px; }
+  .name-box { width: 100%; max-width: 370px; margin-bottom: 9px; }
   .name-box input {
-    width: 100%; background: rgba(15, 23, 42, 0.9); border: 2px solid #00f3ff; border-radius: 14px;
+    width: 100%; background: rgba(15, 23, 42, 0.92); border: 2px solid #00f3ff; border-radius: 14px;
     padding: 10px 14px; color: #ffffff; font-weight: 900; font-size: 14px; text-align: center;
     box-shadow: 0 0 14px rgba(0,243,255,0.3);
   }
-  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1.5px solid #38bdf866; border-radius: 16px; padding: 8px 14px; margin-bottom: 12px; width: 100%; max-width: 370px; }
-  .mact { width: 100%; max-width: 370px; padding: 14px; font-size: 15px; margin-bottom: 9px; }
-  #modesDrawer { width: 100%; max-width: 370px; margin-bottom: 9px; }
-  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
+  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1.5px solid #38bdf866; border-radius: 16px; padding: 8px 14px; margin-bottom: 10px; width: 100%; max-width: 370px; }
+  .mact { width: 100%; max-width: 370px; padding: 13px; font-size: 14px; margin-bottom: 8px; }
+  #modesDrawer, #friendsDrawer { width: 100%; max-width: 370px; margin-bottom: 8px; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
   .rrow { display: flex; gap: 8px; width: 100%; margin-bottom: 6px; }
   .rrow input { flex: 1; background: #0d0618; border: 2px solid #fde047; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
   .brow { display: flex; gap: 8px; width: 100%; max-width: 370px; margin-top: 2px; }
@@ -76,9 +76,10 @@
     <div id="wLbl" style="color:#fde047;font-weight:bold;margin-top:4px;">LÁSER PLASMA</div>
   </div>
   <div class="ctc">
-    <div id="cLbl" style="font-size:14px;font-weight:900;color:#38bdf8;">15:00</div>
-    <div id="aLbl">Vivos: 20</div>
-    <div id="fLbl" style="color:#fde047;font-weight:bold;"></div>
+    <div id="cLbl" style="font-size:14px;font-weight:900;color:#38bdf8;">01:00</div>
+    <div id="aLbl">Jugadores: 1/20</div>
+    <div id="fLbl" style="color:#fde047;font-weight:bold;">FÁBRICA CHOCOLATE MARA</div>
+    <div id="chocLbl" class="hide" style="color:#fde047;font-weight:900;margin-top:2px;">🍫 Barras Mara: 0</div>
   </div>
   <div id="respawnMsg" class="hide">🔄 REVIVIENDO EN MARTE...</div>
   <button id="pHud" class="gbtn purple">🎹 ON</button>
@@ -94,48 +95,40 @@
     <span>🏆 <b id="uWins" style="color:#00ff66;">0</b></span>
   </div>
   <div class="name-box">
-    <input id="playerNameIn" placeholder="✍️ ESCRIBE TU NOMBRE AQUÍ" maxlength="16">
+    <input id="playerNameIn" placeholder="✍️ OBLIGATORIO: ESCRIBE TU NOMBRE" maxlength="16">
   </div>
   <div class="scard">
     <button class="gbtn" id="bPrev">◀</button>
     <div id="sName" style="font-weight:900;font-size:15px;color:#38bdf8;text-align:center;">1. Halcón Cromo 3D</div>
     <button class="gbtn" id="bNext">▶</button>
   </div>
-  <button class="gbtn green mact" onclick="startGame('CONTRATOS')">⚡ PARTIDA RÁPIDA</button>
-  <button id="menuTrigger" class="gbtn gold mact" onclick="toggleModesMenu()">🎮 MODALIDADES</button>
+  <button class="gbtn green mact" onclick="enterOnlineMode('CONTRATOS')">🌐 JUGAR ONLINE (20)</button>
+  <button id="menuTrigger" class="gbtn gold mact" onclick="toggleModesMenu()">🎮 MODALIDADES ONLINE</button>
   <div id="modesDrawer" class="hide">
     <div class="mgrid">
-      <button class="gbtn gold" onclick="startGame('CONTRATOS')">🎯 20 Contratos</button>
-      <button class="gbtn green" onclick="startGame('ESCUADRA3')">🤝 Escuadra de 3</button>
-      <button class="gbtn" onclick="startGame('1V1')">⚔️ 1 vs 1</button>
-      <button class="gbtn red" onclick="startGame('10V10')">🔥 10 vs 10</button>
-      <button class="gbtn purple" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
+      <button class="gbtn gold" onclick="enterOnlineMode('CONTRATOS')">🎯 20 Contratos</button>
+      <button class="gbtn green" onclick="enterOnlineMode('ESCUADRA3')">🤝 Escuadra de 3</button>
+      <button class="gbtn" onclick="enterOnlineMode('1V1')">⚔️ 1 vs 1</button>
+      <button class="gbtn red" onclick="enterOnlineMode('10V10')">🔥 10 vs 10</button>
+      <button class="gbtn purple" style="grid-column:span 2;" onclick="enterOnlineMode('BANDERA')">🚩 Bandera (10 vs 10)</button>
     </div>
+  </div>
+  <button id="friendsTrigger" class="gbtn purple mact" onclick="toggleFriendsMenu()">👥 JUGAR CON AMIGOS</button>
+  <div id="friendsDrawer" class="hide">
     <div class="rrow">
-      <button class="gbtn gold" onclick="createFriendRoom(2)">🔑 CREAR SALA 2</button>
-      <button class="gbtn purple" onclick="createFriendRoom(3)">🔑 CREAR SALA 3</button>
+      <button class="gbtn gold" onclick="createFriendRoom(2)">🔑 SALA 2</button>
+      <button class="gbtn purple" onclick="createFriendRoom(3)">🔑 SALA 3</button>
     </div>
     <div class="rrow">
       <input id="codeIn" placeholder="CÓDIGO: MARTE-XXX" maxlength="10">
       <button class="gbtn green" onclick="joinFriendRoom()">UNIRSE</button>
     </div>
-    <div id="netStatus" style="font-size:12px;font-weight:bold;color:#fde047;text-align:center;margin-bottom:6px;"></div>
+    <div id="netStatus" style="font-size:11px;font-weight:bold;color:#fde047;text-align:center;"></div>
   </div>
   <div class="brow">
-    <button class="gbtn purple" onclick="downloadApp()">📲 DESCARGAR APP</button>
+    <button class="gbtn" onclick="downloadApp()">📲 DESCARGAR APP</button>
     <button class="gbtn" id="pMenu">🎹 PIANO: ON</button>
   </div>
-</div>
-<div id="lobbyScr" class="scr hide">
-  <h1>SALA DE ESPERA</h1>
-  <div class="lobby-box">
-    <div style="text-align:center;font-size:12px;color:#cbd5e1;">CÓDIGO PARA TUS AMIGOS:</div>
-    <div id="lobCode" style="text-align:center;font-size:28px;font-weight:900;color:#fde047;letter-spacing:2px;margin:4px 0;">MARTE-000</div>
-    <div id="lobCount" style="text-align:center;font-size:15px;font-weight:900;color:#00ff66;margin-bottom:8px;">Conectados: 1/2</div>
-    <div id="lobSlots"></div>
-  </div>
-  <button id="lobStartBtn" class="gbtn green mact" onclick="hostLaunchMatch()">🚀 INICIAR PARTIDA</button>
-  <button class="gbtn red mact" onclick="leaveLobby()">❌ SALIR DE SALA</button>
 </div>
 <div id="endScr" class="scr hide">
   <h1 id="eHead">¡VICTORIA EN MARTE!</h1>
@@ -174,9 +167,24 @@ const SHIPS_CFG = new Array(
 );
 
 function getEvo() { return Math.floor((saveData.level - 1) / 2) + 1; }
-function getMyName() {
-  const v = document.getElementById('playerNameIn').value.trim();
-  return v || saveData.name || 'Piloto-' + saveData.level;
+function getMyName() { return document.getElementById('playerNameIn').value.trim(); }
+
+function requirePlayerName() {
+  bootAudioNow();
+  const inp = document.getElementById('playerNameIn');
+  const name = inp.value.trim();
+  if (!name) {
+    inp.style.borderColor = '#ff2a5f';
+    inp.style.boxShadow = '0 0 25px #ff2a5f';
+    inp.placeholder = '⚠️ ¡OBLIGATORIO: ESCRIBE TU NOMBRE!';
+    inp.focus();
+    return false;
+  }
+  inp.style.borderColor = '#00f3ff';
+  inp.style.boxShadow = '0 0 14px rgba(0,243,255,0.3)';
+  saveData.name = name;
+  writeSave();
+  return true;
 }
 
 function loadSave() {
@@ -226,13 +234,26 @@ function refreshMenu() {
 }
 
 function toggleModesMenu() {
-  bootAudioNow();
+  if (!requirePlayerName()) return;
+  document.getElementById('friendsDrawer').classList.add('hide');
   const btn = document.getElementById('menuTrigger');
   const drawer = document.getElementById('modesDrawer');
   if (drawer.classList.contains('hide')) {
-    drawer.classList.remove('hide'); btn.classList.add('lit'); btn.textContent = '✨ ELIGIENDO MODO';
+    drawer.classList.remove('hide'); btn.classList.add('lit'); btn.textContent = '✨ ELIGE MODALIDAD ONLINE';
   } else {
-    drawer.classList.add('hide'); btn.classList.remove('lit'); btn.textContent = '🎮 MODALIDADES';
+    drawer.classList.add('hide'); btn.classList.remove('lit'); btn.textContent = '🎮 MODALIDADES ONLINE';
+  }
+}
+
+function toggleFriendsMenu() {
+  if (!requirePlayerName()) return;
+  document.getElementById('modesDrawer').classList.add('hide');
+  const btn = document.getElementById('friendsTrigger');
+  const drawer = document.getElementById('friendsDrawer');
+  if (drawer.classList.contains('hide')) {
+    drawer.classList.remove('hide'); btn.classList.add('lit');
+  } else {
+    drawer.classList.add('hide'); btn.classList.remove('lit');
   }
 }
 
@@ -276,7 +297,6 @@ function speakWelcome() {
   } catch (e) {}
 }
 
-// Arranque instantáneo de bienvenida y piano al entrar o tocar
 function bootAudioNow() {
   try {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -299,7 +319,10 @@ function playShotSound(wep) {
   try {
     const now = actx.currentTime;
     const o = actx.createOscillator(), g = actx.createGain();
-    if (wep === 'MISILES') {
+    if (wep === 'CHOC') {
+      o.type = 'sine'; o.frequency.setValueAtTime(523.25, now); o.frequency.exponentialRampToValueAtTime(1046.5, now + 0.16);
+      g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    } else if (wep === 'MISILES') {
       o.type = 'sawtooth'; o.frequency.setValueAtTime(260, now); o.frequency.exponentialRampToValueAtTime(60, now + 0.24);
       g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
     } else if (wep === 'ELECTRICIDAD') {
@@ -324,63 +347,31 @@ function togglePiano() {
 }
 document.getElementById('pHud').onclick = togglePiano;
 document.getElementById('pMenu').onclick = togglePiano;
-let roomCode = '', roomMax = 2, isHost = false, peer = null, conns = new Array(), peers = new Map();
-let lobbyRoster = new Map();
+let roomCode = '', roomMax = 20, isHost = false, isFriendRoom = false;
+let peer = null, conns = new Array(), peers = new Map(), lobbyRoster = new Map();
 
 function ensurePeerLib(cb) {
   if (typeof Peer !== 'undefined') { cb(true); return; }
-  const s = document.createElement('script');
-  s.src = 'https://unpkg.com';
-  s.onload = function() { cb(typeof Peer !== 'undefined'); };
-  s.onerror = function() { cb(false); };
-  document.head.appendChild(s);
-}
-
-function renderLobbyUI() {
-  const myId = peer && peer.id ? peer.id : 'ME';
-  lobbyRoster.set(myId, { name: getMyName(), ship: saveData.ship, wins: saveData.wins || 0 });
-  const totalNow = lobbyRoster.size;
-
-  document.getElementById('lobCode').textContent = roomCode;
-  document.getElementById('lobCount').textContent = 'Conectados: ' + totalNow + '/' + roomMax + (totalNow >= roomMax ? ' ✅ ¡LISTOS!' : ' ⏳ Esperando...');
-
-  const box = document.getElementById('lobSlots');
-  box.innerHTML = '';
-  lobbyRoster.forEach(function(info) {
-    const shName = SHIPS_CFG.at(info.ship % 5).name.split('. ').at(1);
-    const row = document.createElement('div');
-    row.className = 'slot-card';
-    row.innerHTML = '<span>🚀 <b>' + info.name + '</b> (' + shName + ')</span><span style="color:#fde047;font-weight:900;">🏆 ' + (info.wins || 0) + '</span>';
-    box.appendChild(row);
-  });
-
-  const btn = document.getElementById('lobStartBtn');
-  if (isHost) {
-    btn.classList.remove('hide');
-    if (totalNow >= roomMax) {
-      btn.classList.add('ready-glow');
-      btn.textContent = '🚀 INICIAR PARTIDA (' + totalNow + '/' + roomMax + ')';
-    } else {
-      btn.classList.remove('ready-glow');
-      btn.textContent = '⏳ ESPERANDO (' + totalNow + '/' + roomMax + ')';
-    }
-  } else {
-    btn.classList.add('hide');
+  const urls = new Array(
+    'https://unpkg.com',
+    'https://cloudflare.com'
+  );
+  let idx = 0;
+  function tryNext() {
+    if (idx >= urls.length) { cb(false); return; }
+    const s = document.createElement('script');
+    s.src = urls.at(idx++);
+    s.onload = function() { cb(typeof Peer !== 'undefined'); };
+    s.onerror = tryNext;
+    document.head.appendChild(s);
   }
+  tryNext();
 }
 
 function broadcastNet(msg) {
   for (let i = 0; i < conns.length; i++) {
     if (conns.at(i).open) conns.at(i).send(msg);
   }
-}
-
-function syncLobbyRoster() {
-  if (!isHost) return;
-  const list = new Array();
-  lobbyRoster.forEach(function(val, key) { list.push({ id: key, name: val.name, ship: val.ship, wins: val.wins }); });
-  broadcastNet({ t: 'ROSTER', max: roomMax, list: list });
-  renderLobbyUI();
 }
 
 function setupConn(c) {
@@ -393,8 +384,11 @@ function setupConn(c) {
     if (!d) return;
     if (d.t === 'HELLO') {
       lobbyRoster.set(d.id, { name: d.name, ship: d.ship, wins: d.wins || 0 });
-      if (isHost) syncLobbyRoster();
-      else renderLobbyUI();
+      if (isHost) {
+        const list = new Array();
+        lobbyRoster.forEach(function(v, k) { list.push({ id: k, name: v.name, ship: v.ship, wins: v.wins }); });
+        broadcastNet({ t: 'ROSTER', max: roomMax, list: list, tLeft: timerSec, phase: matchPhase });
+      }
     } else if (d.t === 'ROSTER') {
       roomMax = d.max;
       lobbyRoster.clear();
@@ -402,59 +396,104 @@ function setupConn(c) {
         const it = d.list.at(i);
         lobbyRoster.set(it.id, { name: it.name, ship: it.ship, wins: it.wins || 0 });
       }
-      renderLobbyUI();
-    } else if (d.t === 'GO') {
-      startGame('SALA');
+      if (typeof d.tLeft === 'number') timerSec = d.tLeft;
+      if (d.phase === 'BATTLE' && matchPhase === 'FACTORY') beginBattlePhase();
+    } else if (d.t === 'BATTLE') {
+      if (matchPhase === 'FACTORY') beginBattlePhase();
     } else if (d.t === 'S') {
       d.s.ts = performance.now();
+      d.s.isPeer = true;
       peers.set(d.id, d.s);
       if (isHost) broadcastNet(d);
     } else if (d.t === 'F') {
-      shots.push({ oid: d.id, team: 1, x: d.x, y: d.y, vx: d.vx, vy: d.vy, ang: d.ang, dmg: d.dmg, life: 1.2, c: d.c, r: d.r });
+      shots.push({ oid: d.id, team: d.team || 1, x: d.x, y: d.y, vx: d.vx, vy: d.vy, ang: d.ang, dmg: d.dmg, life: 1.2, c: d.c, r: d.r });
       if (isHost) broadcastNet(d);
     }
   });
   c.on('close', function() {
     conns = conns.filter(function(x) { return x !== c; });
-    if (c.peer) lobbyRoster.delete(c.peer);
-    if (isHost) syncLobbyRoster();
-    else renderLobbyUI();
+    if (c.peer) { lobbyRoster.delete(c.peer); peers.delete(c.peer); }
   });
 }
 
-function createFriendRoom(maxPlayers) {
-  bootAudioNow();
-  roomMax = maxPlayers || 2;
-  isHost = true;
-  document.getElementById('netStatus').textContent = '⏳ Creando sala online...';
+function connectToPublicRoom(mode) {
+  const pubId = 'GN4_PUBLIC_' + mode;
+  roomCode = 'ONLINE-' + mode;
+  roomMax = (mode === '1V1') ? 2 : 20;
+  isFriendRoom = false;
+  if (peer) peer.destroy();
+  conns = new Array(); peers.clear(); lobbyRoster.clear();
+
   ensurePeerLib(function(ok) {
-    if (!ok) { document.getElementById('netStatus').textContent = '⚠️ Ábrelo desde un enlace web (https://) para jugar online'; return; }
+    if (!ok) { startFactoryLobby(mode); return; }
+    peer = new Peer({ config: { iceServers: new Array({ urls: 'stun:https://google.com' }) } });
+    peer.on('open', function() {
+      const c = peer.connect(pubId);
+      let connected = false;
+      c.on('open', function() {
+        connected = true;
+        isHost = false;
+        setupConn(c);
+        startFactoryLobby(mode);
+      });
+      setTimeout(function() {
+        if (!connected) {
+          peer.destroy();
+          peer = new Peer(pubId, { config: { iceServers: new Array({ urls: 'stun:https://google.com' }) } });
+          peer.on('open', function() {
+            isHost = true;
+            lobbyRoster.set(peer.id, { name: getMyName(), ship: saveData.ship, wins: saveData.wins || 0 });
+            startFactoryLobby(mode);
+          });
+          peer.on('connection', function(inc) { setupConn(inc); });
+          peer.on('error', function() { isHost = true; startFactoryLobby(mode); });
+        }
+      }, 1400);
+    });
+    peer.on('error', function() { isHost = true; startFactoryLobby(mode); });
+  });
+}
+
+function enterOnlineMode(mode) {
+  if (!requirePlayerName()) return;
+  connectToPublicRoom(mode);
+}
+
+function createFriendRoom(maxPlayers) {
+  if (!requirePlayerName()) return;
+  roomMax = maxPlayers || 2;
+  isHost = true; isFriendRoom = true;
+  document.getElementById('netStatus').textContent = '⏳ Creando sala...';
+  ensurePeerLib(function(ok) {
+    if (!ok) {
+      roomCode = 'MARTE-' + Math.floor(100 + Math.random() * 900);
+      startFactoryLobby('SALA');
+      return;
+    }
     if (peer) peer.destroy();
     conns = new Array(); peers.clear(); lobbyRoster.clear();
     roomCode = 'MARTE-' + Math.floor(100 + Math.random() * 900);
     document.getElementById('codeIn').value = roomCode;
     peer = new Peer('GN4_' + roomCode, { config: { iceServers: new Array({ urls: 'stun:https://google.com' }) } });
     peer.on('open', function() {
+      lobbyRoster.set(peer.id, { name: getMyName(), ship: saveData.ship, wins: saveData.wins || 0 });
       document.getElementById('netStatus').textContent = '';
-      document.getElementById('menuScr').classList.add('hide');
-      document.getElementById('lobbyScr').classList.remove('hide');
-      renderLobbyUI();
+      startFactoryLobby('SALA');
     });
     peer.on('connection', function(c) { setupConn(c); });
-    peer.on('error', function() { document.getElementById('netStatus').textContent = '⚠️ Error de conexión, intenta de nuevo'; });
+    peer.on('error', function() { startFactoryLobby('SALA'); });
   });
 }
 
 function joinFriendRoom() {
-  bootAudioNow();
+  if (!requirePlayerName()) return;
   let code = document.getElementById('codeIn').value.trim().toUpperCase();
   if (!code) { document.getElementById('netStatus').textContent = '⚠️ Escribe el código MARTE-XXX'; return; }
   if (!code.startsWith('MARTE-')) code = 'MARTE-' + code;
-  roomCode = code;
-  isHost = false;
-  document.getElementById('netStatus').textContent = '⏳ Conectando a ' + roomCode + '...';
+  roomCode = code; isHost = false; isFriendRoom = true;
+  document.getElementById('netStatus').textContent = '⏳ Uniéndose a ' + roomCode + '...';
   ensurePeerLib(function(ok) {
-    if (!ok) { document.getElementById('netStatus').textContent = '⚠️ Ábrelo desde un enlace web (https://) para jugar online'; return; }
+    if (!ok) { document.getElementById('netStatus').textContent = '⚠️ Sin conexión web (https://)'; return; }
     if (peer) peer.destroy();
     conns = new Array(); peers.clear(); lobbyRoster.clear();
     peer = new Peer({ config: { iceServers: new Array({ urls: 'stun:https://google.com' }) } });
@@ -462,25 +501,10 @@ function joinFriendRoom() {
       const c = peer.connect('GN4_' + roomCode);
       setupConn(c);
       document.getElementById('netStatus').textContent = '';
-      document.getElementById('menuScr').classList.add('hide');
-      document.getElementById('lobbyScr').classList.remove('hide');
-      renderLobbyUI();
+      startFactoryLobby('SALA');
     });
     peer.on('error', function() { document.getElementById('netStatus').textContent = '❌ No se encontró ' + roomCode; });
   });
-}
-
-function hostLaunchMatch() {
-  if (!isHost) return;
-  broadcastNet({ t: 'GO' });
-  startGame('SALA');
-}
-
-function leaveLobby() {
-  if (peer) peer.destroy();
-  peer = null; conns = new Array(); peers.clear(); lobbyRoster.clear(); roomCode = '';
-  document.getElementById('lobbyScr').classList.add('hide');
-  document.getElementById('menuScr').classList.remove('hide');
 }
 const canvas = document.getElementById('cv'), ctx = canvas.getContext('2d');
 const ZONE = 3800, GREEN_R = 450;
@@ -494,7 +518,63 @@ window.addEventListener('resize', fitCanvas); fitCanvas();
 const RB_COLS = new Array('#ff0044', '#ff7700', '#ffee00', '#00ff66', '#00ccff', '#3b82f6', '#9333ea');
 const SECTORS = new Array('rgba(120,53,15,0.38)', 'rgba(30,58,138,0.32)', 'rgba(180,83,9,0.34)', 'rgba(88,28,135,0.32)', 'rgba(159,18,57,0.30)', 'rgba(6,95,70,0.30)');
 
-function drawWorld(camX, camY) {
+// Máquinas creadoras de Barras de Chocolate Mara para el minuto de espera
+const CHOC_MACHINES = new Array();
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  CHOC_MACHINES.push({ x: Math.cos(a) * 340, y: Math.sin(a) * 340, cd: 0 });
+}
+let chocBarsMade = 0;
+
+function drawChocolateFactory(now) {
+  ctx.save();
+  // Alfombra dorada y chocolate de la Fábrica Chocolate Mara
+  const fg = ctx.createRadialGradient(0, 0, 40, 0, 0, 560);
+  fg.addColorStop(0, '#78350f');
+  fg.addColorStop(0.65, '#451a03');
+  fg.addColorStop(1, 'rgba(69, 26, 3, 0)');
+  ctx.fillStyle = fg;
+  ctx.beginPath(); ctx.arc(0, 0, 560, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = '#fde047';
+  ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(0, 0, 520, 0, Math.PI * 2); ctx.stroke();
+
+  // Letrero gigante de la Fábrica en el suelo
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 44px sans-serif';
+  ctx.fillStyle = '#fde047';
+  ctx.fillText('🍫 FÁBRICA CHOCOLATE MARA 🍫', 0, -245);
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('¡DISPARA O PASA SOBRE LAS MÁQUINAS PARA CREAR BARRAS!', 0, 245);
+
+  // Dibujar las 12 máquinas de cacao con barras de chocolate girando
+  for (let i = 0; i < CHOC_MACHINES.length; i++) {
+    const m = CHOC_MACHINES.at(i);
+    ctx.save();
+    ctx.translate(m.x, m.y);
+    ctx.fillStyle = m.cd > 0 ? '#334155' : '#b45309';
+    ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.stroke();
+
+    // Barra de Chocolate Mara 3D encima de la máquina
+    if (m.cd <= 0) {
+      ctx.rotate(now * 0.003 + i);
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(-16, -10, 32, 20);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      ctx.strokeRect(-16, -10, 32, 20);
+      ctx.fillStyle = '#fde047'; ctx.font = '900 8px sans-serif';
+      ctx.fillText('MARA', 0, 0);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawWorld(camX, camY, isFactory) {
   const w = window.innerWidth, h = window.innerHeight;
   ctx.fillStyle = '#07020c'; ctx.fillRect(0, 0, w, h);
   ctx.save(); ctx.translate(w / 2 - camX, h / 2 - camY);
@@ -538,13 +618,16 @@ function drawWorld(camX, camY) {
   ctx.strokeText('CHOCOLATE MARA', 0, 590); ctx.fillText('CHOCOLATE MARA', 0, 590);
   ctx.restore();
 
-  const gg = ctx.createRadialGradient(0, 0, 20, 0, 0, GREEN_R);
-  gg.addColorStop(0, 'rgba(0,255,110,0.35)'); gg.addColorStop(1, 'rgba(0,255,110,0.05)');
-  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, GREEN_R, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 4; ctx.stroke();
+  if (isFactory) {
+    drawChocolateFactory(performance.now());
+  } else {
+    const gg = ctx.createRadialGradient(0, 0, 20, 0, 0, GREEN_R);
+    gg.addColorStop(0, 'rgba(0,255,110,0.35)'); gg.addColorStop(1, 'rgba(0,255,110,0.05)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, GREEN_R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 4; ctx.stroke();
+  }
   ctx.restore();
 }
-
 const TREE_X = 0, TREE_Y = 0, TREE_R = 135;
 
 const PASS_OBJS = new Array();
@@ -739,7 +822,13 @@ function drawShip(s, now) {
   const glass = ctx.createRadialGradient(cx + 2, -2, 1, cx, 0, rx);
   glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.45, hit ? '#ffffff' : '#0284c7'); glass.addColorStop(1, '#082f49');
   ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(cx, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.restore(); ctx.restore();
+  ctx.restore();
+
+  if (s.human || s.isPeer) {
+    ctx.fillStyle = '#00f3ff'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(s.name || getMyName(), 0, -54);
+  }
+  ctx.restore();
 }
 
 function drawMinimap() {
@@ -755,8 +844,7 @@ function drawMinimap() {
   }
   ctx.restore();
 }
-
-let running = false, modeNow = 'CONTRATOS', timerSec = 900, lastTs = 0, respawnT = 0;
+let running = false, modeNow = 'CONTRATOS', matchPhase = 'FACTORY', timerSec = 60, lastTs = 0, respawnT = 0;
 let pilots = new Array(), shots = new Array(), pickups = new Array(), sparks = new Array(), burning = new Array(), me = null;
 let flagS1 = 0, flagS2 = 0, flags = new Array();
 const joy = { id: null, dx: 0, dy: 0 }, keys = new Map();
@@ -780,6 +868,7 @@ function dragJoy(t) {
 fireBtn.addEventListener('touchstart', function(e) { e.preventDefault(); e.stopPropagation(); bootAudioNow(); firing = true; }, { passive: false });
 fireBtn.addEventListener('touchend', function(e) { e.preventDefault(); firing = false; });
 fireBtn.addEventListener('mousedown', function() { bootAudioNow(); firing = true; }); window.addEventListener('mouseup', function() { firing = false; });
+
 const WEP_CFG = new Array(
   { type: 'FUEGO', c: '#ff6600', lbl: 'FUEGO' },
   { type: 'ELECTRICIDAD', c: '#00f3ff', lbl: 'RAYO' },
@@ -792,10 +881,10 @@ function spawnPilot(idx, human, team, shipIdx) {
   const dist = isTeam ? 1650 : 950 + (idx % 4) * 450;
   let x = isTeam ? (team === 1 ? -1500 : 1500) + (Math.random() - 0.5) * 400 : Math.cos(a) * dist;
   let y = isTeam ? (idx - 10) * 140 : Math.sin(a) * dist;
-  if (human) { x = -240; y = 0; }
+  if (human) { x = -220; y = 0; }
   const maxHp = human ? 2000 : 1800;
   return {
-    id: human ? 'ME' : 'BOT_' + idx, human: human, team: team, shipIdx: shipIdx,
+    id: human ? 'ME' : 'BOT_' + idx, name: human ? getMyName() : 'Piloto', human: human, team: team, shipIdx: shipIdx,
     x: x, y: y, vx: 0, vy: 0, angle: human ? 0 : (team === 1 ? 0 : Math.PI), angVel: 0,
     hp: maxHp, maxHp: maxHp, shield: 450, maxShield: 450,
     wep: 'NORMAL', wepT: 0, lastShot: 0, hitTs: 0,
@@ -803,10 +892,33 @@ function spawnPilot(idx, human, team, shipIdx) {
   };
 }
 
-function startGame(mode) {
+function startFactoryLobby(mode) {
   bootAudioNow();
-  modeNow = mode; timerSec = (mode === 'SALA') ? 300 : 900; flagS1 = 0; flagS2 = 0; respawnT = 0;
+  modeNow = mode; matchPhase = 'FACTORY'; timerSec = 60; chocBarsMade = 0; flagS1 = 0; flagS2 = 0; respawnT = 0;
   pilots = new Array(); shots = new Array(); pickups = new Array(); sparks = new Array(); burning = new Array(); flags = new Array();
+  for (let i = 0; i < CHOC_MACHINES.length; i++) CHOC_MACHINES.at(i).cd = 0;
+
+  me = spawnPilot(0, true, 1, saveData.ship);
+  pilots.push(me);
+
+  document.getElementById('menuScr').classList.add('hide');
+  document.getElementById('endScr').classList.add('hide');
+  document.getElementById('respawnMsg').classList.add('hide');
+  document.getElementById('hud').classList.remove('hide');
+  document.getElementById('chocLbl').classList.remove('hide');
+  document.getElementById('chocLbl').textContent = '🍫 Barras Mara: 0';
+  document.getElementById('pLbl').textContent = getMyName() + ' • MK-' + getEvo();
+  document.getElementById('fLbl').textContent = isFriendRoom ? ('🔑 ' + roomCode) : '🍫 FÁBRICA CHOCOLATE MARA';
+  running = true; lastTs = performance.now(); requestAnimationFrame(loop);
+}
+
+function beginBattlePhase() {
+  matchPhase = 'BATTLE';
+  timerSec = (modeNow === 'SALA') ? 300 : 900;
+  document.getElementById('chocLbl').classList.add('hide');
+  document.getElementById('fLbl').textContent = isFriendRoom ? ('👥 ' + roomCode) : (modeNow === 'BANDERA' ? '🚩 0 - 0' : modeNow);
+  if (isHost) broadcastNet({ t: 'BATTLE' });
+
   for (let i = 0; i < 18; i++) {
     const w = WEP_CFG.at(i % 3), a = Math.random() * Math.PI * 2, d = 520 + Math.random() * (ZONE - 750);
     pickups.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'WEP', wep: w.type, c: w.c, lbl: w.lbl });
@@ -815,31 +927,28 @@ function startGame(mode) {
     const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 650);
     pickups.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'MED', c: '#00ff66', lbl: '+550 HP' });
   }
-  if (mode === 'BANDERA') {
+  if (modeNow === 'BANDERA') {
     flags.push({ team: 1, bx: -1700, by: 0, x: -1700, y: 0, car: null, c: '#00ff66' });
     flags.push({ team: 2, bx: 1700, by: 0, x: 1700, y: 0, car: null, c: '#ff2a5f' });
   }
-  const count = mode === '1V1' ? 2 : (mode === 'SALA' ? 12 : 20);
-  me = spawnPilot(0, true, 1, saveData.ship); pilots.push(me);
-  for (let i = 1; i < count; i++) {
+
+  // Relleno automático con bots según cuántos jugadores reales faltaron para completar
+  const targetTotal = (modeNow === '1V1') ? 2 : (modeNow === 'SALA' ? 12 : 20);
+  const realPlayers = 1 + peers.size;
+  const botsToAdd = Math.max(0, targetTotal - realPlayers);
+
+  for (let i = 1; i <= botsToAdd; i++) {
     let team = i + 1;
-    if (mode === 'ESCUADRA3') team = Math.floor(i / 3) + 1;
-    else if (mode === '10V10' || mode === 'BANDERA') team = i < 10 ? 1 : 2;
-    else if (mode === 'SALA') team = 2;
+    if (modeNow === 'ESCUADRA3') team = Math.floor(i / 3) + 1;
+    else if (modeNow === '10V10' || modeNow === 'BANDERA') team = (i + peers.size) < 10 ? 1 : 2;
+    else if (modeNow === 'SALA') team = 2;
     pilots.push(spawnPilot(i, false, team, i % 5));
   }
-  document.getElementById('menuScr').classList.add('hide');
-  document.getElementById('lobbyScr').classList.add('hide');
-  document.getElementById('endScr').classList.add('hide');
-  document.getElementById('respawnMsg').classList.add('hide');
-  document.getElementById('hud').classList.remove('hide');
-  document.getElementById('pLbl').textContent = getMyName() + ' • MK-' + getEvo();
-  document.getElementById('fLbl').textContent = mode === 'SALA' ? '👥 ' + roomCode : (mode === 'BANDERA' ? '🚩 0 - 0' : mode);
-  running = true; lastTs = performance.now(); requestAnimationFrame(loop);
 }
-
 function toMenu() {
   running = false;
+  if (peer) peer.destroy();
+  peer = null; conns = new Array(); peers.clear(); lobbyRoster.clear(); roomCode = '';
   document.getElementById('endScr').classList.add('hide');
   document.getElementById('hud').classList.add('hide');
   document.getElementById('menuScr').classList.remove('hide');
@@ -858,7 +967,7 @@ function addShotObj(s, ang, spd, dmg, life, c, r) {
   const vx = Math.cos(ang) * spd, vy = Math.sin(ang) * spd;
   shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: vx, vy: vy, ang: ang, dmg: dmg, life: life, c: c, r: r });
   if (s.human && conns.length > 0) {
-    broadcastNet({ t: 'F', id: peer ? peer.id : 'ME', x: nx, y: ny, vx: vx, vy: vy, ang: ang, dmg: dmg, c: c, r: r });
+    broadcastNet({ t: 'F', id: peer ? peer.id : 'ME', team: 1, x: nx, y: ny, vx: vx, vy: vy, ang: ang, dmg: dmg, c: c, r: r });
   }
 }
 
@@ -881,6 +990,7 @@ function firePilot(s, now) {
 }
 
 function dmgPilot(t, dmg, attId, now) {
+  if (matchPhase === 'FACTORY') return;
   t.hitTs = now;
   if (t.shield > 0) { const ab = Math.min(t.shield, dmg); t.shield -= ab; dmg -= ab; }
   t.hp -= dmg;
@@ -914,14 +1024,30 @@ function runBot(b, dt, now) {
   if (dx || dy) mvA = Math.atan2(Math.sin(mvA) + dy * 1.5, Math.cos(mvA) + dx * 1.5);
   guide(b, mvA, dt, aimA); if (minD < 820 && Math.abs(wrapA(aimA - b.angle)) < 0.3) firePilot(b, now);
 }
+
+function makeChocBar(m, x, y) {
+  m.cd = 3.5;
+  chocBarsMade++;
+  playShotSound('CHOC');
+  emitSparks(x, y, '#fde047', 14);
+  document.getElementById('chocLbl').textContent = '🍫 Barras Mara: ' + chocBarsMade;
+}
 function loop(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
   timerSec -= dt;
-  if (timerSec <= 0) { timerSec = 0; endMatch(me.hp > 0); return; }
 
-  // Reaparición automática (Respawn) en Sala con Amigos hasta que se acaben los minutos
-  if (me.hp <= 0 && modeNow === 'SALA') {
+  if (matchPhase === 'FACTORY') {
+    const targetMax = isFriendRoom ? roomMax : (modeNow === '1V1' ? 2 : 20);
+    const totalReal = 1 + peers.size;
+    if (timerSec <= 0 || totalReal >= targetMax) {
+      beginBattlePhase();
+    }
+  } else if (timerSec <= 0) {
+    timerSec = 0; endMatch(me.hp > 0); return;
+  }
+
+  if (me.hp <= 0 && modeNow === 'SALA' && matchPhase === 'BATTLE') {
     respawnT -= dt;
     const rBox = document.getElementById('respawnMsg');
     rBox.classList.remove('hide');
@@ -929,8 +1055,7 @@ function loop(now) {
     if (respawnT <= 0) {
       me.hp = me.maxHp; me.shield = me.maxShield;
       const ra = Math.random() * Math.PI * 2;
-      me.x = Math.cos(ra) * 320; me.y = Math.sin(ra) * 320;
-      me.vx = 0; me.vy = 0;
+      me.x = Math.cos(ra) * 320; me.y = Math.sin(ra) * 320; me.vx = 0; me.vy = 0;
       rBox.classList.add('hide');
     }
   }
@@ -953,16 +1078,24 @@ function loop(now) {
     if (firing) firePilot(me, now);
   }
 
+  if (matchPhase === 'FACTORY') {
+    for (let i = 0; i < CHOC_MACHINES.length; i++) {
+      const m = CHOC_MACHINES.at(i);
+      if (m.cd > 0) m.cd -= dt;
+      else if (me.hp > 0 && Math.hypot(me.x - m.x, me.y - m.y) < 58) makeChocBar(m, m.x, m.y);
+    }
+  }
+
   for (let i = 0; i < pilots.length; i++) {
     const s = pilots.at(i);
     if (s.hp <= 0) {
-      if (!s.human && modeNow === 'SALA') {
+      if (!s.human && modeNow === 'SALA' && matchPhase === 'BATTLE') {
         s.rBot = (s.rBot || 3.0) - dt;
         if (s.rBot <= 0) { s.hp = s.maxHp; s.shield = s.maxShield; s.x = 1500; s.y = (i - 6) * 140; s.rBot = 3.0; }
       }
       continue;
     }
-    if (!s.human) runBot(s, dt, now);
+    if (!s.human && matchPhase === 'BATTLE') runBot(s, dt, now);
     if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
     s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt);
     s.x += s.vx * dt; s.y += s.vy * dt;
@@ -974,27 +1107,28 @@ function loop(now) {
       sparks.push({ x: bx, y: by, vx: -s.vx * 0.25 + (Math.random() - 0.5) * 32, vy: -s.vy * 0.25 + (Math.random() - 0.5) * 32, life: 0.55, c: '#fde68a', dust: true });
     }
 
-    for (let k = 0; k < PASS_OBJS.length; k++) {
-      const po = PASS_OBJS.at(k);
-      if (Math.hypot(s.x - po.x, s.y - po.y) < po.r && Math.random() < 0.45) emitSparks(s.x, s.y, po.c, 3);
+    if (matchPhase === 'BATTLE') {
+      for (let k = 0; k < PASS_OBJS.length; k++) {
+        const po = PASS_OBJS.at(k);
+        if (Math.hypot(s.x - po.x, s.y - po.y) < po.r && Math.random() < 0.45) emitSparks(s.x, s.y, po.c, 3);
+      }
+      const tdx = s.x - TREE_X, tdy = s.y - TREE_Y, td = Math.hypot(tdx, tdy);
+      if (td > 0 && td < TREE_R + 36) {
+        const nx = tdx / td, ny = tdy / td;
+        s.x = TREE_X + nx * (TREE_R + 36); s.y = TREE_Y + ny * (TREE_R + 36);
+        s.vx += nx * 190; s.vy += ny * 190;
+        emitSparks(s.x - nx * 28, s.y - ny * 28, '#fde047', 8);
+      }
     }
 
-    const tdx = s.x - TREE_X, tdy = s.y - TREE_Y, td = Math.hypot(tdx, tdy);
-    if (td > 0 && td < TREE_R + 36) {
-      const nx = tdx / td, ny = tdy / td;
-      s.x = TREE_X + nx * (TREE_R + 36); s.y = TREE_Y + ny * (TREE_R + 36);
-      s.vx += nx * 190; s.vy += ny * 190;
-      emitSparks(s.x - nx * 28, s.y - ny * 28, '#fde047', 8);
-    }
-
+    const lim = matchPhase === 'FACTORY' ? 500 : (ZONE - 55);
     const d0 = Math.hypot(s.x, s.y);
-    if (d0 > ZONE - 55) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 55); s.y = ny * (ZONE - 55); s.vx -= nx * 110; s.vy -= ny * 110; }
+    if (d0 > lim) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * lim; s.y = ny * lim; s.vx -= nx * 110; s.vy -= ny * 110; }
     s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 55 : 10) * dt);
 
     if (s.hp < s.maxHp * 0.70 && Math.random() < 0.45) {
       sparks.push({ x: s.x + (Math.random() - 0.5) * 30, y: s.y + (Math.random() - 0.5) * 30, vx: (Math.random() - 0.5) * 30, vy: -35 - Math.random() * 40, life: 0.48, c: s.hp < s.maxHp * 0.35 ? '#ff5500' : '#94a3b8' });
     }
-
     for (let j = 0; j < pickups.length; j++) {
       const pk = pickups.at(j);
       if (Math.hypot(s.x - pk.x, s.y - pk.y) < 54) {
@@ -1005,7 +1139,7 @@ function loop(now) {
       }
     }
 
-    if (modeNow === 'BANDERA') {
+    if (modeNow === 'BANDERA' && matchPhase === 'BATTLE') {
       for (let j = 0; j < flags.length; j++) {
         const f = flags.at(j);
         if (f.car === s.id) { f.x = s.x; f.y = s.y; }
@@ -1020,23 +1154,17 @@ function loop(now) {
       }
     }
   }
-  for (let i = 0; i < pilots.length; i++) {
-    for (let j = i + 1; j < pilots.length; j++) {
-      const a = pilots.at(i), b = pilots.at(j); if (a.hp <= 0 || b.hp <= 0) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      if (d > 0 && d < 72) {
-        const nx = dx / d, ny = dy / d, ov = (72 - d) * 0.5;
-        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
-        a.vx -= nx * 180; a.vy -= ny * 180; b.vx += nx * 180; b.vy += ny * 180;
-        emitSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
-        dmgPilot(a, 14, b.id, now); dmgPilot(b, 14, a.id, now);
-      }
-    }
-  }
 
   for (let i = shots.length - 1; i >= 0; i--) {
     const b = shots.at(i); b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { shots.splice(i, 1); continue; }
+    if (matchPhase === 'FACTORY') {
+      for (let k = 0; k < CHOC_MACHINES.length; k++) {
+        const m = CHOC_MACHINES.at(k);
+        if (m.cd <= 0 && Math.hypot(b.x - m.x, b.y - m.y) < 42) { makeChocBar(m, m.x, m.y); shots.splice(i, 1); break; }
+      }
+      continue;
+    }
     if (Math.hypot(b.x - TREE_X, b.y - TREE_Y) < TREE_R) { emitSparks(b.x, b.y, '#fde047', 6); shots.splice(i, 1); continue; }
     for (let j = 0; j < pilots.length; j++) {
       const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
@@ -1049,14 +1177,16 @@ function loop(now) {
   }
 
   if (conns.length > 0) {
-    broadcastNet({ t: 'S', id: peer ? peer.id : 'ME', s: { shipIdx: me.shipIdx, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, team: 1, kills: me.kills } });
+    broadcastNet({ t: 'S', id: peer ? peer.id : 'ME', s: { name: getMyName(), shipIdx: me.shipIdx, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, team: 1, kills: me.kills } });
   }
 
-  drawWorld(me.x, me.y);
+  drawWorld(me.x, me.y, matchPhase === 'FACTORY');
   ctx.save(); ctx.translate(window.innerWidth / 2 - me.x, window.innerHeight / 2 - me.y);
 
-  drawPassObjs(now);
-  drawXmasTree(now);
+  if (matchPhase === 'BATTLE') {
+    drawPassObjs(now);
+    drawXmasTree(now);
+  }
 
   for (let i = 0; i < flags.length; i++) {
     const f = flags.at(i); ctx.save(); ctx.translate(f.x, f.y);
@@ -1070,7 +1200,7 @@ function loop(now) {
     if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 38, y: f.y + (Math.random() - 0.5) * 38, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
   }
   for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
-  peers.forEach(function(ps) { if (now - ps.ts < 2000 && ps.hp > 0) drawShip(ps, now); });
+  peers.forEach(function(ps) { if (now - ps.ts < 2500 && ps.hp > 0) drawShip(ps, now); });
   for (let i = 0; i < shots.length; i++) {
     const b = shots.at(i); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang || 0);
     ctx.fillStyle = b.c; ctx.beginPath(); ctx.ellipse(0, 0, b.r * 2.2, b.r * 0.85, 0, 0, Math.PI * 2); ctx.fill();
@@ -1091,14 +1221,19 @@ function loop(now) {
   document.getElementById('shFill').style.width = ((me.shield / me.maxShield) * 100) + '%';
   document.getElementById('wLbl').textContent = me.wep === 'NORMAL' ? 'LÁSER PLASMA' : me.wep + ' (' + Math.ceil(me.wepT) + 's)';
   document.getElementById('cLbl').textContent = String(Math.floor(timerSec / 60)).padStart(2, '0') + ':' + String(Math.floor(timerSec % 60)).padStart(2, '0');
-  let aliveCnt = 0, enemyCnt = 0;
-  for (let i = 0; i < pilots.length; i++) { if (pilots.at(i).hp > 0) { aliveCnt++; if (pilots.at(i).team !== me.team) enemyCnt++; } }
-  document.getElementById('aLbl').textContent = 'Vivos: ' + aliveCnt;
-  if (modeNow === 'BANDERA') document.getElementById('fLbl').textContent = '🚩 ' + flagS1 + ' - ' + flagS2;
 
-  if (modeNow !== 'SALA') {
-    if (me.hp <= 0) { endMatch(false); return; }
-    if (enemyCnt === 0) { endMatch(true); return; }
+  if (matchPhase === 'FACTORY') {
+    const targetMax = isFriendRoom ? roomMax : (modeNow === '1V1' ? 2 : 20);
+    document.getElementById('aLbl').textContent = 'Jugadores: ' + (1 + peers.size) + '/' + targetMax;
+  } else {
+    let aliveCnt = 0, enemyCnt = 0;
+    for (let i = 0; i < pilots.length; i++) { if (pilots.at(i).hp > 0) { aliveCnt++; if (pilots.at(i).team !== me.team) enemyCnt++; } }
+    document.getElementById('aLbl').textContent = 'Vivos: ' + aliveCnt;
+    if (modeNow === 'BANDERA') document.getElementById('fLbl').textContent = '🚩 ' + flagS1 + ' - ' + flagS2;
+    if (modeNow !== 'SALA') {
+      if (me.hp <= 0) { endMatch(false); return; }
+      if (enemyCnt === 0) { endMatch(true); return; }
+    }
   }
   requestAnimationFrame(loop);
 }
@@ -1107,7 +1242,9 @@ function endMatch(won) {
   running = false;
   const isRoom = (modeNow === 'SALA');
   const didWin = isRoom ? true : won;
-  const xp = (didWin ? 250 : 80) + me.kills * 45, gems = (didWin ? 25 : 5) + me.kills * 4;
+  const bonusChoc = chocBarsMade * 15;
+  const xp = (didWin ? 250 : 80) + me.kills * 45 + bonusChoc;
+  const gems = (didWin ? 25 : 5) + me.kills * 4 + chocBarsMade * 2;
   addRewards(xp, gems, isRoom);
 
   document.getElementById('hud').classList.add('hide');
@@ -1130,7 +1267,7 @@ function endMatch(won) {
     board.classList.add('hide');
   }
 
-  document.getElementById('eDet').innerHTML = 'Piloto: <b>' + getMyName() + '</b> • Bajas: <b>' + me.kills + '</b><br>+' + xp + ' XP • +' + gems + ' 💎<br>Nivel ' + saveData.level + '/1000 (MK-' + getEvo() + ')';
+  document.getElementById('eDet').innerHTML = 'Piloto: <b>' + getMyName() + '</b> • Bajas: <b>' + me.kills + '</b> • 🍫 Barras: <b>' + chocBarsMade + '</b><br>+' + xp + ' XP • +' + gems + ' 💎<br>Nivel ' + saveData.level + '/1000 (MK-' + getEvo() + ')';
 }
 
 loadSave();
