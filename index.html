@@ -3,1170 +3,713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Galaxia Nico 4.0 Pro - Edición Navideña Marte HD</title>
+<title>Galaxia Nico 4.0 Pro</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  body, html { width: 100%; height: 100%; overflow: hidden; background: #09040e; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
-  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-  .neon-btn {
-    background: linear-gradient(135deg, #1a0b2e, #2d124d);
-    border: 2px solid #00f3ff; color: #fff; padding: 10px 18px; border-radius: 12px;
-    font-weight: bold; font-size: 14px; cursor: pointer;
-    box-shadow: 0 0 12px rgba(0, 243, 255, 0.4); transition: transform 0.1s, box-shadow 0.15s;
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+  body, html { width: 100%; height: 100%; overflow: hidden; background: #07020d; font-family: system-ui, sans-serif; color: #fff; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .btn {
+    background: rgba(12, 18, 38, 0.9); border: 2px solid #00f3ff; color: #fff;
+    padding: 11px 16px; border-radius: 12px; font-weight: bold; font-size: 14px;
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.35); transition: 0.1s; text-transform: uppercase;
   }
-  .neon-btn:active { transform: scale(0.95); box-shadow: 0 0 22px #00f3ff, inset 0 0 10px #00f3ff; }
-  .neon-btn.gold { border-color: #ffd700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.5); color: #ffd700; }
-  #menuScreen, #endScreen {
-    position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(25,10,45,0.92), rgba(5,2,12,0.98));
-    display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 20; padding: 15px; text-align: center;
+  .btn:active { background: #00f3ff; color: #050a15; box-shadow: 0 0 28px #00f3ff; transform: scale(0.95); }
+  .btn.pink { border-color: #ff007f; box-shadow: 0 0 12px rgba(255, 0, 127, 0.35); }
+  .btn.pink:active { background: #ff007f; color: #fff; box-shadow: 0 0 28px #ff007f; }
+  .btn.green { border-color: #00ff66; box-shadow: 0 0 12px rgba(0, 255, 102, 0.35); }
+  .btn.green:active { background: #00ff66; color: #050a15; box-shadow: 0 0 28px #00ff66; }
+  .screen {
+    position: absolute; inset: 0; background: radial-gradient(circle, rgba(22,8,38,0.92), rgba(5,2,10,0.98));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; z-index: 20;
   }
-  .title { font-size: 28px; font-weight: 900; text-shadow: 0 0 15px #ff2a55, 0 0 30px #00f3ff; margin-bottom: 6px; }
-  .subtitle { font-size: 13px; color: #00ffaa; margin-bottom: 14px; letter-spacing: 1px; }
-  .stats-box {
-    background: rgba(0,0,0,0.6); border: 1px solid #ffd700; border-radius: 12px; padding: 10px 16px;
-    margin-bottom: 14px; font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
-  }
-  .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 420px; width: 100%; margin-bottom: 12px; }
-  #hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; z-index: 10; font-size: 13px; }
-  .hud-panel { background: rgba(10, 5, 20, 0.7); border: 1px solid rgba(0, 243, 255, 0.4); padding: 6px 12px; border-radius: 10px; pointer-events: auto; }
-  #controls { position: absolute; bottom: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 15; }
-  #joyZone { width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid rgba(0,243,255,0.35); position: relative; pointer-events: auto; }
-  #joyKnob { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #00f3ff, #0066ff); position: absolute; top: 35px; left: 35px; box-shadow: 0 0 12px #00f3ff; }
-  #fireBtn {
-    width: 82px; height: 82px; border-radius: 50%; background: radial-gradient(circle, #ff2a55, #990022);
-    border: 3px solid #ffd700; color: #fff; font-weight: bold; font-size: 14px; pointer-events: auto;
-    box-shadow: 0 0 18px rgba(255, 42, 85, 0.7); display: flex; align-items: center; justify-content: center;
-  }
-  #fireBtn:active { transform: scale(0.92); }
+  .hidden { display: none !important; }
+  h1 { font-size: 28px; text-align: center; color: #00f3ff; text-shadow: 0 0 16px #00f3ff; margin-bottom: 10px; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,0.07); padding: 8px 14px; border-radius: 16px; margin-bottom: 14px; font-size: 13px; }
+  .ship-box { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; background: rgba(0,0,0,0.45); padding: 10px 14px; border-radius: 12px; border: 1px solid #00f3ff55; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; max-width: 380px; margin-bottom: 12px; }
+  .room { display: flex; gap: 8px; width: 100%; max-width: 380px; margin-bottom: 12px; }
+  .room input { flex: 1; background: #0b0514; border: 2px solid #ff007f; border-radius: 10px; color: #fff; text-align: center; font-size: 14px; text-transform: uppercase; }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+  .top-hud { display: flex; justify-content: space-between; padding: 10px; gap: 6px; }
+  .box { background: rgba(8,12,26,0.78); border: 1px solid #00f3ff55; border-radius: 10px; padding: 7px 10px; font-size: 12px; }
+  .bar { width: 115px; height: 8px; background: #222; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  #hpBar { height: 100%; background: #00ff66; width: 100%; }
+  #shBar { height: 100%; background: #00f3ff; width: 100%; }
+  #joy { position: absolute; bottom: 24px; left: 24px; width: 116px; height: 116px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 2px solid #00f3ff55; pointer-events: auto; }
+  #stick { position: absolute; top: 33px; left: 33px; width: 46px; height: 46px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 14px #00f3ff; pointer-events: none; }
+  #fire { position: absolute; bottom: 32px; right: 26px; width: 84px; height: 84px; border-radius: 50%; background: rgba(255,0,127,0.85); border: 3px solid #ff77bb; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px #ff007f; pointer-events: auto; }
+  #fire:active { transform: scale(0.9); background: #ff007f; }
 </style>
 </head>
 <body>
-<canvas id="gameCanvas"></canvas>
+<canvas id="c"></canvas>
 
-<div id="hud" style="display:none;">
-  <div class="hud-panel">
-    <div>❤️ HP: <span id="hudHp">1000</span> | 🛡️ <span id="hudShield">200</span></div>
-    <div>🔫 Arma: <span id="hudWeapon">Normal</span> <span id="hudWepTime"></span></div>
+<div id="hud" class="hidden">
+  <div class="top-hud">
+    <div class="box">
+      <div id="hudName">Piloto</div>
+      <div class="bar"><div id="hpBar"></div></div>
+      <div class="bar"><div id="shBar"></div></div>
+      <div id="wepTxt" style="color:#ffe600;margin-top:4px;font-weight:bold;">LÁSER NORMAL</div>
+    </div>
+    <div class="box" style="text-align:center;">
+      <div id="timerTxt" style="font-size:16px;font-weight:bold;color:#00f3ff;">15:00</div>
+      <div id="aliveTxt">Vivos: 20</div>
+      <div id="roomTxt" style="color:#ff66b2;font-size:11px;"></div>
+    </div>
+    <button id="pianoHud" class="btn" style="pointer-events:auto;padding:7px 10px;font-size:11px;">🎹 ON</button>
   </div>
-  <div class="hud-panel" style="text-align:right;">
-    <div>⏱️ <span id="hudTimer">15:00</span> | 👾 Vivos: <span id="hudAlive">20</span></div>
-    <button class="neon-btn" id="musicBtn" style="padding:3px 8px; font-size:11px; margin-top:4px;">🎹 Piano: OFF</button>
-  </div>
+  <div id="joy"><div id="stick"></div></div>
+  <div id="fire">FUEGO</div>
 </div>
 
-<div id="controls" style="display:none;">
-  <div id="joyZone"><div id="joyKnob"></div></div>
-  <div id="fireBtn">FUEGO</div>
+<div id="menu" class="screen">
+  <h1>GALAXIA NICO 4.0 PRO</h1>
+  <div class="stats">
+    <span>Nivel: <b id="sLvl" style="color:#00f3ff;">1</b>/1000</span>
+    <span>XP: <b id="sXp" style="color:#00ff66;">0</b></span>
+    <span>💎 <b id="sGem" style="color:#ffe600;">0</b></span>
+    <span><b id="sEvo" style="color:#ff007f;">MK-1</b></span>
+  </div>
+  <div class="ship-box">
+    <button class="btn" id="prevS">◀</button>
+    <div style="text-align:center;min-width:165px;">
+      <div id="shipTitle" style="font-weight:bold;color:#00f3ff;">Nico-X1</div>
+      <div id="shipSub" style="font-size:11px;color:#ccc;">Delta • Evolución cada 2 niv.</div>
+    </div>
+    <button class="btn" id="nextS">▶</button>
+  </div>
+  <div class="modes">
+    <button class="btn" onclick="startMatch('1v1')">⚔️ 1 vs 1</button>
+    <button class="btn" onclick="startMatch('4J')">🔥 4 Jugadores</button>
+    <button class="btn" onclick="startMatch('6J')">💥 6 Jugadores</button>
+    <button class="btn green" onclick="startMatch('2v2')">🛡️ 2 vs 2</button>
+    <button class="btn green" onclick="startMatch('3v3')">⚡ 3 vs 3</button>
+    <button class="btn pink" onclick="startMatch('20P')">👑 20 Pilotos FFA</button>
+  </div>
+  <div class="room">
+    <input id="roomCodeIn" placeholder="MARTE-XXX" maxlength="10">
+    <button class="btn pink" onclick="joinRoom()">SALA MARTE</button>
+  </div>
+  <button class="btn" id="pianoMenu" style="font-size:12px;padding:8px 14px;">🎹 PIANO GALÁCTICO: ON</button>
 </div>
 
-<div id="menuScreen">
-  <div class="title">🚀 GALAXIA NICO 4.0 PRO</div>
-  <div class="subtitle">🎄 EDICIÓN NAVIDEÑA MARTE HD 🎄</div>
-  <div class="stats-box">
-    <span>⭐ Nivel: <b id="uiLvl">1</b>/1000</span>
-    <span>✨ XP: <b id="uiXp">0</b></span>
-    <span>💎 Gemas: <b id="uiGems">0</b></span>
-    <span>🛸 Nave: <b id="uiShip">1</b>/20</span>
-  </div>
-  <div class="modes-grid">
-    <button class="neon-btn" onclick="startGame('1v1', 2)">1 vs 1</button>
-    <button class="neon-btn" onclick="startGame('4J', 4)">4 Jugadores</button>
-    <button class="neon-btn" onclick="startGame('6J', 6)">6 Jugadores</button>
-    <button class="neon-btn" onclick="startGame('2v2', 4)">2 vs 2</button>
-    <button class="neon-btn" onclick="startGame('3v3', 6)">3 vs 3</button>
-    <button class="neon-btn gold" onclick="startGame('FFA20', 20)">20 Pilotos</button>
-  </div>
-  <div style="display:flex; gap:8px; margin-top:6px;">
-    <input id="roomCodeInput" placeholder="Código Sala (ej. NICO7)" style="padding:8px; border-radius:8px; border:1px solid #00f3ff; background:#120824; color:#fff; width:150px; text-align:center;">
-    <button class="neon-btn" onclick="joinRoom()">Sala Online</button>
-  </div>
-</div>
-
-<div id="endScreen" style="display:none;">
-  <div class="title" id="endTitle">¡PARTIDA TERMINADA!</div>
-  <div class="subtitle" id="endSub">Has ganado +150 XP y +25 Gemas</div>
-  <button class="neon-btn gold" onclick="returnMenu()">NUEVA PARTIDA</button>
+<div id="endScreen" class="screen hidden">
+  <h1 id="endTitle">¡VICTORIA!</h1>
+  <p id="endInfo" style="text-align:center;margin-bottom:18px;line-height:1.5;"></p>
+  <button class="btn green" onclick="backMenu()">🚀 NUEVA PARTIDA</button>
 </div>
 <script>
-// === 1. GUARDADO Y PROGRESO (gn_save3) ===
 const SAVE_KEY = 'gn_save3';
-let saveData = { level: 1, xp: 0, gems: 50, selectedShip: 0 };
+let save = { level: 1, xp: 0, gems: 50, ship: 0 };
+const SHAPES = ['Delta', 'Doble Casco', 'Platillo', 'Ala Invertida', 'Fénix'];
+const COLORS = [
+  ['#00f3ff','#0055ff'],['#ff007f','#7a003c'],['#00ff66','#006622'],['#ffe600','#996600'],['#b84dff','#4b0082'],
+  ['#ff5500','#801a00'],['#00ffcc','#006655'],['#ff3366','#800020'],['#66ff33','#226600'],['#3399ff','#003366'],
+  ['#ff99cc','#99004d'],['#ffcc00','#664d00'],['#cc66ff','#4d0073'],['#00ccff','#004d66'],['#ff6666','#800000'],
+  ['#99ff99','#1f7a1f'],['#ffaa00','#663300'],['#66ffff','#006666'],['#ff33cc','#66004d'],['#ffffff','#4d79ff']
+];
+const SHIPS = Array.from({ length: 20 }, (_, i) => ({
+  id: i, name: `Nico-X${i + 1}`, shape: SHAPES[i % 5], c1: COLORS[i][0], c2: COLORS[i][1]
+}));
+
+function getEvo() { return Math.floor((save.level - 1) / 2) + 1; }
 
 function loadSave() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      saveData = { ...saveData, ...parsed };
-      if (saveData.level > 1000) saveData.level = 1000;
-    }
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (d) save = { ...save, ...d };
+    if (save.level > 1000) save.level = 1000;
   } catch (e) {}
-  updateMenuUI();
+  refreshMenu();
 }
 
 function writeSave() {
-  if (saveData.level > 1000) saveData.level = 1000;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
-  updateMenuUI();
+  if (save.level > 1000) save.level = 1000;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  refreshMenu();
 }
 
-function addRewards(xpGained, gemsGained) {
-  saveData.xp += xpGained;
-  saveData.gems += gemsGained;
-  while (saveData.xp >= saveData.level * 100 && saveData.level < 1000) {
-    saveData.xp -= saveData.level * 100;
-    saveData.level++;
+function addRewards(xp, gems) {
+  save.xp += xp; save.gems += gems;
+  while (save.xp >= save.level * 100 && save.level < 1000) {
+    save.xp -= save.level * 100; save.level++;
   }
   writeSave();
 }
 
-// === 2. CATÁLOGO DE 20 NAVES Y 5 SILUETAS ===
-const SHAPES = ['Delta', 'Doble Casco', 'Platillo', 'Ala Invertida', 'Fénix'];
-const SHIP_COLORS = [
-  ['#00f3ff', '#0055ff'], ['#ff007f', '#7a003c'], ['#00ff66', '#006622'], ['#ffe600', '#b37700'],
-  ['#b84dff', '#4b0082'], ['#ff5500', '#801a00'], ['#00ffcc', '#006655'], ['#ff3366', '#800020'],
-  ['#66ff33', '#226600'], ['#3399ff', '#003366'], ['#ff99cc', '#99004d'], ['#ffcc00', '#664d00'],
-  ['#cc66ff', '#4d0073'], ['#00ccff', '#004d66'], ['#ff6666', '#800000'], ['#99ff99', '#1f7a1f'],
-  ['#ffaa00', '#663300'], ['#66ffff', '#006666'], ['#ff33cc', '#66004d'], ['#ffffff', '#4d79ff']
-];
-
-const SHIPS = Array.from({ length: 20 }, (_, i) => ({
-  id: i,
-  name: `Nico-X${i + 1}`,
-  shape: SHAPES[i % 5],
-  primary: SHIP_COLORS[i][0],
-  secondary: SHIP_COLORS[i][1]
-}));
-
-function getEvolutionTier() {
-  return Math.floor((saveData.level - 1) / 2) + 1;
+function refreshMenu() {
+  const evo = getEvo();
+  document.getElementById('sLvl').textContent = save.level;
+  document.getElementById('sXp').textContent = save.xp;
+  document.getElementById('sGem').textContent = save.gems;
+  document.getElementById('sEvo').textContent = `MK-${evo}`;
+  const s = SHIPS[save.ship];
+  document.getElementById('shipTitle').textContent = `${s.name} (${s.shape})`;
+  document.getElementById('shipTitle').style.color = s.c1;
+  document.getElementById('shipSub').textContent = `Evolución Auto MK-${evo} (Cada 2 niv.)`;
 }
 
-function updateMenuUI() {
-  const evo = getEvolutionTier();
-  document.getElementById('uiLevel').textContent = saveData.level;
-  document.getElementById('uiXp').textContent = saveData.xp;
-  document.getElementById('uiGems').textContent = saveData.gems;
-  document.getElementById('uiEvo').textContent = `MK-${evo}`;
-  const s = SHIPS[saveData.selectedShip];
-  document.getElementById('shipName').textContent = `${s.name} (${s.shape})`;
-  document.getElementById('shipName').style.color = s.primary;
-  document.getElementById('shipClass').textContent = `Evolución Auto MK-${evo} (Cada 2 niveles)`;
-}
+document.getElementById('prevS').onclick = () => { save.ship = (save.ship + 19) % 20; writeSave(); };
+document.getElementById('nextS').onclick = () => { save.ship = (save.ship + 1) % 20; writeSave(); };
 
-document.getElementById('prevShip').onclick = () => {
-  saveData.selectedShip = (saveData.selectedShip + 19) % 20;
-  writeSave();
-};
-document.getElementById('nextShip').onclick = () => {
-  saveData.selectedShip = (saveData.selectedShip + 1) % 20;
-  writeSave();
-};
-
-// === 3. VOZ DE BIENVENIDA Y PIANO GALÁCTICO ===
-let voiceSpoken = false;
-function speakWelcome() {
-  if (voiceSpoken || !('speechSynthesis' in window)) return;
-  voiceSpoken = true;
+let spoken = false;
+window.addEventListener('pointerdown', () => {
+  if (spoken || !('speechSynthesis' in window)) return;
+  spoken = true;
   try {
-    const msg = new SpeechSynthesisUtterance('Bienvenido a Galaxia Nico cuatro punto cero Pro. Preparado para la batalla en Marte.');
-    msg.lang = 'es-ES';
-    msg.rate = 1.05;
-    window.speechSynthesis.speak(msg);
+    const u = new SpeechSynthesisUtterance('Bienvenido a Galaxia Nico cuatro punto cero Pro.');
+    u.lang = 'es-ES'; window.speechSynthesis.speak(u);
   } catch (e) {}
-}
-window.addEventListener('pointerdown', speakWelcome, { once: true });
+}, { once: true });
 
-let audioCtx = null;
-let pianoOn = true;
-let pianoInterval = null;
-const GALACTIC_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25];
-let noteIdx = 0;
-
-function playPianoNote() {
+let actx = null, pianoOn = true, noteI = 0;
+const NOTES = [261.6, 329.6, 392.0, 493.9, 523.3, 493.9, 392.0, 329.6, 293.7, 349.2, 440.0, 523.3];
+setInterval(() => {
   if (!pianoOn) return;
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(GALACTIC_NOTES[noteIdx % GALACTIC_NOTES.length], audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 1.15);
-    noteIdx++;
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = NOTES[noteI++ % NOTES.length];
+    g.gain.setValueAtTime(0.035, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.0);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 1.05);
   } catch (e) {}
-}
-
-function startPianoLoop() {
-  if (pianoInterval) clearInterval(pianoInterval);
-  pianoInterval = setInterval(playPianoNote, 650);
-}
+}, 680);
 
 function togglePiano() {
   pianoOn = !pianoOn;
-  const txt = `🎹 PIANO: ${pianoOn ? 'ON' : 'OFF'}`;
-  document.getElementById('pianoBtn').textContent = txt;
-  document.getElementById('menuPianoBtn').textContent = `🎹 PIANO GALÁCTICO: ${pianoOn ? 'ON' : 'OFF'}`;
+  document.getElementById('pianoHud').textContent = pianoOn ? '🎹 ON' : '🎹 OFF';
+  document.getElementById('pianoMenu').textContent = `🎹 PIANO GALÁCTICO: ${pianoOn ? 'ON' : 'OFF'}`;
 }
-document.getElementById('pianoBtn').onclick = togglePiano;
-document.getElementById('menuPianoBtn').onclick = togglePiano;
-startPianoLoop();
-
-// === 4. MULTIJUGADOR SALA MARTE-XXX (BroadcastChannel) ===
-let roomCode = '';
-let channel = null;
-const peerShips = {};
-
-function joinOrCreateRoom() {
-  let val = document.getElementById('roomInput').value.trim().toUpperCase();
-  if (!val || !val.startsWith('MARTE-')) {
-    const num = Math.floor(100 + Math.random() * 900);
-    val = `MARTE-${num}`;
-    document.getElementById('roomInput').value = val;
-  }
-  roomCode = val;
-  if (channel) channel.close();
-  if ('BroadcastChannel' in window) {
-    channel = new BroadcastChannel(roomCode);
-    channel.onmessage = (ev) => {
-      const d = ev.data;
-      if (d && d.type === 'sync' && d.id !== myPeerId) {
-        peerShips[d.id] = { ...d.ship, lastSeen: performance.now() };
-      }
-    };
-  }
-  startGame('20P');
-}
-const myPeerId = 'P_' + Math.random().toString(36).slice(2, 8);
-// === 5. CANVAS HD Y ESCENARIO DE MARTE (zone = 3800) ===
+document.getElementById('pianoHud').onclick = togglePiano;
+document.getElementById('pianoMenu').onclick = togglePiano;
+<script>
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const ZONE = 3800;
-const GREEN_RADIUS = 460;
+let dpr = window.devicePixelRatio || 1;
 
-function resizeCanvas() {
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// 1. ESCÁNER Y RECUPERADOR DE PROGRESO EN LOCALSTORAGE
+let rawSave = {};
+let foundKeys = [];
+
+try {
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    foundKeys.push(k + ": " + localStorage.getItem(k));
+  }
+  const stored = localStorage.getItem('gn_save3') || localStorage.getItem('gn_save2') || localStorage.getItem('gn_save1');
+  if (stored) rawSave = JSON.parse(stored);
+} catch (e) {}
+
+let saveData = Object.assign({}, rawSave, {
+  level: Number(rawSave.level ?? rawSave.lvl ?? rawSave.nivel ?? rawSave.l ?? 1),
+  xp: Number(rawSave.xp ?? rawSave.exp ?? rawSave.x ?? 0),
+  gems: Number(rawSave.gems ?? rawSave.gemas ?? rawSave.g ?? 0)
+});
+
+function saveProgress() {
+  const toStore = Object.assign({}, rawSave, saveData, {
+    lvl: saveData.level, nivel: saveData.level,
+    exp: saveData.xp, gemas: saveData.gems
+  });
+  try { localStorage.setItem('gn_save3', JSON.stringify(toStore)); } catch (e) {}
+  updateMenuUI();
+}
+
+function getShipModelIndex() {
+  return Math.min(19, Math.floor((saveData.level - 1) / 2));
+}
+
+function updateMenuUI() {
+  document.getElementById('uiLvl').textContent = saveData.level;
+  document.getElementById('uiXp').textContent = saveData.xp;
+  document.getElementById('uiGems').textContent = saveData.gems;
+  document.getElementById('uiShip').textContent = getShipModelIndex() + 1;
+}
+updateMenuUI();
+
+if (foundKeys.length > 0) alert("Datos encontrados en memoria:\n" + foundKeys.join("\n"));
+
+// 2. AUDIO: VOZ DE BIENVENIDA Y PIANO GALÁCTICO
+let musicOn = false, audioCtx = null, pianoInterval = null;
+function speakWelcome() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("Bienvenido a Galaxia Nico 4.0 Pro, Edición Navideña Marte");
+    u.lang = 'es-ES'; u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+document.getElementById('musicBtn').onclick = () => {
+  musicOn = !musicOn;
+  document.getElementById('musicBtn').textContent = musicOn ? "🎹 Piano: ON" : "🎹 Piano: OFF";
+  if (musicOn) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+    let step = 0;
+    pianoInterval = setInterval(() => {
+      if (!musicOn) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.6);
+      step++;
+    }, 480);
+  } else {
+    clearInterval(pianoInterval);
+  }
+};
+
+// 3. MUNDO MARTE HD (zone = 3800) Y DECORACIÓN NAVIDEÑA
+const WORLD_RADIUS = 3800;
+const GREEN_ZONE_RADIUS = 520;
+let gameState = 'MENU';
+let matchTimeLeft = 900;
+let currentMode = 'FFA20';
+
+const snowflakes = Array.from({ length: 110 }, () => ({
+  x: (Math.random() - 0.5) * WORLD_RADIUS * 2,
+  y: (Math.random() - 0.5) * WORLD_RADIUS * 2,
+  r: 1.5 + Math.random() * 2.5,
+  vy: 0.6 + Math.random() * 1.2
+}));
+
+const giftsAndCanes = Array.from({ length: 42 }, (_, i) => {
+  const ang = (i / 42) * Math.PI * 2 + Math.random() * 0.2;
+  const dist = 650 + Math.random() * (WORLD_RADIUS - 900);
+  return {
+    type: i % 2 === 0 ? 'gift' : 'cane',
+    x: Math.cos(ang) * dist,
+    y: Math.sin(ang) * dist,
+    color: ['#ff2a55', '#00f3ff', '#ffd700', '#00ff88'][i % 4]
+  };
+});
+let roomId = '', bc = null, peers = {};
+const myId = 'P' + Math.random().toString(36).slice(2, 7);
+
+function joinRoom() {
+  let v = document.getElementById('roomCodeIn').value.trim().toUpperCase();
+  if (!v.startsWith('MARTE-')) {
+    v = 'MARTE-' + Math.floor(100 + Math.random() * 900);
+    document.getElementById('roomCodeIn').value = v;
+  }
+  roomId = v;
+  if (bc) bc.close();
+  if ('BroadcastChannel' in window) {
+    bc = new BroadcastChannel(roomId);
+    bc.onmessage = e => {
+      if (e.data && e.data.id !== myId) peers[e.data.id] = { ...e.data.ship, ts: performance.now() };
+    };
+  }
+  startMatch('20P');
+}
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const ZONE = 3800, GREEN_R = 450;
+
+function resize() {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = window.innerWidth * dpr;
   canvas.height = window.innerHeight * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+window.addEventListener('resize', resize);
+resize();
 
-// Copos de nieve y decoración navideña fija en Marte
-const snowflakes = Array.from({ length: 140 }, () => ({
-  x: (Math.random() - 0.5) * ZONE * 2,
-  y: (Math.random() - 0.5) * ZONE * 2,
-  r: 1.5 + Math.random() * 2.5,
-  vy: 0.5 + Math.random() * 1.1,
-  vx: (Math.random() - 0.5) * 0.4
+const snow = Array.from({ length: 120 }, () => ({
+  x: (Math.random() - 0.5) * ZONE * 2, y: (Math.random() - 0.5) * ZONE * 2,
+  r: 1.5 + Math.random() * 2, vy: 0.6 + Math.random()
 }));
-
-const giftBoxes = Array.from({ length: 18 }, (_, i) => {
-  const ang = (i / 18) * Math.PI * 2;
-  const dist = 620 + (i % 3) * 140;
-  return {
-    x: Math.cos(ang) * dist,
-    y: Math.sin(ang) * dist,
-    size: 36,
-    color: i % 2 === 0 ? '#ff0055' : '#00ccff',
-    ribbon: '#ffe600'
-  };
+const gifts = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2, d = 600 + (i % 3) * 150;
+  return { x: Math.cos(a) * d, y: Math.sin(a) * d, c: i % 2 ? '#ff0055' : '#00ccff' };
+});
+const canes = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2 + 0.25, d = 530 + (i % 2) * 240;
+  return { x: Math.cos(a) * d, y: Math.sin(a) * d };
 });
 
-const candyCanes = Array.from({ length: 16 }, (_, i) => {
-  const ang = (i / 16) * Math.PI * 2 + 0.2;
-  const dist = 540 + (i % 2) * 260;
-  return { x: Math.cos(ang) * dist, y: Math.sin(ang) * dist };
-});
+function drawWorld(cx, cy, now) {
+  const w = window.innerWidth, h = window.innerHeight;
+  ctx.fillStyle = '#07020d'; ctx.fillRect(0, 0, w, h);
+  ctx.save(); ctx.translate(w / 2 - cx, h / 2 - cy);
 
-function drawWorld(camX, camY, now) {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  ctx.fillStyle = '#07020d';
-  ctx.fillRect(0, 0, w, h);
+  const mg = ctx.createRadialGradient(0, 0, 200, 0, 0, ZONE);
+  mg.addColorStop(0, '#7a2514'); mg.addColorStop(0.6, '#4d1309'); mg.addColorStop(1, '#1a0402');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(0, 0, ZONE, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#ff4500'; ctx.lineWidth = 8; ctx.stroke();
 
-  ctx.save();
-  ctx.translate(w / 2 - camX, h / 2 - camY);
-
-  // Planeta Marte gigante (sin piedras)
-  const marsGrad = ctx.createRadialGradient(0, 0, 200, 0, 0, ZONE);
-  marsGrad.addColorStop(0, '#7a2514');
-  marsGrad.addColorStop(0.55, '#52150a');
-  marsGrad.addColorStop(0.92, '#2d0904');
-  marsGrad.addColorStop(1, '#120302');
-  ctx.fillStyle = marsGrad;
-  ctx.beginPath();
-  ctx.arc(0, 0, ZONE, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Borde de energía del planeta
-  ctx.strokeStyle = '#ff4500';
-  ctx.lineWidth = 10;
-  ctx.stroke();
-
-  // Arcoíris Orbital
-  const rainbowColors = ['#ff0044', '#ff7700', '#ffee00', '#00ff66', '#00ccff', '#8800ff'];
-  rainbowColors.forEach((col, idx) => {
-    ctx.strokeStyle = col + '44';
-    ctx.lineWidth = 16;
-    ctx.beginPath();
-    ctx.arc(0, 0, 1250 + idx * 18, 0, Math.PI * 2);
-    ctx.stroke();
+  ['#ff0044','#ff7700','#ffee00','#00ff66','#00ccff','#8800ff'].forEach((col, i) => {
+    ctx.strokeStyle = col + '44'; ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.arc(0, 0, 1200 + i * 16, 0, Math.PI * 2); ctx.stroke();
   });
 
-  // Zona Área Verde central (+escudo)
-  const greenGrad = ctx.createRadialGradient(0, 0, 30, 0, 0, GREEN_RADIUS);
-  greenGrad.addColorStop(0, 'rgba(0, 255, 110, 0.36)');
-  greenGrad.addColorStop(0.8, 'rgba(0, 180, 75, 0.22)');
-  greenGrad.addColorStop(1, 'rgba(0, 255, 110, 0.05)');
-  ctx.fillStyle = greenGrad;
-  ctx.beginPath();
-  ctx.arc(0, 0, GREEN_RADIUS, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#00ff66';
-  ctx.lineWidth = 3;
-  ctx.setLineDash([12, 8]);
-  ctx.stroke();
-  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(0, 255, 110, 0.24)';
+  ctx.beginPath(); ctx.arc(0, 0, GREEN_R, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 3; ctx.stroke();
 
-  // Bastones de Caramelo
-  candyCanes.forEach(c => {
-    ctx.save();
-    ctx.translate(c.x, c.y);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 8;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, 20); ctx.lineTo(0, -15);
-    ctx.arc(10, -15, 10, Math.PI, 0, false);
-    ctx.stroke();
-    ctx.strokeStyle = '#ff0044';
-    ctx.setLineDash([6, 6]);
-    ctx.stroke();
+  canes.forEach(c => {
+    ctx.save(); ctx.translate(c.x, c.y); ctx.strokeStyle = '#fff'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(0, -12); ctx.arc(9, -12, 9, Math.PI, 0); ctx.stroke();
+    ctx.strokeStyle = '#ff0044'; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.restore();
+  });
+
+  gifts.forEach(g => {
+    ctx.save(); ctx.translate(g.x, g.y);
+    ctx.fillStyle = g.c; ctx.fillRect(-16, -16, 32, 32);
+    ctx.fillStyle = '#ffffff44'; ctx.beginPath(); ctx.moveTo(-16,-16); ctx.lineTo(-8,-24); ctx.lineTo(24,-24); ctx.lineTo(16,-16); ctx.fill();
+    ctx.fillStyle = '#ffe600'; ctx.fillRect(-3, -16, 6, 32); ctx.fillRect(-16, -3, 32, 6);
     ctx.restore();
   });
-
-  // Cajas de Regalo 3D
-  giftBoxes.forEach(g => {
-    ctx.save();
-    ctx.translate(g.x, g.y);
-    const s = g.size;
-    // Cara frontal
-    ctx.fillStyle = g.color;
-    ctx.fillRect(-s / 2, -s / 2, s, s);
-    // Tapa superior 3D
-    ctx.fillStyle = '#ffffff33';
-    ctx.beginPath();
-    ctx.moveTo(-s / 2, -s / 2); ctx.lineTo(-s / 2 + 10, -s / 2 - 10);
-    ctx.lineTo(s / 2 + 10, -s / 2 - 10); ctx.lineTo(s / 2, -s / 2);
-    ctx.closePath(); ctx.fill();
-    // Lateral 3D
-    ctx.fillStyle = '#00000044';
-    ctx.beginPath();
-    ctx.moveTo(s / 2, -s / 2); ctx.lineTo(s / 2 + 10, -s / 2 - 10);
-    ctx.lineTo(s / 2 + 10, s / 2 - 10); ctx.lineTo(s / 2, s / 2);
-    ctx.closePath(); ctx.fill();
-    // Cinta dorada
-    ctx.fillStyle = g.ribbon;
-    ctx.fillRect(-4, -s / 2, 8, s);
-    ctx.fillRect(-s / 2, -4, s, 8);
-    ctx.restore();
-  });
-
-  // Árbol de Navidad 3D gigante en el centro
-  drawChristmasTree3D(now);
-
-  // Copos de nieve cayendo
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-  snowflakes.forEach(sf => {
-    sf.y += sf.vy;
-    sf.x += sf.vx;
-    if (sf.y > ZONE) sf.y = -ZONE;
-    if (Math.abs(sf.x - camX) < w && Math.abs(sf.y - camY) < h) {
-      ctx.beginPath();
-      ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
-
-  ctx.restore();
-}
-
-function drawChristmasTree3D(now) {
-  ctx.save();
-  // Tronco 3D
-  ctx.fillStyle = '#4d2600';
-  ctx.fillRect(-18, 60, 36, 55);
-
-  // 4 niveles de pino cónico con sombra 3D
-  const tiers = [
-    { y: 65, w: 150, h: 90 },
-    { y: 15, w: 120, h: 85 },
-    { y: -35, w: 90, h: 80 },
-    { y: -80, w: 60, h: 70 }
-  ];
-  tiers.forEach((t, idx) => {
-    const grad = ctx.createLinearGradient(-t.w, t.y, t.w, t.y);
-    grad.addColorStop(0, '#064d1c');
-    grad.addColorStop(0.5, '#00b33c');
-    grad.addColorStop(1, '#032b0f');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(0, t.y - t.h);
-    ctx.lineTo(-t.w, t.y);
-    ctx.quadraticCurveTo(0, t.y + 18, t.w, t.y);
-    ctx.closePath();
-    ctx.fill();
-
-    // Luces navideñas parpadeantes
-    const bulbColors = ['#ff0044', '#00f3ff', '#ffe600', '#ff00ff'];
-    for (let b = -3; b <= 3; b++) {
-      const bx = b * (t.w * 0.25);
-      const by = t.y - 12 + Math.abs(b) * 3;
-      const blink = Math.sin(now * 0.006 + idx + b) > 0;
-      ctx.fillStyle = bulbColors[(Math.abs(b) + idx) % 4];
-      ctx.globalAlpha = blink ? 1 : 0.35;
-      ctx.beginPath();
-      ctx.arc(bx, by, 5, 0, Math.PI * 2);
-      ctx.fill();
+  // Árbol de Navidad 3D gigante
+  ctx.fillStyle = '#4d2600'; ctx.fillRect(-16, 55, 32, 50);
+  [{ y: 60, w: 140, h: 85 }, { y: 12, w: 110, h: 80 }, { y: -35, w: 80, h: 75 }, { y: -78, w: 52, h: 65 }].forEach((t, idx) => {
+    const g = ctx.createLinearGradient(-t.w, t.y, t.w, t.y);
+    g.addColorStop(0, '#054418'); g.addColorStop(0.5, '#00b33c'); g.addColorStop(1, '#02260d');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, t.y - t.h); ctx.lineTo(-t.w, t.y); ctx.lineTo(t.w, t.y); ctx.closePath(); ctx.fill();
+    for (let b = -2; b <= 2; b++) {
+      ctx.fillStyle = ['#ff0044','#00f3ff','#ffe600','#ff00ff'][(Math.abs(b) + idx) % 4];
+      ctx.globalAlpha = Math.sin(now * 0.006 + idx + b) > 0 ? 1 : 0.3;
+      ctx.beginPath(); ctx.arc(b * (t.w * 0.32), t.y - 12, 5, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
   });
 
-  // Estrella giratoria gigante en la cima
-  ctx.save();
-  ctx.translate(0, -165);
-  ctx.rotate(now * 0.0025);
-  ctx.fillStyle = '#ffe600';
-  ctx.shadowColor = '#ffe600';
-  ctx.shadowBlur = 20;
-  ctx.beginPath();
+  // Estrella giratoria
+  ctx.save(); ctx.translate(0, -158); ctx.rotate(now * 0.0025);
+  ctx.fillStyle = '#ffe600'; ctx.beginPath();
   for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? 28 : 11;
-    const a = (i * Math.PI) / 5;
-    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    const r = i % 2 === 0 ? 25 : 10, a = (i * Math.PI) / 5;
+    i === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
   }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  ctx.closePath(); ctx.fill(); ctx.restore();
+
+  // Nieve cayendo
+  ctx.fillStyle = '#ffffffcc';
+  snow.forEach(sf => {
+    sf.y += sf.vy; if (sf.y > ZONE) sf.y = -ZONE;
+    if (Math.abs(sf.x - cx) < w && Math.abs(sf.y - cy) < h) {
+      ctx.beginPath(); ctx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2); ctx.fill();
+    }
+  });
   ctx.restore();
 }
 
-// === 6. DIBUJO DE NAVES (5 SILUETAS, COLA LED, CANDELA Y DESTELLO) ===
-function drawShipEntity(s, now) {
-  ctx.save();
-  ctx.translate(s.x, s.y);
-
-  // Escudo visual si está activo o regenerando
+function drawShip(s, now) {
+  ctx.save(); ctx.translate(s.x, s.y);
   if (s.shield > 0) {
-    ctx.strokeStyle = `rgba(0, 243, 255, ${0.18 + (s.shield / s.maxShield) * 0.35})`;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(0, 0, 34, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.strokeStyle = 'rgba(0, 243, 255, 0.38)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.stroke();
   }
+  ctx.save(); ctx.rotate(s.angle);
+  ctx.scale(1, 1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4));
 
-  ctx.save();
-  ctx.rotate(s.angle);
-  // Efecto de inclinación lateral suave
-  const bankScale = 1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4);
-  ctx.scale(1, bankScale);
+  const tail = s.wep === 'TURBO' ? 46 : 30;
+  ctx.fillStyle = s.wep === 'TURBO' ? '#ffe600' : s.c1;
+  ctx.beginPath(); ctx.moveTo(-14, -6); ctx.lineTo(-16 - tail, 0); ctx.lineTo(-14, 6); ctx.fill();
 
-  // Cola trasera alargada con propulsión y luces LED parpadeantes
-  const tailLen = s.weapon === 'TURBO' ? 48 : 32;
-  const flameGrad = ctx.createLinearGradient(-16, 0, -16 - tailLen, 0);
-  flameGrad.addColorStop(0, s.weapon === 'TURBO' ? '#ffe600' : s.primary);
-  flameGrad.addColorStop(1, 'transparent');
-  ctx.fillStyle = flameGrad;
-  ctx.beginPath();
-  ctx.moveTo(-14, -7);
-  ctx.lineTo(-16 - tailLen, 0);
-  ctx.lineTo(-14, 7);
-  ctx.closePath();
-  ctx.fill();
-
-  // Cuerpo según las 5 siluetas
-  const isHit = (now - (s.lastHit || 0)) < 90;
-  ctx.fillStyle = isHit ? '#ffffff' : s.primary;
-  ctx.strokeStyle = isHit ? '#ffffff' : s.secondary;
-  ctx.lineWidth = 2.5;
-
+  const hit = (now - (s.hitTs || 0)) < 90;
+  ctx.fillStyle = hit ? '#ffffff' : s.c1; ctx.strokeStyle = hit ? '#ffffff' : s.c2; ctx.lineWidth = 2.5;
   ctx.beginPath();
   if (s.shape === 'Delta') {
-    ctx.moveTo(28, 0); ctx.lineTo(-20, -20); ctx.lineTo(-12, 0); ctx.lineTo(-20, 20);
+    ctx.moveTo(26, 0); ctx.lineTo(-20, -19); ctx.lineTo(-12, 0); ctx.lineTo(-20, 19);
   } else if (s.shape === 'Doble Casco') {
-    ctx.moveTo(26, -10); ctx.lineTo(-22, -18); ctx.lineTo(-16, -6);
-    ctx.lineTo(14, 0); ctx.lineTo(-16, 6); ctx.lineTo(-22, 18); ctx.lineTo(26, 10);
+    ctx.moveTo(24, -9); ctx.lineTo(-20, -17); ctx.lineTo(-14, -5); ctx.lineTo(14, 0); ctx.lineTo(-14, 5); ctx.lineTo(-20, 17); ctx.lineTo(24, 9);
   } else if (s.shape === 'Platillo') {
-    ctx.ellipse(0, 0, 24, 22, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 23, 21, 0, 0, Math.PI * 2);
   } else if (s.shape === 'Ala Invertida') {
-    ctx.moveTo(26, 0); ctx.lineTo(4, -24); ctx.lineTo(-22, -12);
-    ctx.lineTo(-14, 0); ctx.lineTo(-22, 12); ctx.lineTo(4, 24);
-  } else { // Fénix
-    ctx.moveTo(30, 0); ctx.lineTo(0, -12); ctx.lineTo(-12, -26);
-    ctx.lineTo(-24, -8); ctx.lineTo(-16, 0); ctx.lineTo(-24, 8);
-    ctx.lineTo(-12, 26); ctx.lineTo(0, 12);
+    ctx.moveTo(25, 0); ctx.lineTo(4, -23); ctx.lineTo(-20, -11); ctx.lineTo(-13, 0); ctx.lineTo(-20, 11); ctx.lineTo(4, 23);
+  } else {
+    ctx.moveTo(28, 0); ctx.lineTo(0, -11); ctx.lineTo(-11, -24); ctx.lineTo(-22, -7); ctx.lineTo(-15, 0); ctx.lineTo(-22, 7); ctx.lineTo(-11, 24); ctx.lineTo(0, 11);
   }
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  // Cabina central
-  ctx.fillStyle = isHit ? '#ffffff' : '#0a1428';
-  ctx.beginPath();
-  ctx.ellipse(6, 0, 9, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Luces LED parpadeantes en la cola trasera
-  const ledOn = Math.floor(now / 160) % 2 === 0;
-  ctx.fillStyle = ledOn ? '#ff0055' : '#00f3ff';
-  ctx.beginPath();
-  ctx.arc(-18, -9, 2.6, 0, Math.PI * 2);
-  ctx.arc(-18, 9, 2.6, 0, Math.PI * 2);
-  ctx.fill();
-
+  // Luces LED parpadeantes en la cola
+  ctx.fillStyle = Math.floor(now / 150) % 2 === 0 ? '#ff0055' : '#00f3ff';
+  ctx.beginPath(); ctx.arc(-17, -8, 2.5, 0, Math.PI * 2); ctx.arc(-17, 8, 2.5, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  // Barra de vida sobre cada nave
-  const hpPct = Math.max(0, s.hp / s.maxHp);
-  ctx.fillStyle = 'rgba(0,0,0,0.6)';
-  ctx.fillRect(-22, -34, 44, 5);
-  ctx.fillStyle = s.team === 1 ? '#00ff66' : '#ff2a55';
-  ctx.fillRect(-22, -34, 44 * hpPct, 5);
-  ctx.fillStyle = '#fff';
-  ctx.font = '10px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(s.name, 0, -38);
-
+  ctx.fillStyle = '#00000099'; ctx.fillRect(-20, -33, 40, 4);
+  ctx.fillStyle = s.team === 1 ? '#00ff66' : '#ff2a55'; ctx.fillRect(-20, -33, 40 * Math.max(0, s.hp / s.maxHp), 4);
+  ctx.fillStyle = '#fff'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(s.name, 0, -37);
   ctx.restore();
 }
-// === 7. VARIABLES DE PARTIDA, ARMAS DEL SUELO Y CONTROLES ===
-let gameActive = false;
-let gameMode = '20P';
-let matchTimeLeft = 900; // 15 minutos en segundos
-let lastFrameTime = 0;
-let entities = [];
-let bullets = [];
-let pickups = [];
-let particles = [];
-let burningWrecks = [];
-let player = null;
+let active = false, timeLeft = 900, lastT = 0, ships = [], bullets = [], items = [], sparks = [], fires = [], me = null;
+const joy = { id: null, dx: 0, dy: 0 }, keys = {};
+let firing = false;
 
-// Controles táctiles independientes (no se mueve al tocar disparo)
-const joy = { active: false, id: null, dx: 0, dy: 0 };
-let isFiring = false;
-const keys = {};
+window.addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space') firing = true; });
+window.addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'Space') firing = false; });
 
-window.addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space') isFiring = true; });
-window.addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'Space') isFiring = false; });
+const joyEl = document.getElementById('joy'), stickEl = document.getElementById('stick'), fireEl = document.getElementById('fire');
+joyEl.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; joy.id = t.identifier; moveJoy(t); }, { passive: false });
+joyEl.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === joy.id) moveJoy(t); }, { passive: false });
+function stopJoy(e) { for (const t of e.changedTouches) if (t.identifier === joy.id) { joy.id = null; joy.dx = joy.dy = 0; stickEl.style.transform = 'translate(0,0)'; } }
+joyEl.addEventListener('touchend', stopJoy); joyEl.addEventListener('touchcancel', stopJoy);
 
-const joyZone = document.getElementById('joyZone');
-const joyStick = document.getElementById('joyStick');
-const fireBtn = document.getElementById('fireBtn');
-
-joyZone.addEventListener('touchstart', e => {
-  e.preventDefault();
-  const t = e.changedTouches[0];
-  joy.active = true;
-  joy.id = t.identifier;
-  updateJoy(t.clientX, t.clientY);
-}, { passive: false });
-
-joyZone.addEventListener('touchmove', e => {
-  e.preventDefault();
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    const t = e.changedTouches[i];
-    if (t.identifier === joy.id) updateJoy(t.clientX, t.clientY);
-  }
-}, { passive: false });
-
-function endJoy(e) {
-  for (let i = 0; i < e.changedTouches.length; i++) {
-    if (e.changedTouches[i].identifier === joy.id) {
-      joy.active = false;
-      joy.id = null;
-      joy.dx = 0;
-      joy.dy = 0;
-      joyStick.style.transform = 'translate(0px, 0px)';
-    }
-  }
+function moveJoy(t) {
+  const r = joyEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let vx = t.clientX - cx, vy = t.clientY - cy, d = Math.hypot(vx, vy);
+  if (d > 38) { vx = (vx / d) * 38; vy = (vy / d) * 38; }
+  joy.dx = vx / 38; joy.dy = vy / 38; stickEl.style.transform = `translate(${vx}px,${vy}px)`;
 }
-joyZone.addEventListener('touchend', endJoy);
-joyZone.addEventListener('touchcancel', endJoy);
+fireEl.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); firing = true; }, { passive: false });
+fireEl.addEventListener('touchend', e => { e.preventDefault(); firing = false; });
+fireEl.addEventListener('mousedown', () => firing = true); window.addEventListener('mouseup', () => firing = false);
 
-function updateJoy(cx, cy) {
-  const rect = joyZone.getBoundingClientRect();
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
-  let vx = cx - centerX;
-  let vy = cy - centerY;
-  const maxR = 40;
-  const dist = Math.hypot(vx, vy);
-  if (dist > maxR) {
-    vx = (vx / dist) * maxR;
-    vy = (vy / dist) * maxR;
-  }
-  joy.dx = vx / maxR;
-  joy.dy = vy / maxR;
-  joyStick.style.transform = `translate(${vx}px, ${vy}px)`;
-}
-
-fireBtn.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); isFiring = true; }, { passive: false });
-fireBtn.addEventListener('touchend', e => { e.preventDefault(); isFiring = false; });
-fireBtn.addEventListener('mousedown', () => isFiring = true);
-window.addEventListener('mouseup', () => isFiring = false);
-
-// === 8. INICIALIZACIÓN DE PARTIDA Y PICKUPS ===
-const WEAPON_TYPES = [
-  { type: 'MISILES', color: '#ff3366', label: '🚀 MISILES (10s)' },
-  { type: 'TURBO', color: '#ffe600', label: '⚡ TURBO VELOZ (10s)' },
-  { type: 'RAYO', color: '#00f3ff', label: '🌩️ RAYO ELÉCTRICO (10s)' },
-  { type: 'FUEGO', color: '#ff6600', label: '🔥 PISTOLA DE FUEGO (10s)' }
+const WEP_LIST = [
+  { t: 'MISILES', c: '#ff3366' }, { t: 'TURBO', c: '#ffe600' },
+  { t: 'RAYO', c: '#00f3ff' }, { t: 'FUEGO', c: '#ff6600' }
 ];
 
-function spawnPickups() {
-  pickups = [];
-  for (let i = 0; i < 16; i++) {
-    const w = WEAPON_TYPES[i % WEAPON_TYPES.length];
-    const ang = Math.random() * Math.PI * 2;
-    const dist = 520 + Math.random() * (ZONE - 750);
-    pickups.push({
-      x: Math.cos(ang) * dist,
-      y: Math.sin(ang) * dist,
-      kind: 'WEAPON',
-      weapon: w.type,
-      color: w.color,
-      label: w.type
-    });
-  }
-  for (let i = 0; i < 14; i++) {
-    const ang = Math.random() * Math.PI * 2;
-    const dist = 400 + Math.random() * (ZONE - 650);
-    pickups.push({
-      x: Math.cos(ang) * dist,
-      y: Math.sin(ang) * dist,
-      kind: 'MEDKIT',
-      color: '#00ff66',
-      label: '+HP'
-    });
-  }
-}
-
-function createPilot(index, isHuman, team) {
-  const shipCfg = SHIPS[index % 20];
-  const ang = (index / 20) * Math.PI * 2;
-  const dist = 900 + (index % 4) * 500;
-  const evoBonus = isHuman ? (getEvolutionTier() - 1) * 4 : 0;
-  const maxHp = isHuman ? 1000 : 950;
+function makeShip(idx, human, team) {
+  const cfg = SHIPS[idx % 20], a = (idx / 20) * Math.PI * 2, d = 850 + (idx % 4) * 480;
+  const maxHp = human ? 1000 : 950;
   return {
-    id: isHuman ? 'PLAYER' : `BOT_${index}`,
-    name: isHuman ? `${shipCfg.name} (TÚ)` : `Piloto-${index + 1}`,
-    isHuman,
-    team,
-    shape: shipCfg.shape,
-    primary: shipCfg.primary,
-    secondary: shipCfg.secondary,
-    x: Math.cos(ang) * dist,
-    y: Math.sin(ang) * dist,
-    vx: 0,
-    vy: 0,
-    angle: ang + Math.PI,
-    angVel: 0,
-    hp: maxHp,
-    maxHp,
-    shield: 250,
-    maxShield: 250,
-    weapon: 'NORMAL',
-    weaponTimer: 0,
-    lastShot: 0,
-    lastHit: 0,
-    evoBonus,
-    kills: 0
+    id: human ? 'ME' : 'B' + idx, name: human ? cfg.name + ' (TÚ)' : 'Piloto-' + (idx + 1),
+    human, team, shape: cfg.shape, c1: cfg.c1, c2: cfg.c2,
+    x: Math.cos(a) * d, y: Math.sin(a) * d, vx: 0, vy: 0, angle: a + Math.PI, angVel: 0,
+    hp: maxHp, maxHp, shield: 250, maxShield: 250, wep: 'NORMAL', wepT: 0,
+    lastShot: 0, hitTs: 0, evo: human ? (getEvo() - 1) * 4 : 0, kills: 0
   };
 }
 
-function startGame(mode) {
-  gameMode = mode;
-  matchTimeLeft = 900;
-  entities = [];
-  bullets = [];
-  particles = [];
-  burningWrecks = [];
-  spawnPickups();
-
-  let total = 20;
-  if (mode === '1v1') total = 2;
-  else if (mode === '4J' || mode === '2v2') total = 4;
-  else if (mode === '6J' || mode === '3v3') total = 6;
-
-  const isTeamMode = (mode === '2v2' || mode === '3v3');
-  player = createPilot(saveData.selectedShip, true, 1);
-  entities.push(player);
-
-  let botIdx = 0;
-  for (let i = 1; i < total; i++) {
-    if (botIdx === saveData.selectedShip) botIdx++;
-    const team = isTeamMode ? (i < total / 2 ? 1 : 2) : i + 1;
-    entities.push(createPilot(botIdx, false, team));
-    botIdx++;
+function startMatch(mode) {
+  timeLeft = 900; ships = []; bullets = []; items = []; sparks = []; fires = [];
+  for (let i = 0; i < 16; i++) {
+    const w = WEP_LIST[i % 4], a = Math.random() * Math.PI * 2, d = 500 + Math.random() * (ZONE - 750);
+    items.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'WEP', wep: w.t, c: w.c, lbl: w.t });
   }
-
-  document.getElementById('menuScreen').classList.add('hidden');
+  for (let i = 0; i < 14; i++) {
+    const a = Math.random() * Math.PI * 2, d = 400 + Math.random() * (ZONE - 650);
+    items.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'MED', c: '#00ff66', lbl: '+HP' });
+  }
+  const n = mode === '1v1' ? 2 : (mode === '4J' || mode === '2v2') ? 4 : (mode === '6J' || mode === '3v3') ? 6 : 20;
+  const teams = (mode === '2v2' || mode === '3v3');
+  me = makeShip(save.ship, true, 1); ships.push(me);
+  let bi = 0;
+  for (let i = 1; i < n; i++) {
+    if (bi === save.ship) bi++;
+    ships.push(makeShip(bi++, false, teams ? (i < n / 2 ? 1 : 2) : i + 1));
+  }
+  document.getElementById('menu').classList.add('hidden');
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('hud').classList.remove('hidden');
-  document.getElementById('hudPilotName').textContent = `${player.name} • MK-${getEvolutionTier()}`;
-  document.getElementById('roomDisplay').textContent = roomCode ? `Sala: ${roomCode}` : `Modo: ${mode}`;
-
-  gameActive = true;
-  lastFrameTime = performance.now();
-  requestAnimationFrame(gameLoop);
+  document.getElementById('hudName').textContent = `${me.name} • MK-${getEvo()}`;
+  document.getElementById('roomTxt').textContent = roomId ? 'Sala: ' + roomId : 'Modo: ' + mode;
+  active = true; lastT = performance.now(); requestAnimationFrame(loop);
 }
 
-function returnToMenu() {
-  gameActive = false;
+function backMenu() {
+  active = false;
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('hud').classList.add('hidden');
-  document.getElementById('menuScreen').classList.remove('hidden');
-  updateMenuUI();
+  document.getElementById('menu').classList.remove('hidden');
+  refreshMenu();
 }
-// === 9. DISPAROS, COLISIONES, FUEGO Y CHISPAS ===
-function spawnSparks(x, y, color, count = 12) {
-  for (let i = 0; i < count; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const spd = 80 + Math.random() * 220;
-    particles.push({
-      x, y,
-      vx: Math.cos(a) * spd,
-      vy: Math.sin(a) * spd,
-      life: 0.35 + Math.random() * 0.25,
-      color
-    });
+function addSparks(x, y, c, n = 10) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = 70 + Math.random() * 200;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.35 + Math.random() * 0.2, c });
   }
 }
 
-function fireWeapon(ship, now) {
-  let cooldown = 260;
-  if (ship.weapon === 'MISILES') cooldown = 380;
-  else if (ship.weapon === 'RAYO') cooldown = 140;
-  else if (ship.weapon === 'FUEGO') cooldown = 110;
-
-  if (now - ship.lastShot < cooldown) return;
-  ship.lastShot = now;
-
-  const baseDmg = 55 + ship.evoBonus;
-  const noseX = ship.x + Math.cos(ship.angle) * 28;
-  const noseY = ship.y + Math.sin(ship.angle) * 28;
-
-  if (ship.weapon === 'MISILES') {
-    [-0.14, 0.14].forEach(off => {
-      bullets.push({
-        ownerId: ship.id, team: ship.team, type: 'MISILES',
-        x: noseX, y: noseY,
-        vx: Math.cos(ship.angle + off) * 680,
-        vy: Math.sin(ship.angle + off) * 680,
-        dmg: baseDmg * 1.45, life: 1.4, color: '#ff3366', r: 6
-      });
-    });
-  } else if (ship.weapon === 'RAYO') {
-    bullets.push({
-      ownerId: ship.id, team: ship.team, type: 'RAYO',
-      x: noseX, y: noseY,
-      vx: Math.cos(ship.angle) * 950,
-      vy: Math.sin(ship.angle) * 950,
-      dmg: baseDmg * 0.85, life: 0.8, color: '#00f3ff', r: 5
-    });
-  } else if (ship.weapon === 'FUEGO') {
-    const spread = (Math.random() - 0.5) * 0.26;
-    bullets.push({
-      ownerId: ship.id, team: ship.team, type: 'FUEGO',
-      x: noseX, y: noseY,
-      vx: Math.cos(ship.angle + spread) * 560,
-      vy: Math.sin(ship.angle + spread) * 560,
-      dmg: baseDmg * 0.75, life: 0.65, color: '#ff6600', r: 8
-    });
+function shoot(s, now) {
+  const cd = s.wep === 'MISILES' ? 370 : s.wep === 'RAYO' ? 140 : s.wep === 'FUEGO' ? 110 : 250;
+  if (now - s.lastShot < cd) return;
+  s.lastShot = now;
+  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 26, ny = s.y + Math.sin(s.angle) * 26;
+  if (s.wep === 'MISILES') {
+    [-0.14, 0.14].forEach(o => bullets.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + o) * 680, vy: Math.sin(s.angle + o) * 680, dmg: dmg * 1.4, life: 1.4, c: '#ff3366', r: 6 }));
+  } else if (s.wep === 'RAYO') {
+    bullets.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 940, vy: Math.sin(s.angle) * 940, dmg: dmg * 0.85, life: 0.8, c: '#00f3ff', r: 5 });
+  } else if (s.wep === 'FUEGO') {
+    const sp = (Math.random() - 0.5) * 0.26;
+    bullets.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + sp) * 560, vy: Math.sin(s.angle + sp) * 560, dmg: dmg * 0.75, life: 0.65, c: '#ff6600', r: 7 });
   } else {
-    bullets.push({
-      ownerId: ship.id, team: ship.team, type: 'NORMAL',
-      x: noseX, y: noseY,
-      vx: Math.cos(ship.angle) * 740,
-      vy: Math.sin(ship.angle) * 740,
-      dmg: baseDmg, life: 1.15, color: ship.primary, r: 4.5
-    });
+    bullets.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 740, vy: Math.sin(s.angle) * 740, dmg, life: 1.15, c: s.c1, r: 4.5 });
   }
 }
 
-function applyDamage(target, dmg, attackerId, now) {
-  target.lastHit = now;
-  if (target.shield > 0) {
-    const absorbed = Math.min(target.shield, dmg);
-    target.shield -= absorbed;
-    dmg -= absorbed;
-  }
-  target.hp -= dmg;
-  if (target.hp <= 0) {
-    target.hp = 0;
-    burningWrecks.push({ x: target.x, y: target.y, timer: 4.5 });
-    spawnSparks(target.x, target.y, '#ff6600', 30);
-    spawnSparks(target.x, target.y, '#ffe600', 20);
-    const killer = entities.find(e => e.id === attackerId);
-    if (killer) killer.kills++;
+function hitShip(t, dmg, attId, now) {
+  t.hitTs = now;
+  if (t.shield > 0) { const ab = Math.min(t.shield, dmg); t.shield -= ab; dmg -= ab; }
+  t.hp -= dmg;
+  if (t.hp <= 0) {
+    t.hp = 0;
+    fires.push({ x: t.x, y: t.y, t: 4.5 });
+    addSparks(t.x, t.y, '#ff5500', 26); addSparks(t.x, t.y, '#ffe600', 18);
+    const k = ships.find(e => e.id === attId); if (k) k.kills++;
   }
 }
 
-// === 10. IA TÁCTICA DE LOS 20 PILOTOS ===
-function updateBotAI(bot, dt, now) {
-  let dodgeX = 0, dodgeY = 0;
-  for (let i = 0; i < bullets.length; i++) {
-    const b = bullets[i];
-    if (b.team === bot.team) continue;
-    const d = Math.hypot(b.x - bot.x, b.y - bot.y);
-    if (d < 170) {
-      dodgeX += -(b.y - bot.y) / (d || 1);
-      dodgeY += (b.x - bot.x) / (d || 1);
-    }
-  }
+function normAng(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
 
-  if (bot.hp < bot.maxHp * 0.45) {
-    let bestMed = null, bestDist = Infinity;
-    pickups.forEach(p => {
-      if (p.kind === 'MEDKIT') {
-        const d = Math.hypot(p.x - bot.x, p.y - bot.y);
-        if (d < bestDist) { bestDist = d; bestMed = p; }
-      }
-    });
-    const tx = bestMed ? bestMed.x : 0;
-    const ty = bestMed ? bestMed.y : 0;
-    const desiredAng = Math.atan2(ty - bot.y + dodgeY * 90, tx - bot.x + dodgeX * 90);
-    steerTowards(bot, desiredAng, 1.0, dt);
+function steer(s, moveA, dt, faceA = moveA) {
+  const diff = normAng(faceA - s.angle);
+  s.angVel = Math.max(-4.2, Math.min(4.2, diff * 6));
+  s.angle = normAng(s.angle + s.angVel * dt);
+  const spd = s.wep === 'TURBO' ? 420 : 280;
+  s.vx += Math.cos(moveA) * spd * 2.5 * dt;
+  s.vy += Math.sin(moveA) * spd * 2.5 * dt;
+}
+
+function runBot(b, dt, now) {
+  let dx = 0, dy = 0;
+  for (const bl of bullets) {
+    if (bl.team === b.team) continue;
+    const d = Math.hypot(bl.x - b.x, bl.y - b.y);
+    if (d < 165) { dx += -(bl.y - b.y) / (d || 1); dy += (bl.x - b.x) / (d || 1); }
+  }
+  if (b.hp < b.maxHp * 0.45) {
+    let med = null, md = Infinity;
+    for (const it of items) if (it.kind === 'MED') { const d = Math.hypot(it.x - b.x, it.y - b.y); if (d < md) { md = d; med = it; } }
+    const tx = med ? med.x : 0, ty = med ? med.y : 0;
+    steer(b, Math.atan2(ty - b.y + dy * 90, tx - b.x + dx * 90), dt);
     return;
   }
-
-  let target = null, minDist = Infinity;
-  for (let i = 0; i < entities.length; i++) {
-    const other = entities[i];
-    if (other.id === bot.id || other.hp <= 0 || other.team === bot.team) continue;
-    const d = Math.hypot(other.x - bot.x, other.y - bot.y);
-    if (d < minDist) { minDist = d; target = other; }
+  let tgt = null, minD = Infinity;
+  for (const o of ships) {
+    if (o.id === b.id || o.hp <= 0 || o.team === b.team) continue;
+    const d = Math.hypot(o.x - b.x, o.y - b.y);
+    if (d < minD) { minD = d; tgt = o; }
   }
-
-  if (!target) return;
-
-  const leadTime = Math.min(0.6, minDist / 740);
-  const predX = target.x + target.vx * leadTime;
-  const predY = target.y + target.vy * leadTime;
-  const aimAng = Math.atan2(predY - bot.y, predX - bot.x);
-
-  let moveAng = aimAng;
-  let thrust = 0.85;
-  if (minDist < 260) {
-    moveAng = aimAng + Math.PI * 0.65;
-    thrust = 0.75;
-  } else if (minDist > 520) {
-    moveAng = aimAng;
-    thrust = 0.95;
-  } else {
-    moveAng = aimAng + Math.PI * 0.42;
-    thrust = 0.7;
-  }
-
-  if (dodgeX !== 0 || dodgeY !== 0) {
-    moveAng = Math.atan2(Math.sin(moveAng) + dodgeY * 1.4, Math.cos(moveAng) + dodgeX * 1.4);
-  }
-
-  steerTowards(bot, moveAng, thrust, dt, aimAng);
-
-  const angDiff = Math.abs(normalizeAngle(aimAng - bot.angle));
-  if (minDist < 780 && angDiff < 0.28) {
-    fireWeapon(bot, now);
-  }
+  if (!tgt) return;
+  const lt = Math.min(0.6, minD / 740);
+  const aimA = Math.atan2(tgt.y + tgt.vy * lt - b.y, tgt.x + tgt.vx * lt - b.x);
+  let mvA = minD < 260 ? aimA + Math.PI * 0.65 : minD > 520 ? aimA : aimA + Math.PI * 0.42;
+  if (dx || dy) mvA = Math.atan2(Math.sin(mvA) + dy * 1.4, Math.cos(mvA) + dx * 1.4);
+  steer(b, mvA, dt, aimA);
+  if (minD < 760 && Math.abs(normAng(aimA - b.angle)) < 0.28) shoot(b, now);
 }
+function loop(now) {
+  if (!active) return;
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  timeLeft -= dt;
+  if (timeLeft <= 0) { timeLeft = 0; endGame(me.hp > 0); return; }
 
-function normalizeAngle(a) {
-  while (a > Math.PI) a -= Math.PI * 2;
-  while (a < -Math.PI) a += Math.PI * 2;
-  return a;
-}
-
-function steerTowards(ship, moveAng, thrust, dt, faceAng = moveAng) {
-  const diff = normalizeAngle(faceAng - ship.angle);
-  const turnSpeed = 4.2;
-  ship.angVel = Math.max(-turnSpeed, Math.min(turnSpeed, diff * 6));
-  ship.angle = normalizeAngle(ship.angle + ship.angVel * dt);
-
-  const maxSpeed = ship.weapon === 'TURBO' ? 430 : 285;
-  ship.vx += Math.cos(moveAng) * maxSpeed * 2.6 * dt;
-  ship.vy += Math.sin(moveAng) * maxSpeed * 2.6 * dt;
-}
-// === 11. BUCLE PRINCIPAL DE JUEGO ===
-function gameLoop(now) {
-  if (!gameActive) return;
-  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-  lastFrameTime = now;
-
-  matchTimeLeft -= dt;
-  if (matchTimeLeft <= 0) {
-    matchTimeLeft = 0;
-    finishMatch(player.hp > 0);
-    return;
-  }
-
-  if (player.hp > 0) {
-    let ix = joy.dx;
-    let iy = joy.dy;
+  if (me.hp > 0) {
+    let ix = joy.dx, iy = joy.dy;
     if (keys['ArrowLeft'] || keys['KeyA']) ix -= 1;
     if (keys['ArrowRight'] || keys['KeyD']) ix += 1;
     if (keys['ArrowUp'] || keys['KeyW']) iy -= 1;
     if (keys['ArrowDown'] || keys['KeyS']) iy += 1;
-
     const mag = Math.hypot(ix, iy);
     if (mag > 0.08) {
-      const targetAng = Math.atan2(iy, ix);
-      const diff = normalizeAngle(targetAng - player.angle);
-      player.angVel = Math.max(-5.2, Math.min(5.2, diff * 8));
-      player.angle = normalizeAngle(player.angle + player.angVel * dt);
-
-      const speedCap = player.weapon === 'TURBO' ? 440 : 295;
-      const clampedMag = Math.min(1, mag);
-      player.vx += Math.cos(player.angle) * speedCap * 3.0 * clampedMag * dt;
-      player.vy += Math.sin(player.angle) * speedCap * 3.0 * clampedMag * dt;
-    } else {
-      player.angVel *= 0.82;
-    }
-
-    if (isFiring) fireWeapon(player, now);
+      const diff = normAng(Math.atan2(iy, ix) - me.angle);
+      me.angVel = Math.max(-5, Math.min(5, diff * 8));
+      me.angle = normAng(me.angle + me.angVel * dt);
+      const cap = me.wep === 'TURBO' ? 430 : 290, cm = Math.min(1, mag);
+      me.vx += Math.cos(me.angle) * cap * 2.9 * cm * dt;
+      me.vy += Math.sin(me.angle) * cap * 2.9 * cm * dt;
+    } else me.angVel *= 0.82;
+    if (firing) shoot(me, now);
   }
 
-  for (let i = 0; i < entities.length; i++) {
-    const s = entities[i];
+  for (const s of ships) {
     if (s.hp <= 0) continue;
-
-    if (!s.isHuman) updateBotAI(s, dt, now);
-
-    if (s.weapon !== 'NORMAL') {
-      s.weaponTimer -= dt;
-      if (s.weaponTimer <= 0) {
-        s.weapon = 'NORMAL';
-        s.weaponTimer = 0;
-      }
-    }
-
-    s.vx *= Math.pow(0.14, dt);
-    s.vy *= Math.pow(0.14, dt);
-    s.x += s.vx * dt;
-    s.y += s.vy * dt;
-
-    const distFromCenter = Math.hypot(s.x, s.y);
-    if (distFromCenter > ZONE - 35) {
-      const nx = s.x / distFromCenter;
-      const ny = s.y / distFromCenter;
-      s.x = nx * (ZONE - 35);
-      s.y = ny * (ZONE - 35);
-      s.vx -= nx * 120;
-      s.vy -= ny * 120;
-    }
-
-    if (distFromCenter < GREEN_RADIUS) {
-      s.shield = Math.min(s.maxShield, s.shield + 45 * dt);
-    } else {
-      s.shield = Math.min(s.maxShield, s.shield + 6 * dt);
-    }
-
-    for (let p = pickups.length - 1; p >= 0; p--) {
-      const pk = pickups[p];
-      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 38) {
-        if (pk.kind === 'WEAPON') {
-          s.weapon = pk.weapon;
-          s.weaponTimer = 10.0;
-        } else if (pk.kind === 'MEDKIT') {
-          s.hp = Math.min(s.maxHp, s.hp + 280);
-        }
-        spawnSparks(pk.x, pk.y, pk.color, 10);
-        const a = Math.random() * Math.PI * 2;
-        const d = 480 + Math.random() * (ZONE - 700);
-        pk.x = Math.cos(a) * d;
-        pk.y = Math.sin(a) * d;
+    if (!s.human) runBot(s, dt, now);
+    if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
+    s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt);
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    const d0 = Math.hypot(s.x, s.y);
+    if (d0 > ZONE - 35) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 35); s.y = ny * (ZONE - 35); s.vx -= nx * 110; s.vy -= ny * 110; }
+    s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 45 : 6) * dt);
+    for (const it of items) {
+      if (Math.hypot(s.x - it.x, s.y - it.y) < 36) {
+        if (it.kind === 'WEP') { s.wep = it.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 280);
+        addSparks(it.x, it.y, it.c, 9);
+        const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 700);
+        it.x = Math.cos(a) * d; it.y = Math.sin(a) * d;
       }
     }
   }
 
-  for (let i = 0; i < entities.length; i++) {
-    for (let j = i + 1; j < entities.length; j++) {
-      const a = entities[i];
-      const b = entities[j];
+  for (let i = 0; i < ships.length; i++) {
+    for (let j = i + 1; j < ships.length; j++) {
+      const a = ships[i], b = ships[j];
       if (a.hp <= 0 || b.hp <= 0) continue;
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 0 && dist < 44) {
-        const nx = dx / dist;
-        const ny = dy / dist;
-        const overlap = 44 - dist;
-        a.x -= nx * overlap * 0.5;
-        a.y -= ny * overlap * 0.5;
-        b.x += nx * overlap * 0.5;
-        b.y += ny * overlap * 0.5;
-
-        const bounce = 210;
-        a.vx -= nx * bounce;
-        a.vy -= ny * bounce;
-        b.vx += nx * bounce;
-        b.vy += ny * bounce;
-
-        spawnSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 14);
-        applyDamage(a, 18, b.id, now);
-        applyDamage(b, 18, a.id, now);
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d < 42) {
+        const nx = dx / d, ny = dy / d, ov = (42 - d) * 0.5;
+        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        a.vx -= nx * 200; a.vy -= ny * 200; b.vx += nx * 200; b.vy += ny * 200;
+        addSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
+        hitShip(a, 18, b.id, now); hitShip(b, 18, a.id, now);
       }
     }
   }
 
   for (let i = bullets.length - 1; i >= 0; i--) {
-    const b = bullets[i];
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
-    b.life -= dt;
+    const b = bullets[i]; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { bullets.splice(i, 1); continue; }
-
-    for (let j = 0; j < entities.length; j++) {
-      const target = entities[j];
-      if (target.hp <= 0 || target.id === b.ownerId || target.team === b.team) continue;
-      if (Math.hypot(b.x - target.x, b.y - target.y) < 26) {
-        applyDamage(target, b.dmg, b.ownerId, now);
-        spawnSparks(b.x, b.y, b.color, 8);
-        bullets.splice(i, 1);
-        break;
-      }
+    for (const t of ships) {
+      if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
+      if (Math.hypot(b.x - t.x, b.y - t.y) < 25) { hitShip(t, b.dmg, b.oid, now); addSparks(b.x, b.y, b.c, 7); bullets.splice(i, 1); break; }
     }
   }
 
-  if (channel && player.hp > 0) {
-    channel.postMessage({
-      type: 'sync',
-      id: myPeerId,
-      ship: {
-        name: player.name, shape: player.shape, primary: player.primary, secondary: player.secondary,
-        x: player.x, y: player.y, angle: player.angle, hp: player.hp, maxHp: player.maxHp,
-        shield: player.shield, maxShield: player.maxShield, team: 2
-      }
-    });
+  if (bc && me.hp > 0) bc.postMessage({ id: myId, ship: { name: me.name, shape: me.shape, c1: me.c1, c2: me.c2, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, shield: me.shield, team: 2 } });
+
+  drawWorld(me.x, me.y, now);
+  ctx.save(); ctx.translate(window.innerWidth / 2 - me.x, window.innerHeight / 2 - me.y);
+
+  for (const it of items) {
+    ctx.save(); ctx.translate(it.x, it.y); ctx.fillStyle = it.c + '33'; ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = it.c; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(it.lbl, 0, 4); ctx.restore();
   }
-
-  const camX = player.x;
-  const camY = player.y;
-  drawWorld(camX, camY, now);
-
-  ctx.save();
-  ctx.translate(window.innerWidth / 2 - camX, window.innerHeight / 2 - camY);
-
-  pickups.forEach(pk => {
-    ctx.save();
-    ctx.translate(pk.x, pk.y);
-    ctx.fillStyle = pk.color + '33';
-    ctx.beginPath();
-    ctx.arc(0, 0, 20 + Math.sin(now * 0.008) * 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = pk.color;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(pk.label, 0, 4);
-    ctx.restore();
-  });
-
-  for (let i = burningWrecks.length - 1; i >= 0; i--) {
-    const w = burningWrecks[i];
-    w.timer -= dt;
-    if (w.timer <= 0) { burningWrecks.splice(i, 1); continue; }
-    if (Math.random() < 0.6) {
-      particles.push({
-        x: w.x + (Math.random() - 0.5) * 24,
-        y: w.y + (Math.random() - 0.5) * 24,
-        vx: (Math.random() - 0.5) * 40,
-        vy: -50 - Math.random() * 60,
-        life: 0.45,
-        color: Math.random() < 0.5 ? '#ff3300' : '#ffaa00'
-      });
-    }
+  for (let i = fires.length - 1; i >= 0; i--) {
+    const f = fires[i]; f.t -= dt; if (f.t <= 0) { fires.splice(i, 1); continue; }
+    if (Math.random() < 0.6) sparks.push({ x: f.x + (Math.random() - 0.5) * 22, y: f.y + (Math.random() - 0.5) * 22, vx: (Math.random() - 0.5) * 35, vy: -55 - Math.random() * 50, life: 0.4, c: Math.random() < 0.5 ? '#ff3300' : '#ffaa00' });
   }
-
-  entities.forEach(s => { if (s.hp > 0) drawShipEntity(s, now); });
-  Object.values(peerShips).forEach(ps => {
-    if (now - ps.lastSeen < 1500) drawShipEntity(ps, now);
-  });
-
-  bullets.forEach(b => {
-    ctx.fillStyle = b.color;
-    ctx.shadowColor = b.color;
-    ctx.shadowBlur = 10;
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  });
-
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const pt = particles[i];
-    pt.x += pt.vx * dt;
-    pt.y += pt.vy * dt;
-    pt.life -= dt;
-    if (pt.life <= 0) { particles.splice(i, 1); continue; }
-    ctx.fillStyle = pt.color;
-    ctx.globalAlpha = Math.max(0, pt.life * 2);
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
-    ctx.fill();
+  for (const s of ships) if (s.hp > 0) drawShip(s, now);
+  for (const k in peers) if (now - peers[k].ts < 1500) drawShip(peers[k], now);
+  for (const b of bullets) { ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * 2); ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.globalAlpha = 1;
-  ctx.restore();
+  ctx.globalAlpha = 1; ctx.restore();
 
-  document.getElementById('hpBar').style.width = `${(player.hp / player.maxHp) * 100}%`;
-  document.getElementById('shBar').style.width = `${(player.shield / player.maxShield) * 100}%`;
-  document.getElementById('weaponBadge').textContent = player.weapon === 'NORMAL'
-    ? 'ARMA: LÁSER NORMAL'
-    : `ARMA: ${player.weapon} (${Math.ceil(player.weaponTimer)}s)`;
-
-  const mins = Math.floor(matchTimeLeft / 60).toString().padStart(2, '0');
-  const secs = Math.floor(matchTimeLeft % 60).toString().padStart(2, '0');
-  document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
-
-  const aliveShips = entities.filter(e => e.hp > 0);
-  document.getElementById('aliveDisplay').textContent = `Vivos: ${aliveShips.length}`;
-
-  if (player.hp <= 0) {
-    finishMatch(false);
-    return;
-  }
-  const enemiesAlive = aliveShips.filter(e => e.team !== player.team);
-  if (enemiesAlive.length === 0) {
-    finishMatch(true);
-    return;
-  }
-
-  requestAnimationFrame(gameLoop);
+  document.getElementById('hpBar').style.width = `${(me.hp / me.maxHp) * 100}%`;
+  document.getElementById('shBar').style.width = `${(me.shield / me.maxShield) * 100}%`;
+  document.getElementById('wepTxt').textContent = me.wep === 'NORMAL' ? 'LÁSER NORMAL' : `${me.wep} (${Math.ceil(me.wepT)}s)`;
+  document.getElementById('timerTxt').textContent = `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(Math.floor(timeLeft % 60)).padStart(2, '0')}`;
+  const alive = ships.filter(s => s.hp > 0);
+  document.getElementById('aliveTxt').textContent = 'Vivos: ' + alive.length;
+  if (me.hp <= 0) { endGame(false); return; }
+  if (alive.filter(s => s.team !== me.team).length === 0) { endGame(true); return; }
+  requestAnimationFrame(loop);
 }
 
-function finishMatch(won) {
-  gameActive = false;
-  const xpEarned = (won ? 250 : 80) + player.kills * 45;
-  const gemsEarned = (won ? 25 : 5) + player.kills * 4;
-  addRewards(xpEarned, gemsEarned);
-
+function endGame(won) {
+  active = false;
+  const xp = (won ? 250 : 80) + me.kills * 45, gems = (won ? 25 : 5) + me.kills * 4;
+  addRewards(xp, gems);
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('endScreen').classList.remove('hidden');
   document.getElementById('endTitle').textContent = won ? '🏆 ¡VICTORIA EN MARTE!' : '💥 NAVE ELIMINADA';
   document.getElementById('endTitle').style.color = won ? '#00ff66' : '#ff2a55';
-  document.getElementById('endStats').innerHTML =
-    `Bajas logradas: <b>${player.kills}</b><br>` +
-    `Recompensa: <b>+${xpEarned} XP</b> y <b>+${gemsEarned} 💎</b><br>` +
-    `Nivel actual: <b>${saveData.level}/1000</b> (Evolución MK-${getEvolutionTier()})`;
+  document.getElementById('endInfo').innerHTML = `Bajas: <b>${me.kills}</b><br>+${xp} XP • +${gems} 💎<br>Nivel ${save.level}/1000 (MK-${getEvo()})`;
 }
 
 loadSave();
