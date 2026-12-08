@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#09030e">
 <title>Galaxia Nico 4.0 Pro</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
@@ -10,34 +11,35 @@
   canvas { display: block; width: 100%; height: 100%; }
   .gbtn {
     background: linear-gradient(145deg, #162238, #0b111e); border: 2px solid #00f3ff; color: #fff;
-    padding: 12px 16px; border-radius: 14px; font-weight: 800; font-size: 13px; text-transform: uppercase;
-    box-shadow: 0 0 12px rgba(0,243,255,0.35); transition: all 0.14s ease;
+    padding: 13px 16px; border-radius: 14px; font-weight: 800; font-size: 13px; text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(0,243,255,0.3); transition: all 0.14s ease;
   }
   .gbtn:active, .gbtn.lit {
     background: #00f3ff; color: #000;
     box-shadow: 0 0 30px #00f3ff, 0 0 65px #00f3ff, inset 0 0 14px #fff;
     transform: scale(0.96);
   }
-  .gbtn.gold { border-color: #ffcc00; box-shadow: 0 0 12px rgba(255,204,0,0.35); }
+  .gbtn.gold { border-color: #ffcc00; box-shadow: 0 0 14px rgba(255,204,0,0.35); }
   .gbtn.gold:active, .gbtn.gold.lit { background: #ffcc00; color: #000; box-shadow: 0 0 35px #ffcc00, 0 0 70px #ffcc00; }
   .gbtn.red { border-color: #ff2a5f; box-shadow: 0 0 12px rgba(255,42,95,0.35); }
   .gbtn.red:active { background: #ff2a5f; color: #fff; box-shadow: 0 0 35px #ff2a5f; }
-  .gbtn.green { border-color: #00ff66; box-shadow: 0 0 12px rgba(0,255,102,0.35); }
-  .gbtn.green:active { background: #00ff66; color: #000; box-shadow: 0 0 35px #00ff66; }
+  .gbtn.green { border-color: #00ff66; box-shadow: 0 0 14px rgba(0,255,102,0.35); }
+  .gbtn.green:active { background: #00ff66; color: #000; box-shadow: 0 0 35px #00ff66, 0 0 65px #00ff66; }
   .scr {
     position: absolute; inset: 0; background: radial-gradient(circle at top, #1f0c2e, #09030e 85%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; z-index: 20;
   }
   .hide { display: none !important; }
-  h1 { font-size: 27px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 10px; }
-  .pill { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,0.08); padding: 8px 16px; border-radius: 20px; font-size: 12px; margin-bottom: 14px; }
-  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1px solid #00f3ff66; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; width: 100%; max-width: 390px; }
-  #menuTrigger { width: 100%; max-width: 390px; padding: 15px; font-size: 16px; letter-spacing: 1.5px; margin-bottom: 12px; }
-  #modesDrawer { width: 100%; max-width: 390px; animation: fadeIn 0.18s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 10px; }
-  .rrow { display: flex; gap: 8px; width: 100%; margin-bottom: 10px; }
+  h1 { font-size: 28px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 12px; letter-spacing: 1px; }
+  .pill { display: flex; gap: 14px; background: rgba(255,255,255,0.08); padding: 7px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.07); border: 1px solid #00f3ff55; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; width: 100%; max-width: 370px; }
+  .main-act { width: 100%; max-width: 370px; padding: 15px; font-size: 15px; letter-spacing: 1px; margin-bottom: 10px; }
+  #modesDrawer { width: 100%; max-width: 370px; margin-bottom: 10px; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
+  .rrow { display: flex; gap: 8px; width: 100%; }
   .rrow input { flex: 1; background: #0d0618; border: 2px solid #ffcc00; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
+  .bottom-row { display: flex; gap: 8px; width: 100%; max-width: 370px; margin-top: 2px; }
+  .bottom-row .gbtn { flex: 1; font-size: 11px; padding: 10px 8px; }
   #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
   .corner-tl { position: absolute; top: 8px; left: 8px; background: rgba(10,14,28,0.82); border: 1.5px solid #00f3ff77; border-radius: 12px; padding: 7px 10px; font-size: 11px; min-width: 145px; }
   .mtr { width: 130px; height: 9px; background: #1d2230; border-radius: 5px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.15); }
@@ -73,40 +75,33 @@
 <div id="menuScr" class="scr">
   <h1>GALAXIA NICO 4.0 PRO</h1>
   <div class="pill">
-    <span>Nivel: <b id="uLvl" style="color:#00f3ff;">1</b>/1000</span>
-    <span>XP: <b id="uXp" style="color:#00ff66;">0</b></span>
+    <span>Nivel <b id="uLvl" style="color:#00f3ff;">1</b></span>
     <span>💎 <b id="uGem" style="color:#ffcc00;">0</b></span>
     <span><b id="uEvo" style="color:#ff2a5f;">MK-1</b></span>
   </div>
   <div class="scard">
     <button class="gbtn" id="bPrev">◀</button>
-    <div style="text-align:center;">
-      <div id="sName" style="font-weight:900;font-size:15px;color:#00f3ff;">1. Halcón Cromo</div>
-      <div id="sDesc" style="font-size:11px;color:#cbd5e1;">Metal Espejo • Doble Mofle</div>
-    </div>
+    <div id="sName" style="font-weight:900;font-size:15px;color:#00f3ff;text-align:center;">1. Halcón Cromo HD</div>
     <button class="gbtn" id="bNext">▶</button>
   </div>
-
-  <!-- Botón principal MENÚ que ilumina y despliega las modalidades -->
-  <button id="menuTrigger" class="gbtn gold" onclick="toggleModesMenu()">🎮 MENÚ DE MODALIDADES</button>
-
+  <button class="gbtn green main-act" onclick="startGame('CONTRATOS')">⚡ PARTIDA RÁPIDA</button>
+  <button id="menuTrigger" class="gbtn gold main-act" onclick="toggleModesMenu()">🎮 MODALIDADES</button>
   <div id="modesDrawer" class="hide">
     <div class="mgrid">
       <button class="gbtn gold" onclick="startGame('CONTRATOS')">🎯 20 Contratos</button>
-      <button class="gbtn green" onclick="startGame('ESCUADRA3')">🤝 20 Escuadra de 3</button>
+      <button class="gbtn green" onclick="startGame('ESCUADRA3')">🤝 Escuadra de 3</button>
       <button class="gbtn" onclick="startGame('1V1')">⚔️ 1 vs 1</button>
       <button class="gbtn red" onclick="startGame('10V10')">🔥 10 vs 10</button>
-      <button class="gbtn gold" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera en Equipo (10 vs 10)</button>
+      <button class="gbtn gold" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
     </div>
     <div class="rrow">
-      <input id="codeIn" placeholder="CÓDIGO AMIGOS: MARTE-XXX" maxlength="10">
+      <input id="codeIn" placeholder="CÓDIGO: MARTE-XXX" maxlength="10">
       <button class="gbtn green" onclick="joinRoom()">UNIRSE</button>
     </div>
   </div>
-
-  <div style="display:flex;gap:8px;margin-top:4px;">
-    <button class="gbtn" id="pMenu" style="font-size:11px;padding:8px 12px;">🎹 PIANO: ON</button>
-    <button class="gbtn gold" onclick="speakWelcome(true)" style="font-size:11px;padding:8px 12px;">🔊 VOZ</button>
+  <div class="bottom-row">
+    <button class="gbtn" onclick="downloadApp()">📲 DESCARGAR APP</button>
+    <button class="gbtn" id="pMenu">🎹 PIANO: ON</button>
   </div>
 </div>
 <div id="endScr" class="scr hide">
@@ -119,11 +114,11 @@ const SAVE_KEY = 'gn_save3';
 let saveData = { level: 1, xp: 0, gems: 50, ship: 0 };
 
 const SHIPS_CFG = new Array(
-  { id: 0, name: '1. Halcón Cromo 3D', desc: 'Caza Interceptor • Doble Mofle', m1: '#ffffff', m2: '#94a3b8', m3: '#1e293b', acc: '#00f3ff' },
-  { id: 1, name: '2. Titán Espejo 3D', desc: 'Doble Casco Oro • 2 Escapes', m1: '#fef08a', m2: '#eab308', m3: '#713f12', acc: '#ff2a5f' },
-  { id: 2, name: '3. Ovni Platino 3D', desc: 'Platillo Orbital • Anillo Neón', m1: '#e0f2fe', m2: '#38bdf8', m3: '#0c4a6e', acc: '#00ff66' },
-  { id: 3, name: '4. Cobra Inversa 3D', desc: 'Ala Invertida • 3 Mofles Fuego', m1: '#ffe4e6', m2: '#fb7185', m3: '#881337', acc: '#ffcc00' },
-  { id: 4, name: '5. Fénix Titanio 3D', desc: '4 Alas Blindadas • Propulsor Pro', m1: '#f3e8ff', m2: '#c084fc', m3: '#3b0764', acc: '#ff6600' }
+  { id: 0, name: '1. Halcón Cromo HD', m1: '#ffffff', m2: '#94a3b8', m3: '#1e293b', acc: '#00f3ff' },
+  { id: 1, name: '2. Titán Espejo HD', m1: '#fef08a', m2: '#eab308', m3: '#713f12', acc: '#ff2a5f' },
+  { id: 2, name: '3. Ovni Platino HD', m1: '#e0f2fe', m2: '#38bdf8', m3: '#0c4a6e', acc: '#00ff66' },
+  { id: 3, name: '4. Cobra Inversa HD', m1: '#ffe4e6', m2: '#fb7185', m3: '#881337', acc: '#ffcc00' },
+  { id: 4, name: '5. Fénix Titanio HD', m1: '#f3e8ff', m2: '#c084fc', m3: '#3b0764', acc: '#ff6600' }
 );
 
 function getEvo() { return Math.floor((saveData.level - 1) / 2) + 1; }
@@ -158,51 +153,70 @@ function addRewards(xp, gems) {
 function refreshMenu() {
   const evo = getEvo(), s = SHIPS_CFG.at(saveData.ship);
   document.getElementById('uLvl').textContent = saveData.level;
-  document.getElementById('uXp').textContent = saveData.xp;
   document.getElementById('uGem').textContent = saveData.gems;
   document.getElementById('uEvo').textContent = 'MK-' + evo;
   document.getElementById('sName').textContent = s.name;
   document.getElementById('sName').style.color = s.acc;
-  document.getElementById('sDesc').textContent = s.desc + ' • MK-' + evo;
 }
 
-// Botón MENÚ que ilumina y prende de color al tocarlo
 function toggleModesMenu() {
-  speakWelcome(false);
+  speakWelcome();
   const btn = document.getElementById('menuTrigger');
   const drawer = document.getElementById('modesDrawer');
-  const isHidden = drawer.classList.contains('hide');
-  if (isHidden) {
+  if (drawer.classList.contains('hide')) {
     drawer.classList.remove('hide');
     btn.classList.add('lit');
-    btn.textContent = '✨ MODALIDADES ACTIVAS';
+    btn.textContent = '✨ ELIGIENDO MODO';
   } else {
     drawer.classList.add('hide');
     btn.classList.remove('lit');
-    btn.textContent = '🎮 MENÚ DE MODALIDADES';
+    btn.textContent = '🎮 MODALIDADES';
   }
 }
 
 document.getElementById('bPrev').onclick = function() { saveData.ship = (saveData.ship + 4) % 5; writeSave(); };
 document.getElementById('bNext').onclick = function() { saveData.ship = (saveData.ship + 1) % 5; writeSave(); };
 
-// Bienvenida corregida (dice una sola vez la palabra Bienvenido)
+// Descargar aplicación al celular (PWA / Archivo listo para instalar o abrir offline)
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; });
+
+function downloadApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+    return;
+  }
+  try {
+    const htmlCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlCode], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Galaxia_Nico_4_Pro.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+  } catch (e) {}
+}
+
+// Voz automática sin bocina: "Bienvenido pilotos a la guerra explosiva"
 let voiceDone = false;
-function speakWelcome(force) {
-  if (!force && voiceDone) return;
-  if (!('speechSynthesis' in window)) return;
+function speakWelcome() {
+  if (voiceDone || !('speechSynthesis' in window)) return;
   voiceDone = true;
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance('Bienvenido piloto a la guerra explosiva de Marte');
+    const u = new SpeechSynthesisUtterance('Bienvenido pilotos a la guerra explosiva');
     u.lang = 'es-ES';
     u.rate = 0.98;
     u.pitch = 1.05;
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
-window.addEventListener('touchstart', function() { speakWelcome(false); }, { passive: true });
-window.addEventListener('click', function() { speakWelcome(false); });
+window.addEventListener('touchstart', speakWelcome, { passive: true });
+window.addEventListener('click', speakWelcome);
 
 // Canción en piano suave
 let actx = null, pianoOn = true, step = 0;
@@ -351,7 +365,7 @@ function draw3DPickup(pk, now) {
 }
 function drawShip(s, now) {
   ctx.save(); ctx.translate(s.x, s.y);
-  const sc = 1.62;
+  const sc = 1.65;
   const hpRatio = Math.max(0, s.hp / s.maxHp);
 
   ctx.save(); ctx.translate(14, 18); ctx.rotate(s.angle); ctx.scale(sc, sc);
@@ -361,14 +375,15 @@ function drawShip(s, now) {
 
   if (s.shield > 0) {
     ctx.strokeStyle = 'rgba(0, 243, 255, 0.42)'; ctx.lineWidth = 2.8;
-    ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 55, 0, Math.PI * 2); ctx.stroke();
   }
 
   ctx.save();
   ctx.rotate(s.angle);
   ctx.scale(sc, sc * (1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4)));
 
-  const thrustLen = 32 + Math.sin(now * 0.04) * 10;
+  // Mofles metálicos definidos + fuego vivo
+  const thrustLen = 33 + Math.sin(now * 0.04) * 10;
   let mofles = new Array(0);
   if (s.shipIdx === 0) mofles = new Array(-9, 9);
   else if (s.shipIdx === 1) mofles = new Array(-12, 12);
@@ -376,13 +391,13 @@ function drawShip(s, now) {
 
   for (let i = 0; i < mofles.length; i++) {
     const my = mofles.at(i);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(-25, my - 4, 8, 8);
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(-25, my - 4, 8, 8);
-    const fg = ctx.createLinearGradient(-24, my, -24 - thrustLen, my);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(-26, my - 4.5, 9, 9);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.strokeRect(-26, my - 4.5, 9, 9);
+    const fg = ctx.createLinearGradient(-25, my, -25 - thrustLen, my);
     fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.35, '#ffcc00');
     fg.addColorStop(0.75, '#ff4500'); fg.addColorStop(1, 'transparent');
     ctx.fillStyle = fg; ctx.beginPath();
-    ctx.moveTo(-24, my - 4.5); ctx.lineTo(-24 - thrustLen, my); ctx.lineTo(-24, my + 4.5);
+    ctx.moveTo(-25, my - 4.5); ctx.lineTo(-25 - thrustLen, my); ctx.lineTo(-25, my + 4.5);
     ctx.closePath(); ctx.fill();
   }
 
@@ -396,75 +411,88 @@ function drawShip(s, now) {
     mg.addColorStop(0.5, '#ffffff'); mg.addColorStop(0.78, spec.m3); mg.addColorStop(1, spec.m2);
   }
 
-  ctx.fillStyle = mg; ctx.strokeStyle = hit ? '#ffffff' : spec.acc; ctx.lineWidth = 2.2;
+  ctx.strokeStyle = hit ? '#ffffff' : spec.acc; ctx.lineWidth = 2;
 
   if (s.shipIdx === 0) {
-    ctx.fillStyle = '#64748b'; ctx.fillRect(10, -14, 14, 2.5); ctx.fillRect(10, 11.5, 14, 2.5);
+    // 1. Halcón Cromo HD: Alas inferiores + cañones + fuselaje central definido
+    ctx.fillStyle = '#334155'; ctx.fillRect(8, -16, 16, 3); ctx.fillRect(8, 13, 16, 3);
+    ctx.fillStyle = '#00f3ff'; ctx.fillRect(22, -16.5, 4, 4); ctx.fillRect(22, 12.5, 4, 4);
+    ctx.fillStyle = spec.m3;
+    ctx.beginPath(); ctx.moveTo(4, -7); ctx.lineTo(-18, -26); ctx.lineTo(-14, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4, 7); ctx.lineTo(-18, 26); ctx.lineTo(-14, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(32, 0); ctx.lineTo(6, -9); ctx.lineTo(-18, -25); ctx.lineTo(-14, -8);
-    ctx.lineTo(-22, 0); ctx.lineTo(-14, 8); ctx.lineTo(-18, 25); ctx.lineTo(6, 9); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(33, 0); ctx.lineTo(8, -9); ctx.lineTo(-22, -7); ctx.lineTo(-18, 0); ctx.lineTo(-22, 7); ctx.lineTo(8, 9); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-14, 0); ctx.moveTo(0, -8); ctx.lineTo(-14, -18); ctx.moveTo(0, 8); ctx.lineTo(-14, 18); ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-6, -3, 2, 2); ctx.fillRect(-6, 1, 2, 2); ctx.fillRect(2, -3, 2, 2); ctx.fillRect(2, 1, 2, 2);
   } else if (s.shipIdx === 1) {
-    ctx.fillStyle = '#78350f'; ctx.fillRect(-8, -12, 14, 24);
+    // 2. Titán Espejo HD: Puente central + 2 cascos laterales blindados + cañones dobles
+    ctx.fillStyle = '#451a03'; ctx.fillRect(-10, -13, 16, 26);
+    ctx.fillStyle = '#fbbf24'; ctx.fillRect(24, -13, 6, 3); ctx.fillRect(24, 10, 6, 3);
     ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(28, -12); ctx.lineTo(-22, -21); ctx.lineTo(-17, -7); ctx.lineTo(18, 0);
-    ctx.lineTo(-17, 7); ctx.lineTo(-22, 21); ctx.lineTo(28, 12); ctx.lineTo(14, 0); ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.2;
-    ctx.strokeRect(-10, -16, 22, 5); ctx.strokeRect(-10, 11, 22, 5);
+    ctx.beginPath(); ctx.moveTo(27, -15); ctx.lineTo(-22, -21); ctx.lineTo(-18, -8); ctx.lineTo(20, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(27, 15); ctx.lineTo(-22, 21); ctx.lineTo(-18, 8); ctx.lineTo(20, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(19, 0); ctx.lineTo(-12, -8); ctx.lineTo(-12, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (s.shipIdx === 2) {
+    // 3. Ovni Platino HD: Disco base + anillo giratorio segmentado + cúpula superior
+    ctx.fillStyle = mg;
     ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.save(); ctx.rotate(now * 0.004);
-    ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 2; ctx.setLineDash(new Array(6, 6));
+    ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 2.4; ctx.setLineDash(new Array(7, 5));
     ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = spec.m3;
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   } else if (s.shipIdx === 3) {
-    ctx.fillStyle = '#fb7185'; ctx.fillRect(4, -26, 12, 3); ctx.fillRect(4, 23, 12, 3);
+    // 4. Cobra Inversa HD: Alas adelantadas en 2 piezas + cañones de punta + nariz afilada
+    ctx.fillStyle = '#be123c'; ctx.fillRect(6, -27, 13, 3.5); ctx.fillRect(6, 23.5, 13, 3.5);
+    ctx.fillStyle = spec.m3;
+    ctx.beginPath(); ctx.moveTo(10, -26); ctx.lineTo(-10, -10); ctx.lineTo(-22, -14); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(10, 26); ctx.lineTo(-10, 10); ctx.lineTo(-22, 14); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(8, -26); ctx.lineTo(-6, -15); ctx.lineTo(-22, -14);
-    ctx.lineTo(-15, 0); ctx.lineTo(-22, 14); ctx.lineTo(-6, 15); ctx.lineTo(8, 26); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(31, 0); ctx.lineTo(6, -8); ctx.lineTo(-18, -6); ctx.lineTo(-14, 0); ctx.lineTo(-18, 6); ctx.lineTo(6, 8); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#ffe4e6'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, 0); ctx.stroke();
   } else {
-    ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(6, -10); ctx.lineTo(-8, -28); ctx.lineTo(-16, -14);
-    ctx.lineTo(-24, -18); ctx.lineTo(-16, 0); ctx.lineTo(-24, 18); ctx.lineTo(-16, 14);
-    ctx.lineTo(-8, 28); ctx.lineTo(6, 10); ctx.closePath();
+    // 5. Fénix Titanio HD: 4 alas independientes + fuselaje central cromado
+    ctx.fillStyle = spec.m3;
+    ctx.beginPath(); ctx.moveTo(8, -8); ctx.lineTo(-8, -28); ctx.lineTo(-16, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(8, 8); ctx.lineTo(-8, 28); ctx.lineTo(-16, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(-25, -19); ctx.lineTo(-16, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-25, 19); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = mg;
+    ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(8, -8); ctx.lineTo(-18, -6); ctx.lineTo(-14, 0); ctx.lineTo(-18, 6); ctx.lineTo(8, 8); ctx.closePath();
     ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#ff6600'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(-12, -20); ctx.moveTo(20, 0); ctx.lineTo(-12, 20); ctx.stroke();
   }
 
   if (hit) { ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.fill(); }
 
   if (hpRatio < 0.75) {
     ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.8; ctx.beginPath();
-    ctx.moveTo(6, -10); ctx.lineTo(-2, -3); ctx.lineTo(-10, -8);
-    if (hpRatio < 0.5) { ctx.moveTo(10, 8); ctx.lineTo(0, 3); ctx.lineTo(-12, 11); }
+    ctx.moveTo(6, -8); ctx.lineTo(-2, -2); ctx.lineTo(-10, -7);
+    if (hpRatio < 0.5) { ctx.moveTo(10, 7); ctx.lineTo(0, 2); ctx.lineTo(-12, 9); }
     ctx.stroke();
   }
 
-  const glass = ctx.createLinearGradient(0, -6, 14, 6);
-  glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.4, hit ? '#ffffff' : '#0284c7'); glass.addColorStop(1, '#082f49');
-  ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(s.shipIdx === 2 ? 0 : 7, 0, s.shipIdx === 2 ? 8 : 10, s.shipIdx === 2 ? 8 : 5, 0, 0, Math.PI * 2); ctx.fill();
+  // Cabina de cristal 3D con marco y doble reflejo
+  const cx = s.shipIdx === 2 ? 0 : 8;
+  const rx = s.shipIdx === 2 ? 8 : 10, ry = s.shipIdx === 2 ? 8 : 4.8;
+  const glass = ctx.createLinearGradient(cx - rx, -ry, cx + rx, ry);
+  glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.45, hit ? '#ffffff' : '#0284c7'); glass.addColorStop(1, '#082f49');
+  ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(cx, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.beginPath(); ctx.ellipse(cx + 2, -1.5, rx * 0.45, ry * 0.3, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(-28, -54, 56, 5);
+  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(-28, -55, 56, 5);
   ctx.fillStyle = s.team === 1 ? '#00ff66' : '#ff2a55';
-  ctx.fillRect(-28, -54, 56 * hpRatio, 5);
+  ctx.fillRect(-28, -55, 56 * hpRatio, 5);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(s.name, 0, -59);
+  ctx.fillText(s.name, 0, -60);
   ctx.restore();
 }
 
 function drawMinimap() {
-  const r = 34;
-  const cx = window.innerWidth - r - 8;
-  const cy = r + 8;
+  const r = 34, cx = window.innerWidth - r - 8, cy = r + 8;
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(8, 12, 24, 0.52)'; ctx.fill();
@@ -527,7 +555,7 @@ function spawnPilot(idx, human, team, shipIdx) {
 }
 
 function startGame(mode) {
-  speakWelcome(false);
+  speakWelcome();
   modeNow = mode; timerSec = 900; flagS1 = 0; flagS2 = 0;
   pilots = new Array(); shots = new Array(); pickups = new Array(); sparks = new Array(); burning = new Array(); flags = new Array();
 
@@ -579,7 +607,7 @@ function firePilot(s, now) {
   const cd = s.wep === 'MISILES' ? 360 : s.wep === 'ELECTRICIDAD' ? 140 : s.wep === 'FUEGO' ? 105 : 240;
   if (now - s.lastShot < cd) return;
   s.lastShot = now;
-  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 42, ny = s.y + Math.sin(s.angle) * 42;
+  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
   if (s.wep === 'MISILES') {
     shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 700, vy: Math.sin(s.angle - 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
     shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 700, vy: Math.sin(s.angle + 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
@@ -670,16 +698,16 @@ function loop(now) {
     if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
     s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt); s.x += s.vx * dt; s.y += s.vy * dt;
     const d0 = Math.hypot(s.x, s.y);
-    if (d0 > ZONE - 52) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 52); s.y = ny * (ZONE - 52); s.vx -= nx * 110; s.vy -= ny * 110; }
+    if (d0 > ZONE - 55) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 55); s.y = ny * (ZONE - 55); s.vx -= nx * 110; s.vy -= ny * 110; }
     s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 45 : 6) * dt);
 
     if (s.hp < s.maxHp * 0.55 && Math.random() < 0.35) {
-      sparks.push({ x: s.x + (Math.random() - 0.5) * 26, y: s.y + (Math.random() - 0.5) * 26, vx: (Math.random() - 0.5) * 25, vy: -30 - Math.random() * 35, life: 0.4, c: s.hp < s.maxHp * 0.3 ? '#ff5500' : '#94a3b8' });
+      sparks.push({ x: s.x + (Math.random() - 0.5) * 28, y: s.y + (Math.random() - 0.5) * 28, vx: (Math.random() - 0.5) * 25, vy: -30 - Math.random() * 35, life: 0.4, c: s.hp < s.maxHp * 0.3 ? '#ff5500' : '#94a3b8' });
     }
 
     for (let j = 0; j < pickups.length; j++) {
       const pk = pickups.at(j);
-      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 52) {
+      if (Math.hypot(s.x - pk.x, s.y - pk.y) < 54) {
         if (pk.kind === 'WEP') { s.wep = pk.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 280);
         emitSparks(pk.x, pk.y, pk.c, 10);
         const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 700);
@@ -691,8 +719,8 @@ function loop(now) {
       for (let j = 0; j < flags.length; j++) {
         const f = flags.at(j);
         if (f.car === s.id) { f.x = s.x; f.y = s.y; }
-        else if (!f.car && f.team !== s.team && Math.hypot(s.x - f.x, s.y - f.y) < 50) { f.car = s.id; s.hasFlag = true; }
-        else if (!f.car && f.team === s.team && Math.hypot(s.x - f.x, s.y - f.y) < 50) { f.x = f.bx; f.y = f.by; }
+        else if (!f.car && f.team !== s.team && Math.hypot(s.x - f.x, s.y - f.y) < 52) { f.car = s.id; s.hasFlag = true; }
+        else if (!f.car && f.team === s.team && Math.hypot(s.x - f.x, s.y - f.y) < 52) { f.x = f.bx; f.y = f.by; }
       }
       if (s.hasFlag && Math.hypot(s.x - (s.team === 1 ? -1700 : 1700), s.y) < 70) {
         if (s.team === 1) flagS1++; else flagS2++;
@@ -707,8 +735,8 @@ function loop(now) {
     for (let j = i + 1; j < pilots.length; j++) {
       const a = pilots.at(i), b = pilots.at(j); if (a.hp <= 0 || b.hp <= 0) continue;
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      if (d > 0 && d < 68) {
-        const nx = dx / d, ny = dy / d, ov = (68 - d) * 0.5;
+      if (d > 0 && d < 72) {
+        const nx = dx / d, ny = dy / d, ov = (72 - d) * 0.5;
         a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
         a.vx -= nx * 200; a.vy -= ny * 200; b.vx += nx * 200; b.vy += ny * 200;
         emitSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
@@ -721,7 +749,7 @@ function loop(now) {
     if (b.life <= 0) { shots.splice(i, 1); continue; }
     for (let j = 0; j < pilots.length; j++) {
       const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
-      if (Math.hypot(b.x - t.x, b.y - t.y) < 42) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
+      if (Math.hypot(b.x - t.x, b.y - t.y) < 44) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
     }
   }
 
@@ -739,7 +767,7 @@ function loop(now) {
 
   for (let i = burning.length - 1; i >= 0; i--) {
     const f = burning.at(i); f.t -= dt; if (f.t <= 0) { burning.splice(i, 1); continue; }
-    if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 36, y: f.y + (Math.random() - 0.5) * 36, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
+    if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 38, y: f.y + (Math.random() - 0.5) * 38, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
   }
   for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
   peers.forEach(function(ps) { if (now - ps.ts < 1500) drawShip(ps, now); });
