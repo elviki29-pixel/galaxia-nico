@@ -9,79 +9,111 @@
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
   body, html { width: 100%; height: 100%; overflow: hidden; background: #09030e; font-family: system-ui, sans-serif; color: #fff; }
   canvas { display: block; width: 100%; height: 100%; }
+
+  /* Botones con color vibrante y luz brillante al tocar */
   .gbtn {
-    background: linear-gradient(145deg, #162238, #0b111e); border: 2px solid #00f3ff; color: #fff;
-    padding: 13px 16px; border-radius: 14px; font-weight: 800; font-size: 13px; text-transform: uppercase;
-    box-shadow: 0 0 12px rgba(0,243,255,0.3); transition: all 0.14s ease;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border: 2px solid #38bdf8; color: #ffffff;
+    padding: 13px 16px; border-radius: 14px; font-weight: 900; font-size: 13px; text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.12s ease; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
   }
   .gbtn:active, .gbtn.lit {
-    background: #00f3ff; color: #000;
-    box-shadow: 0 0 30px #00f3ff, 0 0 65px #00f3ff, inset 0 0 14px #fff;
-    transform: scale(0.96);
+    background: linear-gradient(135deg, #38bdf8, #00f3ff); color: #04101c;
+    box-shadow: 0 0 28px #00f3ff, 0 0 60px #00f3ff, inset 0 0 14px #ffffff;
+    transform: scale(0.96); text-shadow: none;
   }
-  .gbtn.gold { border-color: #ffcc00; box-shadow: 0 0 14px rgba(255,204,0,0.35); }
-  .gbtn.gold:active, .gbtn.gold.lit { background: #ffcc00; color: #000; box-shadow: 0 0 35px #ffcc00, 0 0 70px #ffcc00; }
-  .gbtn.red { border-color: #ff2a5f; box-shadow: 0 0 12px rgba(255,42,95,0.35); }
-  .gbtn.red:active { background: #ff2a5f; color: #fff; box-shadow: 0 0 35px #ff2a5f; }
-  .gbtn.green { border-color: #00ff66; box-shadow: 0 0 14px rgba(0,255,102,0.35); }
-  .gbtn.green:active { background: #00ff66; color: #000; box-shadow: 0 0 35px #00ff66, 0 0 65px #00ff66; }
+  .gbtn.gold {
+    background: linear-gradient(135deg, #d97706, #b45309); border-color: #fde047;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .gbtn.gold:active, .gbtn.gold.lit {
+    background: linear-gradient(135deg, #fde047, #facc15); color: #1c1000;
+    box-shadow: 0 0 30px #fde047, 0 0 65px #facc15, inset 0 0 14px #ffffff;
+  }
+  .gbtn.green {
+    background: linear-gradient(135deg, #059669, #047857); border-color: #34d399;
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .gbtn.green:active {
+    background: linear-gradient(135deg, #34d399, #00ff66); color: #021c10;
+    box-shadow: 0 0 30px #00ff66, 0 0 65px #00ff66, inset 0 0 14px #ffffff;
+  }
+  .gbtn.red {
+    background: linear-gradient(135deg, #e11d48, #9f1239); border-color: #fb7185;
+    box-shadow: 0 4px 15px rgba(225, 29, 72, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .gbtn.red:active {
+    background: linear-gradient(135deg, #fb7185, #ff2a5f); color: #ffffff;
+    box-shadow: 0 0 30px #ff2a5f, 0 0 65px #ff2a5f, inset 0 0 14px #ffffff;
+  }
+  .gbtn.purple {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #c084fc;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .gbtn.purple:active {
+    background: linear-gradient(135deg, #c084fc, #a855f7); color: #16042e;
+    box-shadow: 0 0 30px #c084fc, 0 0 65px #a855f7, inset 0 0 14px #ffffff;
+  }
+
   .scr {
     position: absolute; inset: 0; background: radial-gradient(circle at top, #1f0c2e, #09030e 85%);
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; z-index: 20;
   }
   .hide { display: none !important; }
   h1 { font-size: 28px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 12px; letter-spacing: 1px; }
-  .pill { display: flex; gap: 14px; background: rgba(255,255,255,0.08); padding: 7px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
-  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.07); border: 1px solid #00f3ff55; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; width: 100%; max-width: 370px; }
+  .pill { display: flex; gap: 14px; background: rgba(255,255,255,0.1); padding: 7px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.18); }
+  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1.5px solid #38bdf866; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; width: 100%; max-width: 370px; }
   .main-act { width: 100%; max-width: 370px; padding: 15px; font-size: 15px; letter-spacing: 1px; margin-bottom: 10px; }
   #modesDrawer { width: 100%; max-width: 370px; margin-bottom: 10px; }
   .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
   .rrow { display: flex; gap: 8px; width: 100%; }
-  .rrow input { flex: 1; background: #0d0618; border: 2px solid #ffcc00; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
+  .rrow input { flex: 1; background: #0d0618; border: 2px solid #fde047; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
   .bottom-row { display: flex; gap: 8px; width: 100%; max-width: 370px; margin-top: 2px; }
-  .bottom-row .gbtn { flex: 1; font-size: 11px; padding: 10px 8px; }
+  .bottom-row .gbtn { flex: 1; font-size: 11px; padding: 11px 8px; }
+
   #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
-  .corner-tl { position: absolute; top: 8px; left: 8px; background: rgba(10,14,28,0.82); border: 1.5px solid #00f3ff77; border-radius: 12px; padding: 7px 10px; font-size: 11px; min-width: 145px; }
-  .mtr { width: 130px; height: 9px; background: #1d2230; border-radius: 5px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.15); }
+  .corner-tl { position: absolute; top: 8px; left: 8px; background: rgba(10,14,28,0.85); border: 1.5px solid #38bdf888; border-radius: 12px; padding: 8px 11px; font-size: 11px; min-width: 150px; }
+  .mtr { width: 132px; height: 10px; background: #1d2230; border-radius: 5px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.2); }
   #hpFill { height: 100%; background: linear-gradient(90deg, #ff2a5f, #00ff66); width: 100%; transition: width 0.1s; }
-  #shFill { height: 100%; background: #00f3ff; width: 100%; transition: width 0.1s; }
+  #shFill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); width: 100%; transition: width 0.1s; }
   .corner-tc { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(10,14,28,0.75); border: 1px solid #ffffff22; border-radius: 10px; padding: 5px 10px; text-align: center; font-size: 11px; }
-  #pHud { position: absolute; top: 88px; right: 10px; pointer-events: auto; padding: 4px 8px; font-size: 10px; border-radius: 8px; opacity: 0.85; }
+  #pHud { position: absolute; top: 88px; right: 10px; pointer-events: auto; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
   #joyPad { position: absolute; bottom: 24px; left: 24px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid #00f3ff77; pointer-events: auto; }
   #joyKnob { position: absolute; top: 34px; left: 34px; width: 46px; height: 46px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 15px #00f3ff; pointer-events: none; }
-  #fireBtn { position: absolute; bottom: 30px; right: 26px; width: 86px; height: 86px; border-radius: 50%; background: #cc0044; border: 3px solid #ffb3cc; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px #ff0055; pointer-events: auto; }
-  #fireBtn:active { transform: scale(0.92); background: #ff0055; }
+  #fireBtn { position: absolute; bottom: 30px; right: 26px; width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(145deg, #ff2a5f, #9f1239); border: 3px solid #ffb3cc; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px #ff0055; pointer-events: auto; }
+  #fireBtn:active { transform: scale(0.92); background: #ff0055; box-shadow: 0 0 45px #ff2a5f; }
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
   <div class="corner-tl">
-    <div id="pLbl" style="font-weight:900;color:#00f3ff;">Piloto</div>
+    <div id="pLbl" style="font-weight:900;color:#38bdf8;">Piloto</div>
     <div class="mtr"><div id="hpFill"></div></div>
-    <div style="font-size:10px;color:#a7f3d0;margin-top:1px;">VIDA: <b id="hpNum">1000</b></div>
+    <div style="font-size:10px;color:#a7f3d0;margin-top:2px;">VIDA: <b id="hpNum">1000</b></div>
     <div class="mtr"><div id="shFill"></div></div>
-    <div id="wLbl" style="color:#ffcc00;font-weight:bold;margin-top:4px;">LÁSER METAL</div>
+    <div id="wLbl" style="color:#fde047;font-weight:bold;margin-top:4px;">LÁSER METAL</div>
   </div>
   <div class="corner-tc">
-    <div id="cLbl" style="font-size:14px;font-weight:900;color:#00f3ff;">15:00</div>
+    <div id="cLbl" style="font-size:14px;font-weight:900;color:#38bdf8;">15:00</div>
     <div id="aLbl">Vivos: 20</div>
-    <div id="fLbl" style="color:#ffcc00;font-weight:bold;"></div>
+    <div id="fLbl" style="color:#fde047;font-weight:bold;"></div>
   </div>
-  <button id="pHud" class="gbtn">🎹 ON</button>
+  <button id="pHud" class="gbtn purple">🎹 ON</button>
   <div id="joyPad"><div id="joyKnob"></div></div>
   <div id="fireBtn">FUEGO</div>
 </div>
 <div id="menuScr" class="scr">
   <h1>GALAXIA NICO 4.0 PRO</h1>
   <div class="pill">
-    <span>Nivel <b id="uLvl" style="color:#00f3ff;">1</b></span>
-    <span>💎 <b id="uGem" style="color:#ffcc00;">0</b></span>
-    <span><b id="uEvo" style="color:#ff2a5f;">MK-1</b></span>
+    <span>Nivel <b id="uLvl" style="color:#38bdf8;">1</b></span>
+    <span>💎 <b id="uGem" style="color:#fde047;">0</b></span>
+    <span><b id="uEvo" style="color:#fb7185;">MK-1</b></span>
   </div>
   <div class="scard">
     <button class="gbtn" id="bPrev">◀</button>
-    <div id="sName" style="font-weight:900;font-size:15px;color:#00f3ff;text-align:center;">1. Halcón Cromo HD</div>
+    <div id="sName" style="font-weight:900;font-size:15px;color:#38bdf8;text-align:center;">1. Halcón Cromo 3D</div>
     <button class="gbtn" id="bNext">▶</button>
   </div>
   <button class="gbtn green main-act" onclick="startGame('CONTRATOS')">⚡ PARTIDA RÁPIDA</button>
@@ -92,7 +124,7 @@
       <button class="gbtn green" onclick="startGame('ESCUADRA3')">🤝 Escuadra de 3</button>
       <button class="gbtn" onclick="startGame('1V1')">⚔️ 1 vs 1</button>
       <button class="gbtn red" onclick="startGame('10V10')">🔥 10 vs 10</button>
-      <button class="gbtn gold" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
+      <button class="gbtn purple" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
     </div>
     <div class="rrow">
       <input id="codeIn" placeholder="CÓDIGO: MARTE-XXX" maxlength="10">
@@ -100,7 +132,7 @@
     </div>
   </div>
   <div class="bottom-row">
-    <button class="gbtn" onclick="downloadApp()">📲 DESCARGAR APP</button>
+    <button class="gbtn purple" onclick="downloadApp()">📲 DESCARGAR APP</button>
     <button class="gbtn" id="pMenu">🎹 PIANO: ON</button>
   </div>
 </div>
@@ -114,11 +146,11 @@ const SAVE_KEY = 'gn_save3';
 let saveData = { level: 1, xp: 0, gems: 50, ship: 0 };
 
 const SHIPS_CFG = new Array(
-  { id: 0, name: '1. Halcón Cromo HD', m1: '#ffffff', m2: '#94a3b8', m3: '#1e293b', acc: '#00f3ff' },
-  { id: 1, name: '2. Titán Espejo HD', m1: '#fef08a', m2: '#eab308', m3: '#713f12', acc: '#ff2a5f' },
-  { id: 2, name: '3. Ovni Platino HD', m1: '#e0f2fe', m2: '#38bdf8', m3: '#0c4a6e', acc: '#00ff66' },
-  { id: 3, name: '4. Cobra Inversa HD', m1: '#ffe4e6', m2: '#fb7185', m3: '#881337', acc: '#ffcc00' },
-  { id: 4, name: '5. Fénix Titanio HD', m1: '#f3e8ff', m2: '#c084fc', m3: '#3b0764', acc: '#ff6600' }
+  { id: 0, name: '1. Halcón Cromo 3D', m1: '#ffffff', m2: '#cbd5e1', m3: '#475569', m4: '#1e293b', acc: '#38bdf8' },
+  { id: 1, name: '2. Titán Espejo 3D', m1: '#fef9c3', m2: '#facc15', m3: '#a16207', m4: '#422006', acc: '#fb7185' },
+  { id: 2, name: '3. Ovni Platino 3D', m1: '#e0f2fe', m2: '#7dd3fc', m3: '#0369a1', m4: '#082f49', acc: '#34d399' },
+  { id: 3, name: '4. Cobra Inversa 3D', m1: '#ffe4e6', m2: '#fb7185', m3: '#be123c', m4: '#4c0519', acc: '#fde047' },
+  { id: 4, name: '5. Fénix Titanio 3D', m1: '#f3e8ff', m2: '#d8b4fe', m3: '#7e22ce', m4: '#2e1065', acc: '#fb923c' }
 );
 
 function getEvo() { return Math.floor((saveData.level - 1) / 2) + 1; }
@@ -177,19 +209,10 @@ function toggleModesMenu() {
 document.getElementById('bPrev').onclick = function() { saveData.ship = (saveData.ship + 4) % 5; writeSave(); };
 document.getElementById('bNext').onclick = function() { saveData.ship = (saveData.ship + 1) % 5; writeSave(); };
 
-// Descargar aplicación al celular (PWA / Archivo listo para instalar o abrir offline)
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredPrompt = e; });
-
 function downloadApp() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt = null;
-    return;
-  }
   try {
     const htmlCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const blob = new Blob([htmlCode], { type: 'text/html;charset=utf-8' });
+    const blob = new Blob(new Array(htmlCode), { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -201,7 +224,6 @@ function downloadApp() {
   } catch (e) {}
 }
 
-// Voz automática sin bocina: "Bienvenido pilotos a la guerra explosiva"
 let voiceDone = false;
 function speakWelcome() {
   if (voiceDone || !('speechSynthesis' in window)) return;
@@ -218,7 +240,6 @@ function speakWelcome() {
 window.addEventListener('touchstart', speakWelcome, { passive: true });
 window.addEventListener('click', speakWelcome);
 
-// Canción en piano suave
 let actx = null, pianoOn = true, step = 0;
 const SOFT_PIANO = new Array(
   261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
@@ -373,16 +394,11 @@ function drawShip(s, now) {
   ctx.beginPath(); ctx.ellipse(0, 0, 28, 20, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  if (s.shield > 0) {
-    ctx.strokeStyle = 'rgba(0, 243, 255, 0.42)'; ctx.lineWidth = 2.8;
-    ctx.beginPath(); ctx.arc(0, 0, 55, 0, Math.PI * 2); ctx.stroke();
-  }
-
   ctx.save();
   ctx.rotate(s.angle);
   ctx.scale(sc, sc * (1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4)));
 
-  // Mofles metálicos definidos + fuego vivo
+  // Mofles metálicos con volumen 3D y fuego vivo
   const thrustLen = 33 + Math.sin(now * 0.04) * 10;
   let mofles = new Array(0);
   if (s.shipIdx === 0) mofles = new Array(-9, 9);
@@ -391,8 +407,9 @@ function drawShip(s, now) {
 
   for (let i = 0; i < mofles.length; i++) {
     const my = mofles.at(i);
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(-26, my - 4.5, 9, 9);
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.strokeRect(-26, my - 4.5, 9, 9);
+    const mGrad = ctx.createLinearGradient(0, my - 5, 0, my + 5);
+    mGrad.addColorStop(0, '#94a3b8'); mGrad.addColorStop(0.5, '#1e293b'); mGrad.addColorStop(1, '#020617');
+    ctx.fillStyle = mGrad; ctx.fillRect(-26, my - 4.5, 10, 9);
     const fg = ctx.createLinearGradient(-25, my, -25 - thrustLen, my);
     fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.35, '#ffcc00');
     fg.addColorStop(0.75, '#ff4500'); fg.addColorStop(1, 'transparent');
@@ -403,91 +420,92 @@ function drawShip(s, now) {
 
   const spec = SHIPS_CFG.at(s.shipIdx % 5);
   const hit = (now - (s.hitTs || 0)) < 110;
-  const mg = ctx.createLinearGradient(0, -26, 0, 26);
-  if (hit) {
-    mg.addColorStop(0, '#ffffff'); mg.addColorStop(1, '#ffffff');
-  } else {
-    mg.addColorStop(0, spec.m1); mg.addColorStop(0.32, spec.m2);
-    mg.addColorStop(0.5, '#ffffff'); mg.addColorStop(0.78, spec.m3); mg.addColorStop(1, spec.m2);
-  }
 
-  ctx.strokeStyle = hit ? '#ffffff' : spec.acc; ctx.lineWidth = 2;
+  // Relleno 3D multicapa (cuerpo principal, alas profundas y blindaje superior)
+  const bodyG = ctx.createLinearGradient(0, -24, 0, 24);
+  const wingG = ctx.createLinearGradient(-20, -28, 12, 28);
+  const topG = ctx.createLinearGradient(-15, -10, 25, 10);
+
+  if (hit) {
+    bodyG.addColorStop(0, '#ffffff'); bodyG.addColorStop(1, '#ffffff');
+    wingG.addColorStop(0, '#ffffff'); wingG.addColorStop(1, '#ffffff');
+    topG.addColorStop(0, '#ffffff'); topG.addColorStop(1, '#ffffff');
+  } else {
+    bodyG.addColorStop(0, spec.m1); bodyG.addColorStop(0.35, spec.m2);
+    bodyG.addColorStop(0.5, '#ffffff'); bodyG.addColorStop(0.8, spec.m3); bodyG.addColorStop(1, spec.m4);
+
+    wingG.addColorStop(0, spec.m2); wingG.addColorStop(0.5, spec.m3); wingG.addColorStop(1, spec.m4);
+    topG.addColorStop(0, spec.m1); topG.addColorStop(0.55, spec.m2); topG.addColorStop(1, spec.m3);
+  }
 
   if (s.shipIdx === 0) {
-    // 1. Halcón Cromo HD: Alas inferiores + cañones + fuselaje central definido
-    ctx.fillStyle = '#334155'; ctx.fillRect(8, -16, 16, 3); ctx.fillRect(8, 13, 16, 3);
-    ctx.fillStyle = '#00f3ff'; ctx.fillRect(22, -16.5, 4, 4); ctx.fillRect(22, 12.5, 4, 4);
-    ctx.fillStyle = spec.m3;
-    ctx.beginPath(); ctx.moveTo(4, -7); ctx.lineTo(-18, -26); ctx.lineTo(-14, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(4, 7); ctx.lineTo(-18, 26); ctx.lineTo(-14, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(33, 0); ctx.lineTo(8, -9); ctx.lineTo(-22, -7); ctx.lineTo(-18, 0); ctx.lineTo(-22, 7); ctx.lineTo(8, 9); ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-6, -3, 2, 2); ctx.fillRect(-6, 1, 2, 2); ctx.fillRect(2, -3, 2, 2); ctx.fillRect(2, 1, 2, 2);
+    // 1. Halcón Cromo 3D con volumen sólido
+    ctx.fillStyle = '#475569'; ctx.fillRect(8, -17, 17, 4); ctx.fillRect(8, 13, 17, 4);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(23, -17.5, 4, 5); ctx.fillRect(23, 12.5, 4, 5);
+    ctx.fillStyle = wingG;
+    ctx.beginPath(); ctx.moveTo(6, -7); ctx.lineTo(-19, -27); ctx.lineTo(-14, -7); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(6, 7); ctx.lineTo(-19, 27); ctx.lineTo(-14, 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = bodyG;
+    ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(10, -11); ctx.lineTo(-22, -9); ctx.lineTo(-18, 0); ctx.lineTo(-22, 9); ctx.lineTo(10, 11); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = topG;
+    ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(4, -6); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.lineTo(4, 6); ctx.closePath(); ctx.fill();
   } else if (s.shipIdx === 1) {
-    // 2. Titán Espejo HD: Puente central + 2 cascos laterales blindados + cañones dobles
-    ctx.fillStyle = '#451a03'; ctx.fillRect(-10, -13, 16, 26);
-    ctx.fillStyle = '#fbbf24'; ctx.fillRect(24, -13, 6, 3); ctx.fillRect(24, 10, 6, 3);
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(27, -15); ctx.lineTo(-22, -21); ctx.lineTo(-18, -8); ctx.lineTo(20, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(27, 15); ctx.lineTo(-22, 21); ctx.lineTo(-18, 8); ctx.lineTo(20, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(19, 0); ctx.lineTo(-12, -8); ctx.lineTo(-12, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 2. Titán Espejo 3D con blindaje grueso relleno
+    ctx.fillStyle = wingG; ctx.fillRect(-12, -15, 18, 30);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(25, -14, 6, 4); ctx.fillRect(25, 10, 6, 4);
+    ctx.fillStyle = bodyG;
+    ctx.beginPath(); ctx.moveTo(28, -16); ctx.lineTo(-22, -22); ctx.lineTo(-18, -7); ctx.lineTo(22, -7); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(28, 16); ctx.lineTo(-22, 22); ctx.lineTo(-18, 7); ctx.lineTo(22, 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = topG;
+    ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-12, -11); ctx.lineTo(-15, 0); ctx.lineTo(-12, 11); ctx.closePath(); ctx.fill();
   } else if (s.shipIdx === 2) {
-    // 3. Ovni Platino HD: Disco base + anillo giratorio segmentado + cúpula superior
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.save(); ctx.rotate(now * 0.004);
-    ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 2.4; ctx.setLineDash(new Array(7, 5));
-    ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = spec.m3;
-    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    // 3. Ovni Platino 3D esférico con cúpula sólida
+    const discG = ctx.createRadialGradient(-6, -6, 3, 0, 0, 26);
+    discG.addColorStop(0, hit ? '#ffffff' : spec.m1); discG.addColorStop(0.55, hit ? '#ffffff' : spec.m2); discG.addColorStop(1, hit ? '#ffffff' : spec.m4);
+    ctx.fillStyle = discG; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = wingG; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = topG; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
   } else if (s.shipIdx === 3) {
-    // 4. Cobra Inversa HD: Alas adelantadas en 2 piezas + cañones de punta + nariz afilada
-    ctx.fillStyle = '#be123c'; ctx.fillRect(6, -27, 13, 3.5); ctx.fillRect(6, 23.5, 13, 3.5);
-    ctx.fillStyle = spec.m3;
-    ctx.beginPath(); ctx.moveTo(10, -26); ctx.lineTo(-10, -10); ctx.lineTo(-22, -14); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(10, 26); ctx.lineTo(-10, 10); ctx.lineTo(-22, 14); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(31, 0); ctx.lineTo(6, -8); ctx.lineTo(-18, -6); ctx.lineTo(-14, 0); ctx.lineTo(-18, 6); ctx.lineTo(6, 8); ctx.closePath();
-    ctx.fill(); ctx.stroke();
+    // 4. Cobra Inversa 3D con alas adelantadas rellenas
+    ctx.fillStyle = '#fb7185'; ctx.fillRect(7, -27, 13, 4); ctx.fillRect(7, 23, 13, 4);
+    ctx.fillStyle = wingG;
+    ctx.beginPath(); ctx.moveTo(11, -27); ctx.lineTo(-11, -11); ctx.lineTo(-23, -15); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(11, 27); ctx.lineTo(-11, 11); ctx.lineTo(-23, 15); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = bodyG;
+    ctx.beginPath(); ctx.moveTo(32, 0); ctx.lineTo(8, -10); ctx.lineTo(-19, -8); ctx.lineTo(-15, 0); ctx.lineTo(-19, 8); ctx.lineTo(8, 10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = topG;
+    ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(2, -5); ctx.lineTo(-12, -4); ctx.lineTo(-12, 4); ctx.lineTo(2, 5); ctx.closePath(); ctx.fill();
   } else {
-    // 5. Fénix Titanio HD: 4 alas independientes + fuselaje central cromado
-    ctx.fillStyle = spec.m3;
-    ctx.beginPath(); ctx.moveTo(8, -8); ctx.lineTo(-8, -28); ctx.lineTo(-16, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(8, 8); ctx.lineTo(-8, 28); ctx.lineTo(-16, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(-25, -19); ctx.lineTo(-16, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-25, 19); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(8, -8); ctx.lineTo(-18, -6); ctx.lineTo(-14, 0); ctx.lineTo(-18, 6); ctx.lineTo(8, 8); ctx.closePath();
-    ctx.fill(); ctx.stroke();
+    // 5. Fénix Titanio 3D con 4 alas sólidas superpuestas
+    ctx.fillStyle = wingG;
+    ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(-25, -20); ctx.lineTo(-16, -3); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6, 10); ctx.lineTo(-25, 20); ctx.lineTo(-16, 3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = topG;
+    ctx.beginPath(); ctx.moveTo(9, -8); ctx.lineTo(-9, -29); ctx.lineTo(-17, -9); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(9, 8); ctx.lineTo(-9, 29); ctx.lineTo(-17, 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = bodyG;
+    ctx.beginPath(); ctx.moveTo(35, 0); ctx.lineTo(10, -10); ctx.lineTo(-19, -8); ctx.lineTo(-15, 0); ctx.lineTo(-19, 8); ctx.lineTo(10, 10); ctx.closePath(); ctx.fill();
   }
 
-  if (hit) { ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.fill(); }
-
   if (hpRatio < 0.75) {
-    ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.8; ctx.beginPath();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath();
     ctx.moveTo(6, -8); ctx.lineTo(-2, -2); ctx.lineTo(-10, -7);
     if (hpRatio < 0.5) { ctx.moveTo(10, 7); ctx.lineTo(0, 2); ctx.lineTo(-12, 9); }
     ctx.stroke();
   }
 
-  // Cabina de cristal 3D con marco y doble reflejo
+  // Cabina 3D esférica/ovalada con volumen
   const cx = s.shipIdx === 2 ? 0 : 8;
-  const rx = s.shipIdx === 2 ? 8 : 10, ry = s.shipIdx === 2 ? 8 : 4.8;
-  const glass = ctx.createLinearGradient(cx - rx, -ry, cx + rx, ry);
+  const rx = s.shipIdx === 2 ? 8 : 10, ry = s.shipIdx === 2 ? 8 : 5;
+  const glass = ctx.createRadialGradient(cx + 2, -2, 1, cx, 0, rx);
   glass.addColorStop(0, '#ffffff'); glass.addColorStop(0.45, hit ? '#ffffff' : '#0284c7'); glass.addColorStop(1, '#082f49');
   ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(cx, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2; ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  ctx.beginPath(); ctx.ellipse(cx + 2, -1.5, rx * 0.45, ry * 0.3, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(-28, -55, 56, 5);
-  ctx.fillStyle = s.team === 1 ? '#00ff66' : '#ff2a55';
-  ctx.fillRect(-28, -55, 56 * hpRatio, 5);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(s.name, 0, -60);
+  // Solo nombre del piloto limpio (sin barra de vida encima de la nave)
+  ctx.fillStyle = s.team === 1 ? '#a7f3d0' : '#fecdd3';
+  ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(s.name, 0, -52);
   ctx.restore();
 }
 
@@ -496,7 +514,7 @@ function drawMinimap() {
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(8, 12, 24, 0.52)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(0, 243, 255, 0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.beginPath(); ctx.arc(cx, cy, (GREEN_R / ZONE) * r, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(0, 255, 102, 0.2)'; ctx.fill();
   for (let i = 0; i < pilots.length; i++) {
