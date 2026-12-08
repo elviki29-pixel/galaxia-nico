@@ -10,48 +10,36 @@
   body, html { width: 100%; height: 100%; overflow: hidden; background: #09030e; font-family: system-ui, sans-serif; color: #fff; }
   canvas { display: block; width: 100%; height: 100%; }
 
-  /* Botones con color vibrante y luz brillante al tocar */
+  /* Botones iluminados al pasar por encima (:hover) y al tocar (:active) */
   .gbtn {
     background: linear-gradient(135deg, #0284c7, #0369a1);
     border: 2px solid #38bdf8; color: #ffffff;
     padding: 13px 16px; border-radius: 14px; font-weight: 900; font-size: 13px; text-transform: uppercase;
-    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
-    transition: all 0.12s ease; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
+    transition: all 0.14s ease; cursor: pointer;
   }
-  .gbtn:active, .gbtn.lit {
+  .gbtn:hover, .gbtn:active, .gbtn.lit {
     background: linear-gradient(135deg, #38bdf8, #00f3ff); color: #04101c;
     box-shadow: 0 0 28px #00f3ff, 0 0 60px #00f3ff, inset 0 0 14px #ffffff;
-    transform: scale(0.96); text-shadow: none;
+    transform: scale(1.02);
   }
-  .gbtn.gold {
-    background: linear-gradient(135deg, #d97706, #b45309); border-color: #fde047;
-    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
-  }
-  .gbtn.gold:active, .gbtn.gold.lit {
+  .gbtn.gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fde047; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.45); }
+  .gbtn.gold:hover, .gbtn.gold:active, .gbtn.gold.lit {
     background: linear-gradient(135deg, #fde047, #facc15); color: #1c1000;
     box-shadow: 0 0 30px #fde047, 0 0 65px #facc15, inset 0 0 14px #ffffff;
   }
-  .gbtn.green {
-    background: linear-gradient(135deg, #059669, #047857); border-color: #34d399;
-    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
-  }
-  .gbtn.green:active {
+  .gbtn.green { background: linear-gradient(135deg, #059669, #047857); border-color: #34d399; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.45); }
+  .gbtn.green:hover, .gbtn.green:active {
     background: linear-gradient(135deg, #34d399, #00ff66); color: #021c10;
     box-shadow: 0 0 30px #00ff66, 0 0 65px #00ff66, inset 0 0 14px #ffffff;
   }
-  .gbtn.red {
-    background: linear-gradient(135deg, #e11d48, #9f1239); border-color: #fb7185;
-    box-shadow: 0 4px 15px rgba(225, 29, 72, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
-  }
-  .gbtn.red:active {
+  .gbtn.red { background: linear-gradient(135deg, #e11d48, #9f1239); border-color: #fb7185; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.45); }
+  .gbtn.red:hover, .gbtn.red:active {
     background: linear-gradient(135deg, #fb7185, #ff2a5f); color: #ffffff;
     box-shadow: 0 0 30px #ff2a5f, 0 0 65px #ff2a5f, inset 0 0 14px #ffffff;
   }
-  .gbtn.purple {
-    background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #c084fc;
-    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
-  }
-  .gbtn.purple:active {
+  .gbtn.purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #c084fc; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.45); }
+  .gbtn.purple:hover, .gbtn.purple:active {
     background: linear-gradient(135deg, #c084fc, #a855f7); color: #16042e;
     box-shadow: 0 0 30px #c084fc, 0 0 65px #a855f7, inset 0 0 14px #ffffff;
   }
@@ -91,9 +79,9 @@
   <div class="corner-tl">
     <div id="pLbl" style="font-weight:900;color:#38bdf8;">Piloto</div>
     <div class="mtr"><div id="hpFill"></div></div>
-    <div style="font-size:10px;color:#a7f3d0;margin-top:2px;">VIDA: <b id="hpNum">1000</b></div>
+    <div style="font-size:10px;color:#a7f3d0;margin-top:2px;">VIDA: <b id="hpNum">2000</b></div>
     <div class="mtr"><div id="shFill"></div></div>
-    <div id="wLbl" style="color:#fde047;font-weight:bold;margin-top:4px;">LÁSER METAL</div>
+    <div id="wLbl" style="color:#fde047;font-weight:bold;margin-top:4px;">LÁSER PLASMA</div>
   </div>
   <div class="corner-tc">
     <div id="cLbl" style="font-size:14px;font-weight:900;color:#38bdf8;">15:00</div>
@@ -145,14 +133,14 @@
 const SAVE_KEY = 'gn_save3';
 let saveData = { level: 1, xp: 0, gems: 50, ship: 0 };
 
+// 5 Naves 3D con colores metálicos y color de tiro exclusivo para cada una
 const SHIPS_CFG = new Array(
-  { id: 0, name: '1. Halcón Cromo 3D', m1: '#ffffff', m2: '#cbd5e1', m3: '#475569', m4: '#1e293b', acc: '#38bdf8' },
-  { id: 1, name: '2. Titán Espejo 3D', m1: '#fef9c3', m2: '#facc15', m3: '#a16207', m4: '#422006', acc: '#fb7185' },
-  { id: 2, name: '3. Ovni Platino 3D', m1: '#e0f2fe', m2: '#7dd3fc', m3: '#0369a1', m4: '#082f49', acc: '#34d399' },
-  { id: 3, name: '4. Cobra Inversa 3D', m1: '#ffe4e6', m2: '#fb7185', m3: '#be123c', m4: '#4c0519', acc: '#fde047' },
-  { id: 4, name: '5. Fénix Titanio 3D', m1: '#f3e8ff', m2: '#d8b4fe', m3: '#7e22ce', m4: '#2e1065', acc: '#fb923c' }
+  { id: 0, name: '1. Halcón Cromo 3D', m1: '#ffffff', m2: '#cbd5e1', m3: '#475569', m4: '#0f172a', shotC: '#00f3ff', shotGlow: '#0284c7' },
+  { id: 1, name: '2. Titán Espejo 3D', m1: '#fef9c3', m2: '#facc15', m3: '#a16207', m4: '#422006', shotC: '#ff2a5f', shotGlow: '#be123c' },
+  { id: 2, name: '3. Ovni Platino 3D', m1: '#e0f2fe', m2: '#7dd3fc', m3: '#0369a1', m4: '#082f49', shotC: '#00ff66', shotGlow: '#059669' },
+  { id: 3, name: '4. Cobra Inversa 3D', m1: '#ffe4e6', m2: '#fb7185', m3: '#be123c', m4: '#4c0519', shotC: '#fde047', shotGlow: '#d97706' },
+  { id: 4, name: '5. Fénix Titanio 3D', m1: '#f3e8ff', m2: '#d8b4fe', m3: '#7e22ce', m4: '#2e1065', shotC: '#e879f9', shotGlow: '#9333ea' }
 );
-
 function getEvo() { return Math.floor((saveData.level - 1) / 2) + 1; }
 
 function loadSave() {
@@ -188,7 +176,7 @@ function refreshMenu() {
   document.getElementById('uGem').textContent = saveData.gems;
   document.getElementById('uEvo').textContent = 'MK-' + evo;
   document.getElementById('sName').textContent = s.name;
-  document.getElementById('sName').style.color = s.acc;
+  document.getElementById('sName').style.color = s.shotC;
 }
 
 function toggleModesMenu() {
@@ -231,9 +219,7 @@ function speakWelcome() {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance('Bienvenido pilotos a la guerra explosiva');
-    u.lang = 'es-ES';
-    u.rate = 0.98;
-    u.pitch = 1.05;
+    u.lang = 'es-ES'; u.rate = 0.98; u.pitch = 1.05;
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -389,17 +375,17 @@ function drawShip(s, now) {
   const sc = 1.65;
   const hpRatio = Math.max(0, s.hp / s.maxHp);
 
-  ctx.save(); ctx.translate(14, 18); ctx.rotate(s.angle); ctx.scale(sc, sc);
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-  ctx.beginPath(); ctx.ellipse(0, 0, 28, 20, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.save(); ctx.translate(15, 19); ctx.rotate(s.angle); ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+  ctx.beginPath(); ctx.ellipse(0, 0, 29, 21, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
   ctx.save();
   ctx.rotate(s.angle);
   ctx.scale(sc, sc * (1 - Math.min(0.22, Math.abs(s.angVel || 0) * 1.4)));
 
-  // Mofles metálicos con volumen 3D y fuego vivo
-  const thrustLen = 33 + Math.sin(now * 0.04) * 10;
+  // Mofles metálicos 3D con núcleo incandescente
+  const thrustLen = 34 + Math.sin(now * 0.04) * 10;
   let mofles = new Array(0);
   if (s.shipIdx === 0) mofles = new Array(-9, 9);
   else if (s.shipIdx === 1) mofles = new Array(-12, 12);
@@ -408,11 +394,11 @@ function drawShip(s, now) {
   for (let i = 0; i < mofles.length; i++) {
     const my = mofles.at(i);
     const mGrad = ctx.createLinearGradient(0, my - 5, 0, my + 5);
-    mGrad.addColorStop(0, '#94a3b8'); mGrad.addColorStop(0.5, '#1e293b'); mGrad.addColorStop(1, '#020617');
+    mGrad.addColorStop(0, '#cbd5e1'); mGrad.addColorStop(0.5, '#1e293b'); mGrad.addColorStop(1, '#020617');
     ctx.fillStyle = mGrad; ctx.fillRect(-26, my - 4.5, 10, 9);
     const fg = ctx.createLinearGradient(-25, my, -25 - thrustLen, my);
-    fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.35, '#ffcc00');
-    fg.addColorStop(0.75, '#ff4500'); fg.addColorStop(1, 'transparent');
+    fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.3, '#fde047');
+    fg.addColorStop(0.7, '#f97316'); fg.addColorStop(1, 'transparent');
     ctx.fillStyle = fg; ctx.beginPath();
     ctx.moveTo(-25, my - 4.5); ctx.lineTo(-25 - thrustLen, my); ctx.lineTo(-25, my + 4.5);
     ctx.closePath(); ctx.fill();
@@ -421,27 +407,24 @@ function drawShip(s, now) {
   const spec = SHIPS_CFG.at(s.shipIdx % 5);
   const hit = (now - (s.hitTs || 0)) < 110;
 
-  // Relleno 3D multicapa (cuerpo principal, alas profundas y blindaje superior)
-  const bodyG = ctx.createLinearGradient(0, -24, 0, 24);
-  const wingG = ctx.createLinearGradient(-20, -28, 12, 28);
-  const topG = ctx.createLinearGradient(-15, -10, 25, 10);
+  const bodyG = ctx.createLinearGradient(0, -25, 0, 25);
+  const wingG = ctx.createLinearGradient(-22, -28, 14, 28);
+  const topG = ctx.createLinearGradient(-15, -10, 26, 10);
 
   if (hit) {
     bodyG.addColorStop(0, '#ffffff'); bodyG.addColorStop(1, '#ffffff');
     wingG.addColorStop(0, '#ffffff'); wingG.addColorStop(1, '#ffffff');
     topG.addColorStop(0, '#ffffff'); topG.addColorStop(1, '#ffffff');
   } else {
-    bodyG.addColorStop(0, spec.m1); bodyG.addColorStop(0.35, spec.m2);
-    bodyG.addColorStop(0.5, '#ffffff'); bodyG.addColorStop(0.8, spec.m3); bodyG.addColorStop(1, spec.m4);
-
+    bodyG.addColorStop(0, spec.m1); bodyG.addColorStop(0.3, spec.m2);
+    bodyG.addColorStop(0.5, '#ffffff'); bodyG.addColorStop(0.78, spec.m3); bodyG.addColorStop(1, spec.m4);
     wingG.addColorStop(0, spec.m2); wingG.addColorStop(0.5, spec.m3); wingG.addColorStop(1, spec.m4);
     topG.addColorStop(0, spec.m1); topG.addColorStop(0.55, spec.m2); topG.addColorStop(1, spec.m3);
   }
 
   if (s.shipIdx === 0) {
-    // 1. Halcón Cromo 3D con volumen sólido
-    ctx.fillStyle = '#475569'; ctx.fillRect(8, -17, 17, 4); ctx.fillRect(8, 13, 17, 4);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(23, -17.5, 4, 5); ctx.fillRect(23, 12.5, 4, 5);
+    ctx.fillStyle = '#334155'; ctx.fillRect(8, -17, 17, 4); ctx.fillRect(8, 13, 17, 4);
+    ctx.fillStyle = spec.shotC; ctx.fillRect(23, -17.5, 4, 5); ctx.fillRect(23, 12.5, 4, 5);
     ctx.fillStyle = wingG;
     ctx.beginPath(); ctx.moveTo(6, -7); ctx.lineTo(-19, -27); ctx.lineTo(-14, -7); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(6, 7); ctx.lineTo(-19, 27); ctx.lineTo(-14, 7); ctx.closePath(); ctx.fill();
@@ -450,24 +433,21 @@ function drawShip(s, now) {
     ctx.fillStyle = topG;
     ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(4, -6); ctx.lineTo(-14, -5); ctx.lineTo(-14, 5); ctx.lineTo(4, 6); ctx.closePath(); ctx.fill();
   } else if (s.shipIdx === 1) {
-    // 2. Titán Espejo 3D con blindaje grueso relleno
     ctx.fillStyle = wingG; ctx.fillRect(-12, -15, 18, 30);
-    ctx.fillStyle = '#facc15'; ctx.fillRect(25, -14, 6, 4); ctx.fillRect(25, 10, 6, 4);
+    ctx.fillStyle = spec.shotC; ctx.fillRect(25, -14, 6, 4); ctx.fillRect(25, 10, 6, 4);
     ctx.fillStyle = bodyG;
     ctx.beginPath(); ctx.moveTo(28, -16); ctx.lineTo(-22, -22); ctx.lineTo(-18, -7); ctx.lineTo(22, -7); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(28, 16); ctx.lineTo(-22, 22); ctx.lineTo(-18, 7); ctx.lineTo(22, 7); ctx.closePath(); ctx.fill();
     ctx.fillStyle = topG;
     ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-12, -11); ctx.lineTo(-15, 0); ctx.lineTo(-12, 11); ctx.closePath(); ctx.fill();
   } else if (s.shipIdx === 2) {
-    // 3. Ovni Platino 3D esférico con cúpula sólida
-    const discG = ctx.createRadialGradient(-6, -6, 3, 0, 0, 26);
+    const discG = ctx.createRadialGradient(-7, -7, 2, 0, 0, 26);
     discG.addColorStop(0, hit ? '#ffffff' : spec.m1); discG.addColorStop(0.55, hit ? '#ffffff' : spec.m2); discG.addColorStop(1, hit ? '#ffffff' : spec.m4);
     ctx.fillStyle = discG; ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = wingG; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = topG; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
   } else if (s.shipIdx === 3) {
-    // 4. Cobra Inversa 3D con alas adelantadas rellenas
-    ctx.fillStyle = '#fb7185'; ctx.fillRect(7, -27, 13, 4); ctx.fillRect(7, 23, 13, 4);
+    ctx.fillStyle = spec.shotC; ctx.fillRect(7, -27, 13, 4); ctx.fillRect(7, 23, 13, 4);
     ctx.fillStyle = wingG;
     ctx.beginPath(); ctx.moveTo(11, -27); ctx.lineTo(-11, -11); ctx.lineTo(-23, -15); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(11, 27); ctx.lineTo(-11, 11); ctx.lineTo(-23, 15); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill();
@@ -476,7 +456,6 @@ function drawShip(s, now) {
     ctx.fillStyle = topG;
     ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(2, -5); ctx.lineTo(-12, -4); ctx.lineTo(-12, 4); ctx.lineTo(2, 5); ctx.closePath(); ctx.fill();
   } else {
-    // 5. Fénix Titanio 3D con 4 alas sólidas superpuestas
     ctx.fillStyle = wingG;
     ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(-25, -20); ctx.lineTo(-16, -3); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(-6, 10); ctx.lineTo(-25, 20); ctx.lineTo(-16, 3); ctx.closePath(); ctx.fill();
@@ -487,6 +466,10 @@ function drawShip(s, now) {
     ctx.beginPath(); ctx.moveTo(35, 0); ctx.lineTo(10, -10); ctx.lineTo(-19, -8); ctx.lineTo(-15, 0); ctx.lineTo(-19, 8); ctx.lineTo(10, 10); ctx.closePath(); ctx.fill();
   }
 
+  // Bisel de luz especular en el fuselaje para mayor realismo 3D
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-12, 0); ctx.stroke();
+
   if (hpRatio < 0.75) {
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath();
     ctx.moveTo(6, -8); ctx.lineTo(-2, -2); ctx.lineTo(-10, -7);
@@ -494,7 +477,6 @@ function drawShip(s, now) {
     ctx.stroke();
   }
 
-  // Cabina 3D esférica/ovalada con volumen
   const cx = s.shipIdx === 2 ? 0 : 8;
   const rx = s.shipIdx === 2 ? 8 : 10, ry = s.shipIdx === 2 ? 8 : 5;
   const glass = ctx.createRadialGradient(cx + 2, -2, 1, cx, 0, rx);
@@ -502,7 +484,6 @@ function drawShip(s, now) {
   ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(cx, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  // Solo nombre del piloto limpio (sin barra de vida encima de la nave)
   ctx.fillStyle = s.team === 1 ? '#a7f3d0' : '#fecdd3';
   ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(s.name, 0, -52);
@@ -561,14 +542,14 @@ function spawnPilot(idx, human, team, shipIdx) {
   const dist = isTeam ? 1650 : 950 + (idx % 4) * 450;
   const x = isTeam ? (team === 1 ? -1500 : 1500) + (Math.random() - 0.5) * 400 : Math.cos(a) * dist;
   const y = isTeam ? (idx - 10) * 140 : Math.sin(a) * dist;
-  const maxHp = human ? 1000 : 950;
+  const maxHp = human ? 2000 : 1800;
   return {
     id: human ? 'ME' : 'BOT_' + idx,
     name: human ? SHIPS_CFG.at(shipIdx).name.split('. ').at(1) + ' (TÚ)' : (team === 1 ? 'Aliado-' : 'Piloto-') + (idx + 1),
     human: human, team: team, shipIdx: shipIdx, x: x, y: y, vx: 0, vy: 0,
     angle: team === 1 ? 0 : Math.PI, angVel: 0, hp: maxHp, maxHp: maxHp,
-    shield: 250, maxShield: 250, wep: 'NORMAL', wepT: 0, lastShot: 0, hitTs: 0,
-    evo: human ? (getEvo() - 1) * 4 : 0, kills: 0, hasFlag: false
+    shield: 450, maxShield: 450, wep: 'NORMAL', wepT: 0, lastShot: 0, hitTs: 0,
+    evo: human ? (getEvo() - 1) * 5 : 0, kills: 0, hasFlag: false, strafeDir: idx % 2 === 0 ? 1 : -1
   };
 }
 
@@ -583,7 +564,7 @@ function startGame(mode) {
   }
   for (let i = 0; i < 14; i++) {
     const a = Math.random() * Math.PI * 2, d = 400 + Math.random() * (ZONE - 650);
-    pickups.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'MED', c: '#00ff66', lbl: '+HP' });
+    pickups.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, kind: 'MED', c: '#00ff66', lbl: '+550 HP' });
   }
   if (mode === 'BANDERA') {
     flags.push({ team: 1, bx: -1700, by: 0, x: -1700, y: 0, car: null, c: '#00ff66' });
@@ -614,6 +595,7 @@ function toMenu() {
   document.getElementById('menuScr').classList.remove('hide');
   refreshMenu();
 }
+
 function emitSparks(x, y, c, n) {
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, v = 80 + Math.random() * 210;
@@ -621,24 +603,26 @@ function emitSparks(x, y, c, n) {
   }
 }
 
+// Disparos atractivos con estela de plasma y color exclusivo por cada nave
 function firePilot(s, now) {
-  const cd = s.wep === 'MISILES' ? 360 : s.wep === 'ELECTRICIDAD' ? 140 : s.wep === 'FUEGO' ? 105 : 240;
+  const cd = s.wep === 'MISILES' ? 350 : s.wep === 'ELECTRICIDAD' ? 135 : s.wep === 'FUEGO' ? 105 : 220;
   if (now - s.lastShot < cd) return;
   s.lastShot = now;
-  const dmg = 55 + s.evo, nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
+  const spec = SHIPS_CFG.at(s.shipIdx % 5);
+  const dmg = 65 + s.evo, nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
+
   if (s.wep === 'MISILES') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 700, vy: Math.sin(s.angle - 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 700, vy: Math.sin(s.angle + 0.14) * 700, dmg: dmg * 1.45, life: 1.4, c: '#ff2a5f', r: 6.5 });
+    shots.push({ oid: s.id, team: s.team, kind: 'MISIL', x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 720, vy: Math.sin(s.angle - 0.14) * 720, ang: s.angle - 0.14, dmg: dmg * 1.5, life: 1.4, c: '#ff2a5f', glow: '#be123c', r: 7 });
+    shots.push({ oid: s.id, team: s.team, kind: 'MISIL', x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 720, vy: Math.sin(s.angle + 0.14) * 720, ang: s.angle + 0.14, dmg: dmg * 1.5, life: 1.4, c: '#ff2a5f', glow: '#be123c', r: 7 });
   } else if (s.wep === 'ELECTRICIDAD') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 960, vy: Math.sin(s.angle) * 960, dmg: dmg * 0.9, life: 0.85, c: '#00f3ff', r: 5.5 });
+    shots.push({ oid: s.id, team: s.team, kind: 'RAYO', x: nx, y: ny, vx: Math.cos(s.angle) * 980, vy: Math.sin(s.angle) * 980, ang: s.angle, dmg: dmg * 0.95, life: 0.85, c: '#00f3ff', glow: '#0284c7', r: 6 });
   } else if (s.wep === 'FUEGO') {
     const sp = (Math.random() - 0.5) * 0.25;
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + sp) * 580, vy: Math.sin(s.angle + sp) * 580, dmg: dmg * 0.8, life: 0.7, c: '#ff6600', r: 8 });
+    shots.push({ oid: s.id, team: s.team, kind: 'FUEGO', x: nx, y: ny, vx: Math.cos(s.angle + sp) * 600, vy: Math.sin(s.angle + sp) * 600, ang: s.angle + sp, dmg: dmg * 0.85, life: 0.7, c: '#ff6600', glow: '#ea580c', r: 9 });
   } else {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 760, vy: Math.sin(s.angle) * 760, dmg: dmg, life: 1.15, c: SHIPS_CFG.at(s.shipIdx % 5).acc, r: 5 });
+    shots.push({ oid: s.id, team: s.team, kind: 'PLASMA', x: nx, y: ny, vx: Math.cos(s.angle) * 790, vy: Math.sin(s.angle) * 790, ang: s.angle, dmg: dmg, life: 1.2, c: spec.shotC, glow: spec.shotGlow, r: 5.5 });
   }
 }
-
 function dmgPilot(t, dmg, attId, now) {
   t.hitTs = now;
   if (t.shield > 0) { const ab = Math.min(t.shield, dmg); t.shield -= ab; dmg -= ab; }
@@ -656,37 +640,91 @@ function wrapA(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a
 
 function guide(s, moveA, dt, faceA) {
   const diff = wrapA(faceA - s.angle);
-  s.angVel = Math.max(-4.2, Math.min(4.2, diff * 6));
+  s.angVel = Math.max(-4.6, Math.min(4.6, diff * 6.5));
   s.angle = wrapA(s.angle + s.angVel * dt);
-  s.vx += Math.cos(moveA) * 285 * 2.5 * dt; s.vy += Math.sin(moveA) * 285 * 2.5 * dt;
+  s.vx += Math.cos(moveA) * 305 * 2.5 * dt; s.vy += Math.sin(moveA) * 305 * 2.5 * dt;
 }
 
+// IA mejorada de los bots: esquivan, flanquean, buscan armas 3D y se curan
 function runBot(b, dt, now) {
+  if (Math.random() < 0.012) b.strafeDir = -b.strafeDir;
   let dx = 0, dy = 0;
   for (let i = 0; i < shots.length; i++) {
     const sh = shots.at(i); if (sh.team === b.team) continue;
     const d = Math.hypot(sh.x - b.x, sh.y - b.y);
-    if (d < 165) { dx += -(sh.y - b.y) / (d || 1); dy += (sh.x - b.x) / (d || 1); }
+    if (d < 185) { dx += -(sh.y - b.y) / (d || 1); dy += (sh.x - b.x) / (d || 1); }
   }
+
+  // Si tiene poca vida (< 45%), busca botiquín verde
   if (b.hp < b.maxHp * 0.45) {
     let med = null, md = Infinity;
-    for (let i = 0; i < pickups.length; i++) { const pk = pickups.at(i); if (pk.kind === 'MED') { const d = Math.hypot(pk.x - b.x, pk.y - b.y); if (d < md) { md = d; med = pk; } } }
-    const ma = Math.atan2((med ? med.y : 0) - b.y + dy * 90, (med ? med.x : 0) - b.x + dx * 90);
+    for (let i = 0; i < pickups.length; i++) {
+      const pk = pickups.at(i);
+      if (pk.kind === 'MED') { const d = Math.hypot(pk.x - b.x, pk.y - b.y); if (d < md) { md = d; med = pk; } }
+    }
+    const ma = Math.atan2((med ? med.y : 0) - b.y + dy * 95, (med ? med.x : 0) - b.x + dx * 95);
     guide(b, ma, dt, ma); return;
   }
+
+  // Si no tiene arma especial y hay una cerca (< 380px), va a recogerla
+  if (b.wep === 'NORMAL') {
+    for (let i = 0; i < pickups.length; i++) {
+      const pk = pickups.at(i);
+      if (pk.kind === 'WEP' && Math.hypot(pk.x - b.x, pk.y - b.y) < 380) {
+        const wa = Math.atan2(pk.y - b.y, pk.x - b.x);
+        guide(b, wa, dt, wa); return;
+      }
+    }
+  }
+
   let tgt = null, minD = Infinity;
   for (let i = 0; i < pilots.length; i++) {
     const o = pilots.at(i); if (o.id === b.id || o.hp <= 0 || o.team === b.team) continue;
     const d = Math.hypot(o.x - b.x, o.y - b.y); if (d < minD) { minD = d; tgt = o; }
   }
   if (!tgt) return;
-  const lt = Math.min(0.6, minD / 760);
+
+  const lt = Math.min(0.65, minD / 790);
   const aimA = Math.atan2(tgt.y + tgt.vy * lt - b.y, tgt.x + tgt.vx * lt - b.x);
-  let mvA = minD < 260 ? aimA + Math.PI * 0.65 : minD > 520 ? aimA : aimA + Math.PI * 0.42;
-  if (dx || dy) mvA = Math.atan2(Math.sin(mvA) + dy * 1.4, Math.cos(mvA) + dx * 1.4);
+  let mvA = aimA + b.strafeDir * 0.68;
+  if (minD < 280) mvA = aimA + b.strafeDir * 1.95;
+  else if (minD > 560) mvA = aimA + b.strafeDir * 0.25;
+
+  if (dx || dy) mvA = Math.atan2(Math.sin(mvA) + dy * 1.5, Math.cos(mvA) + dx * 1.5);
   guide(b, mvA, dt, aimA);
-  if (minD < 780 && Math.abs(wrapA(aimA - b.angle)) < 0.28) firePilot(b, now);
+  if (minD < 820 && Math.abs(wrapA(aimA - b.angle)) < 0.3) firePilot(b, now);
 }
+function drawShot(b) {
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(b.ang || 0);
+  ctx.shadowColor = b.c;
+  ctx.shadowBlur = 12;
+
+  if (b.kind === 'MISIL') {
+    ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-10, -3, 16, 6);
+    ctx.fillStyle = '#ff2a5f'; ctx.beginPath(); ctx.moveTo(11, 0); ctx.lineTo(5, -4.5); ctx.lineTo(5, 4.5); ctx.fill();
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(-12, 0, 4, 0, Math.PI * 2); ctx.fill();
+  } else if (b.kind === 'RAYO') {
+    ctx.strokeStyle = b.c; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-18, -3); ctx.lineTo(-6, 4); ctx.lineTo(6, -4); ctx.lineTo(18, 2); ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+  } else if (b.kind === 'FUEGO') {
+    const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, b.r + 3);
+    fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.45, '#fde047'); fg.addColorStop(0.8, '#ff6600'); fg.addColorStop(1, 'transparent');
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, b.r + 3, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // Disparo Plasma exclusivo de cada nave con estela y núcleo blanco brillante
+    const pg = ctx.createLinearGradient(-22, 0, 12, 0);
+    pg.addColorStop(0, 'transparent'); pg.addColorStop(0.5, b.glow); pg.addColorStop(1, b.c);
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.roundRect(-22, -4, 34, 8, 4); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.roundRect(-8, -2, 18, 4, 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function loop(now) {
   if (!running) return;
   const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
@@ -702,10 +740,10 @@ function loop(now) {
     const mag = Math.hypot(ix, iy);
     if (mag > 0.08) {
       const diff = wrapA(Math.atan2(iy, ix) - me.angle);
-      me.angVel = Math.max(-5, Math.min(5, diff * 8));
+      me.angVel = Math.max(-5.2, Math.min(5.2, diff * 8.5));
       me.angle = wrapA(me.angle + me.angVel * dt);
       const cm = Math.min(1, mag);
-      me.vx += Math.cos(me.angle) * 295 * 2.9 * cm * dt; me.vy += Math.sin(me.angle) * 295 * 2.9 * cm * dt;
+      me.vx += Math.cos(me.angle) * 315 * 2.9 * cm * dt; me.vy += Math.sin(me.angle) * 315 * 2.9 * cm * dt;
     } else me.angVel *= 0.82;
     if (firing) firePilot(me, now);
   }
@@ -717,7 +755,7 @@ function loop(now) {
     s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt); s.x += s.vx * dt; s.y += s.vy * dt;
     const d0 = Math.hypot(s.x, s.y);
     if (d0 > ZONE - 55) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 55); s.y = ny * (ZONE - 55); s.vx -= nx * 110; s.vy -= ny * 110; }
-    s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 45 : 6) * dt);
+    s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 55 : 10) * dt);
 
     if (s.hp < s.maxHp * 0.55 && Math.random() < 0.35) {
       sparks.push({ x: s.x + (Math.random() - 0.5) * 28, y: s.y + (Math.random() - 0.5) * 28, vx: (Math.random() - 0.5) * 25, vy: -30 - Math.random() * 35, life: 0.4, c: s.hp < s.maxHp * 0.3 ? '#ff5500' : '#94a3b8' });
@@ -726,7 +764,7 @@ function loop(now) {
     for (let j = 0; j < pickups.length; j++) {
       const pk = pickups.at(j);
       if (Math.hypot(s.x - pk.x, s.y - pk.y) < 54) {
-        if (pk.kind === 'WEP') { s.wep = pk.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 280);
+        if (pk.kind === 'WEP') { s.wep = pk.wep; s.wepT = 10; } else s.hp = Math.min(s.maxHp, s.hp + 550);
         emitSparks(pk.x, pk.y, pk.c, 10);
         const a = Math.random() * Math.PI * 2, d = 480 + Math.random() * (ZONE - 700);
         pk.x = Math.cos(a) * d; pk.y = Math.sin(a) * d;
@@ -762,12 +800,13 @@ function loop(now) {
       }
     }
   }
+
   for (let i = shots.length - 1; i >= 0; i--) {
     const b = shots.at(i); b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { shots.splice(i, 1); continue; }
     for (let j = 0; j < pilots.length; j++) {
       const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
-      if (Math.hypot(b.x - t.x, b.y - t.y) < 44) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 8); shots.splice(i, 1); break; }
+      if (Math.hypot(b.x - t.x, b.y - t.y) < 44) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 10); shots.splice(i, 1); break; }
     }
   }
 
@@ -789,7 +828,7 @@ function loop(now) {
   }
   for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
   peers.forEach(function(ps) { if (now - ps.ts < 1500) drawShip(ps, now); });
-  for (let i = 0; i < shots.length; i++) { const b = shots.at(i); ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+  for (let i = 0; i < shots.length; i++) drawShot(shots.at(i));
   for (let i = sparks.length - 1; i >= 0; i--) {
     const p = sparks.at(i); p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
     if (p.life <= 0) { sparks.splice(i, 1); continue; }
@@ -802,7 +841,7 @@ function loop(now) {
   document.getElementById('hpFill').style.width = ((me.hp / me.maxHp) * 100) + '%';
   document.getElementById('hpNum').textContent = Math.ceil(me.hp);
   document.getElementById('shFill').style.width = ((me.shield / me.maxShield) * 100) + '%';
-  document.getElementById('wLbl').textContent = me.wep === 'NORMAL' ? 'LÁSER METAL' : me.wep + ' (' + Math.ceil(me.wepT) + 's)';
+  document.getElementById('wLbl').textContent = me.wep === 'NORMAL' ? 'LÁSER PLASMA' : me.wep + ' (' + Math.ceil(me.wepT) + 's)';
   document.getElementById('cLbl').textContent = String(Math.floor(timerSec / 60)).padStart(2, '0') + ':' + String(Math.floor(timerSec % 60)).padStart(2, '0');
   let aliveCnt = 0, enemyCnt = 0;
   for (let i = 0; i < pilots.length; i++) { if (pilots.at(i).hp > 0) { aliveCnt++; if (pilots.at(i).team !== me.team) enemyCnt++; } }
