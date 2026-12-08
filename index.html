@@ -1,78 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#09030e">
-<title>Galaxia Nico 4.0 Pro</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
-  body, html { width: 100%; height: 100%; overflow: hidden; background: #09030e; font-family: system-ui, sans-serif; color: #fff; }
-  canvas { display: block; width: 100%; height: 100%; }
-
-  /* Botones iluminados al pasar por encima (:hover) y al tocar (:active) */
-  .gbtn {
-    background: linear-gradient(135deg, #0284c7, #0369a1);
-    border: 2px solid #38bdf8; color: #ffffff;
-    padding: 13px 16px; border-radius: 14px; font-weight: 900; font-size: 13px; text-transform: uppercase;
-    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
-    transition: all 0.14s ease; cursor: pointer;
-  }
-  .gbtn:hover, .gbtn:active, .gbtn.lit {
-    background: linear-gradient(135deg, #38bdf8, #00f3ff); color: #04101c;
-    box-shadow: 0 0 28px #00f3ff, 0 0 60px #00f3ff, inset 0 0 14px #ffffff;
-    transform: scale(1.02);
-  }
-  .gbtn.gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fde047; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.45); }
-  .gbtn.gold:hover, .gbtn.gold:active, .gbtn.gold.lit {
-    background: linear-gradient(135deg, #fde047, #facc15); color: #1c1000;
-    box-shadow: 0 0 30px #fde047, 0 0 65px #facc15, inset 0 0 14px #ffffff;
-  }
-  .gbtn.green { background: linear-gradient(135deg, #059669, #047857); border-color: #34d399; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.45); }
-  .gbtn.green:hover, .gbtn.green:active {
-    background: linear-gradient(135deg, #34d399, #00ff66); color: #021c10;
-    box-shadow: 0 0 30px #00ff66, 0 0 65px #00ff66, inset 0 0 14px #ffffff;
-  }
-  .gbtn.red { background: linear-gradient(135deg, #e11d48, #9f1239); border-color: #fb7185; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.45); }
-  .gbtn.red:hover, .gbtn.red:active {
-    background: linear-gradient(135deg, #fb7185, #ff2a5f); color: #ffffff;
-    box-shadow: 0 0 30px #ff2a5f, 0 0 65px #ff2a5f, inset 0 0 14px #ffffff;
-  }
-  .gbtn.purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); border-color: #c084fc; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.45); }
-  .gbtn.purple:hover, .gbtn.purple:active {
-    background: linear-gradient(135deg, #c084fc, #a855f7); color: #16042e;
-    box-shadow: 0 0 30px #c084fc, 0 0 65px #a855f7, inset 0 0 14px #ffffff;
-  }
-
-  .scr {
-    position: absolute; inset: 0; background: radial-gradient(circle at top, #1f0c2e, #09030e 85%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; z-index: 20;
-  }
-  .hide { display: none !important; }
-  h1 { font-size: 28px; font-weight: 900; text-align: center; color: #00f3ff; text-shadow: 0 0 18px #00f3ff; margin-bottom: 12px; letter-spacing: 1px; }
-  .pill { display: flex; gap: 14px; background: rgba(255,255,255,0.1); padding: 7px 18px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.18); }
-  .scard { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border: 1.5px solid #38bdf866; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; width: 100%; max-width: 370px; }
-  .main-act { width: 100%; max-width: 370px; padding: 15px; font-size: 15px; letter-spacing: 1px; margin-bottom: 10px; }
-  #modesDrawer { width: 100%; max-width: 370px; margin-bottom: 10px; }
-  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
-  .rrow { display: flex; gap: 8px; width: 100%; }
-  .rrow input { flex: 1; background: #0d0618; border: 2px solid #fde047; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
-  .bottom-row { display: flex; gap: 8px; width: 100%; max-width: 370px; margin-top: 2px; }
-  .bottom-row .gbtn { flex: 1; font-size: 11px; padding: 11px 8px; }
-
-  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
-  .corner-tl { position: absolute; top: 8px; left: 8px; background: rgba(10,14,28,0.85); border: 1.5px solid #38bdf888; border-radius: 12px; padding: 8px 11px; font-size: 11px; min-width: 150px; }
-  .mtr { width: 132px; height: 10px; background: #1d2230; border-radius: 5px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.2); }
-  #hpFill { height: 100%; background: linear-gradient(90deg, #ff2a5f, #00ff66); width: 100%; transition: width 0.1s; }
-  #shFill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); width: 100%; transition: width 0.1s; }
-  .corner-tc { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(10,14,28,0.75); border: 1px solid #ffffff22; border-radius: 10px; padding: 5px 10px; text-align: center; font-size: 11px; }
-  #pHud { position: absolute; top: 88px; right: 10px; pointer-events: auto; padding: 4px 8px; font-size: 10px; border-radius: 8px; }
-  #joyPad { position: absolute; bottom: 24px; left: 24px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 2px solid #00f3ff77; pointer-events: auto; }
-  #joyKnob { position: absolute; top: 34px; left: 34px; width: 46px; height: 46px; border-radius: 50%; background: #00f3ff; box-shadow: 0 0 15px #00f3ff; pointer-events: none; }
-  #fireBtn { position: absolute; bottom: 30px; right: 26px; width: 86px; height: 86px; border-radius: 50%; background: linear-gradient(145deg, #ff2a5f, #9f1239); border: 3px solid #ffb3cc; color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px #ff0055; pointer-events: auto; }
-  #fireBtn:active { transform: scale(0.92); background: #ff0055; box-shadow: 0 0 45px #ff2a5f; }
-</style>
-</head>
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide">
@@ -133,7 +58,25 @@
 const SAVE_KEY = 'gn_save3';
 let saveData = { level: 1, xp: 0, gems: 50, ship: 0 };
 
-// 5 Naves 3D con colores metálicos y color de tiro exclusivo para cada una
+// Iluminación táctil real al pasar el dedo por encima de los botones del menú en celular
+const menuScrEl = document.getElementById('menuScr');
+function highlightFingerBtn(e) {
+  if (!e.touches || e.touches.length === 0) return;
+  const t = e.touches.item(0);
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const allBtns = document.querySelectorAll('.gbtn');
+  for (let i = 0; i < allBtns.length; i++) allBtns.item(i).classList.remove('finger-glow');
+  if (el && el.classList && el.classList.contains('gbtn')) el.classList.add('finger-glow');
+}
+function clearFingerBtn() {
+  const allBtns = document.querySelectorAll('.gbtn');
+  for (let i = 0; i < allBtns.length; i++) allBtns.item(i).classList.remove('finger-glow');
+}
+menuScrEl.addEventListener('touchstart', highlightFingerBtn, { passive: true });
+menuScrEl.addEventListener('touchmove', highlightFingerBtn, { passive: true });
+menuScrEl.addEventListener('touchend', clearFingerBtn, { passive: true });
+menuScrEl.addEventListener('touchcancel', clearFingerBtn, { passive: true });
+
 const SHIPS_CFG = new Array(
   { id: 0, name: '1. Halcón Cromo 3D', m1: '#ffffff', m2: '#cbd5e1', m3: '#475569', m4: '#0f172a', shotC: '#00f3ff', shotGlow: '#0284c7' },
   { id: 1, name: '2. Titán Espejo 3D', m1: '#fef9c3', m2: '#facc15', m3: '#a16207', m4: '#422006', shotC: '#ff2a5f', shotGlow: '#be123c' },
@@ -297,42 +240,99 @@ function fitCanvas() {
 window.addEventListener('resize', fitCanvas);
 fitCanvas();
 
-const craters = new Array();
-for (let i = 0; i < 45; i++) {
-  const a = Math.random() * Math.PI * 2, d = 550 + Math.random() * (ZONE - 750);
-  craters.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, r: 45 + Math.random() * 90 });
-}
-
 const RB_COLS = new Array('#ff0044', '#ff7700', '#ffee00', '#00ff66', '#00ccff', '#3b82f6', '#9333ea');
+const SECTOR_COLS = new Array(
+  'rgba(120, 53, 15, 0.35)',   // Chocolate intenso
+  'rgba(30, 58, 138, 0.28)',   // Azul cósmico
+  'rgba(180, 83, 9, 0.30)',    // Caramelo dorado
+  'rgba(88, 28, 135, 0.28)',   // Púrpura galáctico
+  'rgba(159, 18, 57, 0.26)',   // Rubí marciano
+  'rgba(6, 95, 70, 0.26)'      // Esmeralda profundo
+);
 
 function drawWorld(camX, camY) {
   const w = window.innerWidth, h = window.innerHeight;
   ctx.fillStyle = '#07020c'; ctx.fillRect(0, 0, w, h);
   ctx.save(); ctx.translate(w / 2 - camX, h / 2 - camY);
 
-  const mg = ctx.createRadialGradient(-400, -400, 150, 0, 0, ZONE);
-  mg.addColorStop(0, '#b83b1d'); mg.addColorStop(0.45, '#7c220e');
-  mg.addColorStop(0.85, '#420e05'); mg.addColorStop(1, '#1a0402');
+  // Base chocolate marciano rico en contraste
+  const mg = ctx.createRadialGradient(0, 0, 120, 0, 0, ZONE);
+  mg.addColorStop(0, '#5c2812');
+  mg.addColorStop(0.35, '#421909');
+  mg.addColorStop(0.7, '#2b0f06');
+  mg.addColorStop(1, '#140502');
   ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(0, 0, ZONE, 0, Math.PI * 2); ctx.fill();
 
-  for (let i = 0; i < craters.length; i++) {
-    const c = craters.at(i);
-    const cg = ctx.createRadialGradient(c.x - c.r * 0.2, c.y - c.r * 0.2, 5, c.x, c.y, c.r);
-    cg.addColorStop(0, 'rgba(255, 130, 80, 0.08)'); cg.addColorStop(1, 'rgba(20, 4, 2, 0.22)');
-    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
+  // Sectores radiales de distintos colores atractivos
+  const slice = (Math.PI * 2) / 12;
+  for (let i = 0; i < 12; i++) {
+    ctx.fillStyle = SECTOR_COLS.at(i % SECTOR_COLS.length);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, ZONE - 20, i * slice, (i + 1) * slice);
+    ctx.closePath();
+    ctx.fill();
   }
 
-  ctx.strokeStyle = '#ff5500'; ctx.lineWidth = 10; ctx.stroke();
+  // Rayas radiales luminosas y pistas concéntricas en el suelo
+  for (let i = 0; i < 12; i++) {
+    const ang = i * slice;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.22)' : 'rgba(56, 189, 248, 0.22)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash(new Array(28, 18));
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang) * (GREEN_R + 30), Math.sin(ang) * (GREEN_R + 30));
+    ctx.lineTo(Math.cos(ang) * (ZONE - 40), Math.sin(ang) * (ZONE - 40));
+    ctx.stroke();
+  }
+  ctx.setLineDash(new Array(0));
 
+  // Anillos de pista de colores en el suelo
+  const ringRadii = new Array(850, 1450, 2100, 2800, 3400);
+  const ringCols = new Array('#f59e0b', '#00f3ff', '#ff2a5f', '#00ff66', '#c084fc');
+  for (let i = 0; i < ringRadii.length; i++) {
+    ctx.strokeStyle = ringCols.at(i) + '44';
+    ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(0, 0, ringRadii.at(i), 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Borde exterior brillante
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.arc(0, 0, ZONE, 0, Math.PI * 2); ctx.stroke();
+
+  // Arcoíris gigante en Marte
   for (let i = 0; i < RB_COLS.length; i++) {
-    ctx.strokeStyle = RB_COLS.at(i) + '66'; ctx.lineWidth = 18;
+    ctx.strokeStyle = RB_COLS.at(i) + '55'; ctx.lineWidth = 16;
     ctx.beginPath(); ctx.arc(0, 450, 1350 + i * 18, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
   }
 
+  // Marca escrita en grande sobre el suelo: CHOCOLATE MARA
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 130px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+  ctx.fillText('CHOCOLATE MARA', 8, -568);
+  ctx.fillText('CHOCOLATE MARA', 8, 598);
+
+  const brandG = ctx.createLinearGradient(-450, 0, 450, 0);
+  brandG.addColorStop(0, '#fde047');
+  brandG.addColorStop(0.5, '#ffffff');
+  brandG.addColorStop(1, '#f59e0b');
+  ctx.fillStyle = brandG;
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 6;
+  ctx.strokeText('CHOCOLATE MARA', 0, -575);
+  ctx.fillText('CHOCOLATE MARA', 0, -575);
+  ctx.strokeText('CHOCOLATE MARA', 0, 590);
+  ctx.fillText('CHOCOLATE MARA', 0, 590);
+  ctx.restore();
+
+  // Zona Área Verde central
   const gg = ctx.createRadialGradient(0, 0, 20, 0, 0, GREEN_R);
-  gg.addColorStop(0, 'rgba(0, 255, 110, 0.32)'); gg.addColorStop(1, 'rgba(0, 255, 110, 0.04)');
+  gg.addColorStop(0, 'rgba(0, 255, 110, 0.35)'); gg.addColorStop(1, 'rgba(0, 255, 110, 0.05)');
   ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, 0, GREEN_R, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 4; ctx.stroke();
 
   ctx.restore();
 }
@@ -466,15 +466,40 @@ function drawShip(s, now) {
     ctx.beginPath(); ctx.moveTo(35, 0); ctx.lineTo(10, -10); ctx.lineTo(-19, -8); ctx.lineTo(-15, 0); ctx.lineTo(-19, 8); ctx.lineTo(10, 10); ctx.closePath(); ctx.fill();
   }
 
-  // Bisel de luz especular en el fuselaje para mayor realismo 3D
   ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-12, 0); ctx.stroke();
 
-  if (hpRatio < 0.75) {
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath();
-    ctx.moveTo(6, -8); ctx.lineTo(-2, -2); ctx.lineTo(-10, -7);
-    if (hpRatio < 0.5) { ctx.moveTo(10, 7); ctx.lineTo(0, 2); ctx.lineTo(-12, 9); }
+  // Deterioro visual progresivo y muy marcado al recibir daño
+  if (hpRatio < 0.85) {
+    // Manchas de hollín / quemadura de impacto
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+    ctx.beginPath(); ctx.arc(-4, -5, 4.5, 0, Math.PI * 2); ctx.fill();
+    // Grietas profundas en el blindaje
+    ctx.strokeStyle = '#090d16'; ctx.lineWidth = 2.2; ctx.beginPath();
+    ctx.moveTo(8, -9); ctx.lineTo(0, -3); ctx.lineTo(-9, -9); ctx.lineTo(-14, -4);
     ctx.stroke();
+  }
+  if (hpRatio < 0.55) {
+    // Segundo cráter de daño y grietas cruzadas
+    ctx.fillStyle = 'rgba(9, 13, 22, 0.72)';
+    ctx.beginPath(); ctx.arc(4, 6, 5.5, 0, Math.PI * 2); ctx.arc(-11, 4, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#020617'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(14, 7); ctx.lineTo(3, 2); ctx.lineTo(-8, 10); ctx.lineTo(-16, 6);
+    ctx.moveTo(-2, -12); ctx.lineTo(-12, 2);
+    ctx.stroke();
+    // Brasa roja incandescente dentro del daño
+    ctx.fillStyle = 'rgba(255, 85, 0, 0.75)';
+    ctx.beginPath(); ctx.arc(4, 6, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+  if (hpRatio < 0.30) {
+    // Deterioro crítico: cortocircuitos eléctricos parpadeando en el casco
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+    ctx.beginPath(); ctx.arc(-6, -3, 6.5, 0, Math.PI * 2); ctx.fill();
+    if (Math.floor(now / 90) % 2 === 0) {
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.8; ctx.beginPath();
+      ctx.moveTo(-10, -6); ctx.lineTo(-4, 0); ctx.lineTo(-9, 5); ctx.lineTo(2, 7);
+      ctx.stroke();
+    }
   }
 
   const cx = s.shipIdx === 2 ? 0 : 8;
@@ -484,9 +509,7 @@ function drawShip(s, now) {
   ctx.fillStyle = glass; ctx.beginPath(); ctx.ellipse(cx, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  ctx.fillStyle = s.team === 1 ? '#a7f3d0' : '#fecdd3';
-  ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(s.name, 0, -52);
+  // Sin nombres ni barras flotantes encima de las naves
   ctx.restore();
 }
 
@@ -549,7 +572,7 @@ function spawnPilot(idx, human, team, shipIdx) {
     human: human, team: team, shipIdx: shipIdx, x: x, y: y, vx: 0, vy: 0,
     angle: team === 1 ? 0 : Math.PI, angVel: 0, hp: maxHp, maxHp: maxHp,
     shield: 450, maxShield: 450, wep: 'NORMAL', wepT: 0, lastShot: 0, hitTs: 0,
-    evo: human ? (getEvo() - 1) * 5 : 0, kills: 0, hasFlag: false, strafeDir: idx % 2 === 0 ? 1 : -1
+    evo: human ? (getEvo() - 1) * 3 : 0, kills: 0, hasFlag: false, strafeDir: idx % 2 === 0 ? 1 : -1
   };
 }
 
@@ -603,24 +626,24 @@ function emitSparks(x, y, c, n) {
   }
 }
 
-// Disparos atractivos con estela de plasma y color exclusivo por cada nave
+// Balas con daño equilibrado (menor daño para apreciar el deterioro de las naves)
 function firePilot(s, now) {
-  const cd = s.wep === 'MISILES' ? 350 : s.wep === 'ELECTRICIDAD' ? 135 : s.wep === 'FUEGO' ? 105 : 220;
+  const cd = s.wep === 'MISILES' ? 380 : s.wep === 'ELECTRICIDAD' ? 150 : s.wep === 'FUEGO' ? 115 : 240;
   if (now - s.lastShot < cd) return;
   s.lastShot = now;
   const spec = SHIPS_CFG.at(s.shipIdx % 5);
-  const dmg = 65 + s.evo, nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
+  const dmg = 34 + s.evo, nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
 
   if (s.wep === 'MISILES') {
-    shots.push({ oid: s.id, team: s.team, kind: 'MISIL', x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 720, vy: Math.sin(s.angle - 0.14) * 720, ang: s.angle - 0.14, dmg: dmg * 1.5, life: 1.4, c: '#ff2a5f', glow: '#be123c', r: 7 });
-    shots.push({ oid: s.id, team: s.team, kind: 'MISIL', x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 720, vy: Math.sin(s.angle + 0.14) * 720, ang: s.angle + 0.14, dmg: dmg * 1.5, life: 1.4, c: '#ff2a5f', glow: '#be123c', r: 7 });
+    shots.push({ oid: s.id, team: s.team, kind: 'MISIL', x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 660, vy: Math.sin(s.angle - 0.14) * 660, ang: s.angle - 0.14, dmg: dmg * 1.4, life: 1.45, c: '#ff2a5f', glow: '#be123c', r: 7 });
+    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 660, vy: Math.sin(s.angle + 0.14) * 660, ang: s.angle + 0.14, dmg: dmg * 1.4, life: 1.45, c: '#ff2a5f', glow: '#be123c', r: 7 });
   } else if (s.wep === 'ELECTRICIDAD') {
-    shots.push({ oid: s.id, team: s.team, kind: 'RAYO', x: nx, y: ny, vx: Math.cos(s.angle) * 980, vy: Math.sin(s.angle) * 980, ang: s.angle, dmg: dmg * 0.95, life: 0.85, c: '#00f3ff', glow: '#0284c7', r: 6 });
+    shots.push({ oid: s.id, team: s.team, kind: 'RAYO', x: nx, y: ny, vx: Math.cos(s.angle) * 900, vy: Math.sin(s.angle) * 900, ang: s.angle, dmg: dmg * 0.9, life: 0.9, c: '#00f3ff', glow: '#0284c7', r: 6 });
   } else if (s.wep === 'FUEGO') {
     const sp = (Math.random() - 0.5) * 0.25;
-    shots.push({ oid: s.id, team: s.team, kind: 'FUEGO', x: nx, y: ny, vx: Math.cos(s.angle + sp) * 600, vy: Math.sin(s.angle + sp) * 600, ang: s.angle + sp, dmg: dmg * 0.85, life: 0.7, c: '#ff6600', glow: '#ea580c', r: 9 });
+    shots.push({ oid: s.id, team: s.team, kind: 'FUEGO', x: nx, y: ny, vx: Math.cos(s.angle + sp) * 550, vy: Math.sin(s.angle + sp) * 550, ang: s.angle + sp, dmg: dmg * 0.8, life: 0.75, c: '#ff6600', glow: '#ea580c', r: 9 });
   } else {
-    shots.push({ oid: s.id, team: s.team, kind: 'PLASMA', x: nx, y: ny, vx: Math.cos(s.angle) * 790, vy: Math.sin(s.angle) * 790, ang: s.angle, dmg: dmg, life: 1.2, c: spec.shotC, glow: spec.shotGlow, r: 5.5 });
+    shots.push({ oid: s.id, team: s.team, kind: 'PLASMA', x: nx, y: ny, vx: Math.cos(s.angle) * 720, vy: Math.sin(s.angle) * 720, ang: s.angle, dmg: dmg, life: 1.25, c: spec.shotC, glow: spec.shotGlow, r: 5.5 });
   }
 }
 function dmgPilot(t, dmg, attId, now) {
@@ -640,12 +663,11 @@ function wrapA(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a
 
 function guide(s, moveA, dt, faceA) {
   const diff = wrapA(faceA - s.angle);
-  s.angVel = Math.max(-4.6, Math.min(4.6, diff * 6.5));
+  s.angVel = Math.max(-4.2, Math.min(4.2, diff * 6));
   s.angle = wrapA(s.angle + s.angVel * dt);
-  s.vx += Math.cos(moveA) * 305 * 2.5 * dt; s.vy += Math.sin(moveA) * 305 * 2.5 * dt;
+  s.vx += Math.cos(moveA) * 235 * 2.4 * dt; s.vy += Math.sin(moveA) * 235 * 2.4 * dt;
 }
 
-// IA mejorada de los bots: esquivan, flanquean, buscan armas 3D y se curan
 function runBot(b, dt, now) {
   if (Math.random() < 0.012) b.strafeDir = -b.strafeDir;
   let dx = 0, dy = 0;
@@ -655,7 +677,6 @@ function runBot(b, dt, now) {
     if (d < 185) { dx += -(sh.y - b.y) / (d || 1); dy += (sh.x - b.x) / (d || 1); }
   }
 
-  // Si tiene poca vida (< 45%), busca botiquín verde
   if (b.hp < b.maxHp * 0.45) {
     let med = null, md = Infinity;
     for (let i = 0; i < pickups.length; i++) {
@@ -666,7 +687,6 @@ function runBot(b, dt, now) {
     guide(b, ma, dt, ma); return;
   }
 
-  // Si no tiene arma especial y hay una cerca (< 380px), va a recogerla
   if (b.wep === 'NORMAL') {
     for (let i = 0; i < pickups.length; i++) {
       const pk = pickups.at(i);
@@ -684,7 +704,7 @@ function runBot(b, dt, now) {
   }
   if (!tgt) return;
 
-  const lt = Math.min(0.65, minD / 790);
+  const lt = Math.min(0.65, minD / 720);
   const aimA = Math.atan2(tgt.y + tgt.vy * lt - b.y, tgt.x + tgt.vx * lt - b.x);
   let mvA = aimA + b.strafeDir * 0.68;
   if (minD < 280) mvA = aimA + b.strafeDir * 1.95;
@@ -714,7 +734,6 @@ function drawShot(b) {
     fg.addColorStop(0, '#ffffff'); fg.addColorStop(0.45, '#fde047'); fg.addColorStop(0.8, '#ff6600'); fg.addColorStop(1, 'transparent');
     ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, b.r + 3, 0, Math.PI * 2); ctx.fill();
   } else {
-    // Disparo Plasma exclusivo de cada nave con estela y núcleo blanco brillante
     const pg = ctx.createLinearGradient(-22, 0, 12, 0);
     pg.addColorStop(0, 'transparent'); pg.addColorStop(0.5, b.glow); pg.addColorStop(1, b.c);
     ctx.fillStyle = pg;
@@ -731,6 +750,7 @@ function loop(now) {
   timerSec -= dt;
   if (timerSec <= 0) { timerSec = 0; endMatch(me.hp > 0); return; }
 
+  // Velocidad más controlada y suave en celular
   if (me.hp > 0) {
     let ix = joy.dx, iy = joy.dy;
     if (keys.get('ArrowLeft') || keys.get('KeyA')) ix -= 1;
@@ -740,10 +760,10 @@ function loop(now) {
     const mag = Math.hypot(ix, iy);
     if (mag > 0.08) {
       const diff = wrapA(Math.atan2(iy, ix) - me.angle);
-      me.angVel = Math.max(-5.2, Math.min(5.2, diff * 8.5));
+      me.angVel = Math.max(-4.6, Math.min(4.6, diff * 7.5));
       me.angle = wrapA(me.angle + me.angVel * dt);
       const cm = Math.min(1, mag);
-      me.vx += Math.cos(me.angle) * 315 * 2.9 * cm * dt; me.vy += Math.sin(me.angle) * 315 * 2.9 * cm * dt;
+      me.vx += Math.cos(me.angle) * 245 * 2.7 * cm * dt; me.vy += Math.sin(me.angle) * 245 * 2.7 * cm * dt;
     } else me.angVel *= 0.82;
     if (firing) firePilot(me, now);
   }
@@ -757,8 +777,9 @@ function loop(now) {
     if (d0 > ZONE - 55) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 55); s.y = ny * (ZONE - 55); s.vx -= nx * 110; s.vy -= ny * 110; }
     s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 55 : 10) * dt);
 
-    if (s.hp < s.maxHp * 0.55 && Math.random() < 0.35) {
-      sparks.push({ x: s.x + (Math.random() - 0.5) * 28, y: s.y + (Math.random() - 0.5) * 28, vx: (Math.random() - 0.5) * 25, vy: -30 - Math.random() * 35, life: 0.4, c: s.hp < s.maxHp * 0.3 ? '#ff5500' : '#94a3b8' });
+    // Humo y chispas de deterioro marcado según baja la vida
+    if (s.hp < s.maxHp * 0.70 && Math.random() < 0.45) {
+      sparks.push({ x: s.x + (Math.random() - 0.5) * 30, y: s.y + (Math.random() - 0.5) * 30, vx: (Math.random() - 0.5) * 30, vy: -35 - Math.random() * 40, life: 0.48, c: s.hp < s.maxHp * 0.35 ? '#ff5500' : '#94a3b8' });
     }
 
     for (let j = 0; j < pickups.length; j++) {
@@ -794,9 +815,9 @@ function loop(now) {
       if (d > 0 && d < 72) {
         const nx = dx / d, ny = dy / d, ov = (72 - d) * 0.5;
         a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
-        a.vx -= nx * 200; a.vy -= ny * 200; b.vx += nx * 200; b.vy += ny * 200;
+        a.vx -= nx * 180; a.vy -= ny * 180; b.vx += nx * 180; b.vy += ny * 180;
         emitSparks((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd700', 12);
-        dmgPilot(a, 18, b.id, now); dmgPilot(b, 18, a.id, now);
+        dmgPilot(a, 14, b.id, now); dmgPilot(b, 14, a.id, now);
       }
     }
   }
