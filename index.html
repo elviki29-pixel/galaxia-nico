@@ -35,9 +35,9 @@ canvas{display:block;width:100vw;height:100vh}
 </head>
 <body>
 <div id="startMenu" class="full-screen-menu">
-  <div style="font-size:13px;letter-spacing:3px;color:#00ff88;margin-bottom:6px;font-weight:bold">MARTE TERRAFORMADO • ARCOÍRIS ORBITAL • HD</div>
+  <div style="font-size:13px;letter-spacing:3px;color:#00ff88;margin-bottom:6px;font-weight:bold">MARTE TERRAFORMADO • ARCOÍRIS • PIANO HD</div>
   <h1 style="font-size:38px;background:linear-gradient(90deg,#00ff88,#ffffff,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;text-transform:uppercase">GALAXIA NICO 4.0 PRO</h1>
-  <p style="color:#ffd6c9;font-size:14px;max-width:460px;margin-bottom:24px">Marte con zona área verde, arcoíris galáctico, bienvenida explosiva, sala multijugador real con código y arpegio espacial.</p>
+  <p style="color:#ffd6c9;font-size:14px;max-width:460px;margin-bottom:24px">Naves únicas con cola luminosa, bienvenida en voz, piano espacial, estatuas en Marte y poderes de 10 segundos.</p>
   <div style="display:flex;flex-direction:column;gap:11px;width:100%;max-width:295px">
     <button class="btn btn-gold" style="padding:15px;font-size:18px" onclick="enterGame()">🚀 JUGAR PARTIDA</button>
     <button class="btn" style="padding:13px;font-size:15px" onclick="openModal('modesModal')">🎮 MODALIDADES (1v1 - 20J)</button>
@@ -49,9 +49,9 @@ canvas{display:block;width:100vw;height:100vh}
 <div class="top-bar">
   <div class="hud-left">
     <div class="bars-box">
-      <div class="bar-row"><span>❤️ INTEGRIDAD</span><span id="hpText">600 / 600 (100%)</span></div>
+      <div class="bar-row"><span>❤️ INTEGRIDAD</span><span id="hpText">650 / 650 (100%)</span></div>
       <div class="bar-bg"><div id="hpBar" class="bar-fill-hp"></div></div>
-      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO</span><span id="shdText">120 / 120</span></div>
+      <div class="bar-row" style="margin-bottom:2px"><span>🛡️ ESCUDO</span><span id="shdText">140 / 140</span></div>
       <div class="bar-bg" style="margin-bottom:0;height:6px"><div id="shdBar" class="bar-fill-shd"></div></div>
     </div>
     <div class="pill">
@@ -59,7 +59,7 @@ canvas{display:block;width:100vw;height:100vh}
       <span>💎 <b id="gems">500</b></span>
       <span>💀 <b id="kills">0</b></span>
       <span>🛸 <b id="alive">20</b></span>
-      <span id="musicBtn" style="cursor:pointer;color:#00ff88;font-weight:bold" onclick="toggleMusic()">🎵 ON</span>
+      <span id="musicBtn" style="cursor:pointer;color:#00ff88;font-weight:bold" onclick="toggleMusic()">🎹 ON</span>
     </div>
   </div>
   <div style="display:flex;gap:6px;align-items:center">
@@ -111,12 +111,7 @@ canvas{display:block;width:100vw;height:100vh}
   </div>
 </div>
 
-<div id="welcomeBanner" style="display:none;position:fixed;top:24%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,100,30,0.95),rgba(20,5,8,0.95));border:2px solid #ffd700;box-shadow:0 0 35px #ff6b00,0 0 70px #ffd700;color:#fff;padding:18px 28px;border-radius:18px;text-align:center;z-index:25;pointer-events:none">
-  <div style="font-size:12px;letter-spacing:3px;color:#ffd700;font-weight:bold">💥 ALERTA DE DESPLIEGUE 💥</div>
-  <div style="font-size:24px;font-weight:900;margin-top:4px;text-transform:uppercase">¡BIENVENIDO A LA BATALLA GALÁCTICA!</div>
-</div>
-
-<div id="wpnBanner" style="display:none;position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:rgba(15,6,8,0.92);border:1px solid #ffd700;color:#ffd700;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:bold;z-index:12;pointer-events:none">⚡ ARMA ACTIVA: TRIPLE 3X</div>
+<div id="wpnBanner" style="display:none;position:fixed;bottom:130px;left:50%;transform:translateX(-50%);background:rgba(15,6,8,0.92);border:1px solid #ffd700;color:#ffd700;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:bold;z-index:12;pointer-events:none">⚡ PODER ACTIVO (10s)</div>
 
 <div id="joy"></div>
 <button id="fireBtn">FUEGO</button>
@@ -173,40 +168,44 @@ function save() {
 save();
 const realNames = ["Carlos_RD", "MateoPro", "SofíaStar", "DiegoX", "Valentina99", "LucasNova", "AndrésGT", "CamilaSky", "SebasPRO", "ElenaVortex", "Javier_07", "Martín_CR", "Paula_MX", "Dani_ARG", "NicoBot_X", "Gabriel77", "Valeria_CO", "Santi_PR", "Alex_CL", "Tomy_PE"];
 
-let audioCtx = null, musicOn = true, arpStep = 0;
-const arpNotes = [220, 261.63, 329.63, 392.00, 440, 523.25, 659.25, 523.25, 392.00, 329.63, 293.66, 349.23, 440, 587.33, 440, 349.23];
+let audioCtx = null, musicOn = true, pianoStep = 0;
+const pianoMelody = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 220.00, 261.63, 329.63, 440.00, 392.00, 349.23, 329.63, 293.66];
 
 function toggleMusic() {
   musicOn = !musicOn;
   let btn = document.getElementById("musicBtn");
-  btn.textContent = musicOn ? "🎵 ON" : "🔇 OFF";
+  btn.textContent = musicOn ? "🎹 ON" : "🔇 OFF";
   btn.style.color = musicOn ? "#00ff88" : "#ff2a55";
 }
 
-// Arpegio galáctico llamativo en tiempo real
 setInterval(() => {
   if (!musicOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") return;
-    let f = arpNotes.at(arpStep % arpNotes.length);
-    arpStep++;
-    let o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = "triangle";
-    o.frequency.setValueAtTime(f, audioCtx.currentTime);
-    g.gain.setValueAtTime(0.025, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.24);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + 0.25);
+    let f = pianoMelody.at(pianoStep % pianoMelody.length);
+    pianoStep++;
+    let now = audioCtx.currentTime;
+    [1, 2].forEach((harm, idx) => {
+      let o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = idx === 0 ? "sine" : "triangle";
+      o.frequency.setValueAtTime(f * harm, now);
+      let vol = idx === 0 ? 0.045 : 0.014;
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.75);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 0.78);
+    });
   } catch (e) {}
-}, 210);
+}, 420);
 
 function playSfx(f1, f2, dur) {
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     let o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = "sawtooth"; o.frequency.setValueAtTime(f1, audioCtx.currentTime);
+    o.type = "triangle"; o.frequency.setValueAtTime(f1, audioCtx.currentTime);
     o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
     g.gain.setValueAtTime(0.04, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
@@ -282,6 +281,15 @@ const marsCraters = Array.from({length:44}, (_, i) => {
   return { x: Math.cos(a) * d, y: Math.sin(a) * d, r: 45 + (i % 6) * 28 };
 });
 
+const marsStatues = [
+  { x: -950,  y: -750,  type: 0, label: "MONOLITO" },
+  { x: 1050,  y: -680,  type: 1, label: "PIRÁMIDE" },
+  { x: -1150, y: 820,   type: 2, label: "ESFINGE" },
+  { x: 980,   y: 920,   type: 3, label: "OBELISCO" },
+  { x: 0,     y: -1350, type: 4, label: "TÓTEM" },
+  { x: 0,     y: 1350,  type: 5, label: "ANTENA" }
+];
+
 function boom(x, y, col, n) {
   if (n >= 35) shockwaves.push({x, y, r:14, maxR:230, life:0.48, col});
   else if (n >= 10) shockwaves.push({x, y, r:8, maxR:65, life:0.25, col});
@@ -299,10 +307,10 @@ function spawnMeteor() {
 }
 
 const FIELD_WEAPONS = [
-  { id: "triple", name: "TRIPLE 3X", col: "#00f3ff" },
-  { id: "photon", name: "FOTÓN VELOZ", col: "#ffd700" },
-  { id: "missile", name: "PLASMA +DMG", col: "#ff2a55" },
-  { id: "emp", name: "PULSO GIGANTE", col: "#b5179e" }
+  { id: "missiles", name: "🚀 MISILES", col: "#ff2a55" },
+  { id: "turbo",    name: "⚡ TURBO",   col: "#ffd700" },
+  { id: "electric", name: "🌩️ RAYO",    col: "#00f3ff" },
+  { id: "firegun",  name: "🔥 FUEGO",   col: "#ff7b00" }
 ];
 
 function spawnFieldWeapon() {
@@ -323,16 +331,21 @@ function spawnWorldEntities() {
   }
   for (let i = 0; i < 30; i++) spawnFieldWeapon();
 }
-function triggerWelcomeExplosion() {
-  let wb = document.getElementById("welcomeBanner");
-  if (wb) {
-    wb.style.display = "block";
-    setTimeout(() => { wb.style.display = "none"; }, 3400);
-  }
+function triggerWelcomeVoice() {
+  try {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      let msg = new SpeechSynthesisUtterance("¡Bienvenido a la batalla galáctica en Marte, piloto!");
+      msg.lang = "es-ES";
+      msg.rate = 1.02;
+      msg.pitch = 1.05;
+      window.speechSynthesis.speak(msg);
+    }
+  } catch (e) {}
   playSfx(320, 980, 0.35);
   ["#00ff88", "#ffd700", "#00f3ff", "#ff2a55"].forEach((c, idx) => {
     let a = (idx / 4) * 6.28;
-    boom(me.x + Math.cos(a) * 180, me.y + Math.sin(a) * 180, c, 36);
+    boom(me.x + Math.cos(a) * 180, me.y + Math.sin(a) * 180, c, 30);
   });
 }
 
@@ -369,12 +382,12 @@ function setupMatch(mode) {
       id: "bot_" + i, name: shuffledNames.at(i % shuffledNames.length),
       x: bx, y: by, vx: 0, vy: 0, angle: Math.atan2(-by, -bx), turnRate: 0,
       hp: 750, maxHp: 750, shd: 120, maxShd: 120, shdHit: 0, hitFlash: 0,
-      ship: Math.floor(Math.random() * ships.length), squad: sq, ls: 0
+      ship: Math.floor(Math.random() * ships.length), squad: sq, ls: 0, stunTimer: 0
     };
   }
   spawnWorldEntities();
   updateAliveCount();
-  triggerWelcomeExplosion();
+  triggerWelcomeVoice();
 }
 
 function updateAliveCount() {
@@ -454,21 +467,28 @@ fireBtn.addEventListener("mousedown", e => { e.stopPropagation(); isFiringHold =
 addEventListener("mouseup", () => { isFiringHold = false; });
 
 function fireShipPattern(x, y, ang, sp, owner, squad, wpn) {
-  let dmg = 6 + (wpn === "missile" ? 6 : 0) + (wpn === "photon" ? 4 : 0);
-  let spd = wpn === "photon" ? 1320 : 1120, rad = wpn === "emp" ? 8.5 : 4.8;
-  let addB = (a, off = 0, dMult = 1, rAdd = 0) => {
+  let dmg = 6, spd = 1120, rad = 4.8, life = 1.5, col = sp.col, kind = "normal";
+  if (wpn === "missiles") { dmg = 15; spd = 1050; rad = 7.8; col = "#ff2a55"; kind = "missile"; }
+  else if (wpn === "electric") { dmg = 8; spd = 1450; rad = 6.5; col = "#00f3ff"; kind = "electric"; }
+  else if (wpn === "firegun") { dmg = 5; spd = 840; rad = 9.8; life = 0.65; col = "#ff7b00"; kind = "fire"; }
+
+  let addB = (a, off = 0, dMult = 1) => {
     let px = x + Math.cos(ang + 1.57) * off, py = y + Math.sin(ang + 1.57) * off;
-    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad:rad+rAdd, col:sp.col, owner, squad, life:1.5});
+    world.bullets.push({x:px + Math.cos(a)*62, y:py + Math.sin(a)*62, angle:a, speed:spd, dmg:dmg*dMult, rad, col, owner, squad, life, kind});
   };
+
+  if (wpn === "missiles") { addB(ang); addB(ang - 0.16, -16, 0.85); addB(ang + 0.16, 16, 0.85); return; }
+  if (wpn === "electric") { addB(ang); addB(ang - 0.1); addB(ang + 0.1); return; }
+  if (wpn === "firegun") { [-0.22, -0.11, 0, 0.11, 0.22].forEach(o => addB(ang + o, 0, 0.75)); return; }
+
   let pattern = sp.shot;
   if (pattern === "twin" || pattern === "fang") { addB(ang, -18); addB(ang, 18); }
   else if (pattern === "spread3" || pattern === "trident") { addB(ang); addB(ang - 0.14); addB(ang + 0.14); }
-  else if (pattern === "heavy" || pattern === "plasma") { addB(ang, 0, 1.75, 5); }
+  else if (pattern === "heavy" || pattern === "plasma") { addB(ang, 0, 1.75); }
   else if (pattern === "star4" || pattern === "cross") { addB(ang - 0.08); addB(ang + 0.08); addB(ang - 0.24); addB(ang + 0.24); }
   else if (pattern === "swarm" || pattern === "hellfire") { [-0.24,-0.12,0,0.12,0.24].forEach(o => addB(ang + o, 0, 0.75)); }
   else if (pattern === "nova" || pattern === "dragon" || pattern === "phoenix") { [-0.28,-0.18,-0.08,0,0.08,0.18,0.28].forEach(o => addB(ang + o, 0, 0.8)); }
   else { addB(ang); }
-  if (wpn === "triple") { addB(ang - 0.22, 0, 0.85); addB(ang + 0.22, 0, 0.85); }
 }
 
 function shoot() {
@@ -522,57 +542,83 @@ function resolveShipCollisions(now) {
   }
 }
 
+function drawShipHullPath(ctx, shapeType) {
+  ctx.beginPath();
+  if (shapeType === 1) {
+    ctx.moveTo(56, -22); ctx.lineTo(-34, -28); ctx.lineTo(-34, -10); ctx.lineTo(10, -10);
+    ctx.lineTo(10, 10); ctx.lineTo(-34, 10); ctx.lineTo(-34, 28); ctx.lineTo(56, 22);
+    ctx.lineTo(24, 8); ctx.lineTo(24, -8);
+  } else if (shapeType === 2) {
+    ctx.arc(4, 0, 38, 0, 6.28);
+  } else if (shapeType === 3) {
+    ctx.moveTo(54, 0); ctx.lineTo(28, -44); ctx.lineTo(6, -38); ctx.lineTo(12, -12);
+    ctx.lineTo(-32, -26); ctx.lineTo(-22, 0); ctx.lineTo(-32, 26); ctx.lineTo(12, 12);
+    ctx.lineTo(6, 38); ctx.lineTo(28, 44);
+  } else if (shapeType === 4) {
+    ctx.moveTo(64, 0); ctx.lineTo(18, -14); ctx.lineTo(-6, -48); ctx.lineTo(-22, -24);
+    ctx.lineTo(-38, -36); ctx.lineTo(-26, 0); ctx.lineTo(-38, 36); ctx.lineTo(-22, 24);
+    ctx.lineTo(-6, 48); ctx.lineTo(18, 14);
+  } else {
+    ctx.moveTo(62, 0); ctx.lineTo(10, -11); ctx.lineTo(-18, -42); ctx.lineTo(-36, -24);
+    ctx.lineTo(-26, 0); ctx.lineTo(-36, 24); ctx.lineTo(-18, 42); ctx.lineTo(10, 11);
+  }
+  ctx.closePath();
+}
+
 function drawShip(x, y, ang, sp, lbl, isMe, hp, maxHp, shd, maxShd, shdHit, turnRate, isAlly, hitFlash) {
   const SHIP_SCALE = 1.95;
   const bankTilt = Math.max(-0.52, Math.min(0.52, (turnRate || 0) * 0.22));
   const wingCompress = Math.cos(bankTilt);
+  const shapeType = Math.max(0, ships.indexOf(sp)) % 5;
+  const blink = (Math.floor(performance.now() / 160) % 2 === 0);
 
   ctx.save(); ctx.translate(x, y);
 
   ctx.save(); ctx.translate(28, 32); ctx.rotate(ang);
   ctx.scale(SHIP_SCALE, SHIP_SCALE * wingCompress);
-  ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
-  ctx.beginPath(); ctx.moveTo(60, 0); ctx.lineTo(-14, -44); ctx.lineTo(-38, 0); ctx.lineTo(-14, 44); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+  drawShipHullPath(ctx, shapeType); ctx.fill();
   ctx.restore();
 
   ctx.save(); ctx.rotate(ang); ctx.scale(SHIP_SCALE, SHIP_SCALE * wingCompress);
 
-  let pulse = 0.88 + Math.random() * 0.28, flameLen = 82 * pulse;
-  let fg = ctx.createLinearGradient(-28, 0, -flameLen, 0);
-  fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.3, sp.col); fg.addColorStop(1, "transparent");
+  let pulse = 0.88 + Math.random() * 0.28, flameLen = 78 * pulse;
+  let fg = ctx.createLinearGradient(-26, 0, -flameLen, 0);
+  fg.addColorStop(0, "#ffffff"); fg.addColorStop(0.35, sp.col); fg.addColorStop(1, "transparent");
   ctx.fillStyle = fg;
-  ctx.beginPath(); ctx.moveTo(-28, -15); ctx.lineTo(-flameLen, -8); ctx.lineTo(-28, -3); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-28, 3); ctx.lineTo(-flameLen, 8); ctx.lineTo(-28, 15); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-26, -10); ctx.lineTo(-flameLen, 0); ctx.lineTo(-26, 10); ctx.fill();
 
-  let wg = ctx.createLinearGradient(-38, -44, 24, 44);
+  let wg = ctx.createLinearGradient(-38, -44, 30, 44);
   wg.addColorStop(0, sp.col); wg.addColorStop(0.5, sp.sec || "#1e3a5f"); wg.addColorStop(1, sp.col);
   ctx.fillStyle = wg; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.7;
+  drawShipHullPath(ctx, shapeType); ctx.fill(); ctx.stroke();
+
+  // Cola trasera alargada con luces encendidas
+  ctx.fillStyle = sp.sec || "#0f172a";
+  ctx.strokeStyle = sp.col; ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(60, 0); ctx.lineTo(15, -13); ctx.lineTo(-14, -44); ctx.lineTo(-38, -28); ctx.lineTo(-24, -11);
-  ctx.lineTo(-35, -8); ctx.lineTo(-35, 8); ctx.lineTo(-24, 11); ctx.lineTo(-38, 28); ctx.lineTo(-14, 44); ctx.lineTo(15, 13);
+  ctx.moveTo(-22, -6); ctx.lineTo(-56, -3); ctx.lineTo(-62, 0); ctx.lineTo(-56, 3); ctx.lineTo(-22, 6);
   ctx.closePath(); ctx.fill(); ctx.stroke();
 
-  ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-  ctx.beginPath(); ctx.moveTo(48, 0); ctx.lineTo(8, -9); ctx.lineTo(-22, -7); ctx.lineTo(-22, 7); ctx.lineTo(8, 9); ctx.closePath(); ctx.fill();
+  [-32, -45, -58].forEach((tx, idx) => {
+    let lit = ((Math.floor(performance.now() / 140) + idx) % 3 === 0);
+    ctx.fillStyle = lit ? "#ffffff" : (idx === 2 ? "#ff2a55" : sp.col);
+    ctx.beginPath(); ctx.arc(tx, 0, lit ? 3.4 : 2.3, 0, 6.28); ctx.fill();
+  });
 
-  ctx.strokeStyle = sp.col; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(4, -12); ctx.lineTo(-20, -34); ctx.moveTo(4, 12); ctx.lineTo(-20, 34); ctx.stroke();
+  ctx.fillStyle = blink ? "#00ff88" : "#ffffff";
+  ctx.beginPath(); ctx.arc(-14, -38, 2.5, 0, 6.28); ctx.fill();
+  ctx.fillStyle = blink ? "#ff2a55" : "#ffffff";
+  ctx.beginPath(); ctx.arc(-14, 38, 2.5, 0, 6.28); ctx.fill();
 
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath(); ctx.arc(-14, -42, 2.2, 0, 6.28); ctx.arc(-14, 42, 2.2, 0, 6.28); ctx.fill();
-
-  let cg = ctx.createLinearGradient(0, -8, 32, 8);
-  cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.4, "#00f3ff"); cg.addColorStop(1, "#020817");
+  let cg = ctx.createLinearGradient(0, -8, 28, 8);
+  cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.45, "#00f3ff"); cg.addColorStop(1, "#020817");
   ctx.fillStyle = cg;
-  ctx.beginPath(); ctx.moveTo(36, 0); ctx.lineTo(11, -7); ctx.lineTo(-9, 0); ctx.lineTo(11, 7); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 0.9; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(12, 0, 16, 6, 0, 0, 6.28); ctx.fill();
 
   if (hitFlash > 0) {
     ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.92, hitFlash)})`;
-    ctx.beginPath();
-    ctx.moveTo(60, 0); ctx.lineTo(15, -13); ctx.lineTo(-14, -44); ctx.lineTo(-38, -28); ctx.lineTo(-24, -11);
-    ctx.lineTo(-35, -8); ctx.lineTo(-35, 8); ctx.lineTo(-24, 11); ctx.lineTo(-38, 28); ctx.lineTo(-14, 44); ctx.lineTo(15, 13);
-    ctx.closePath(); ctx.fill();
+    drawShipHullPath(ctx, shapeType); ctx.fill();
   }
 
   ctx.restore();
@@ -612,17 +658,17 @@ function loop(now) {
     if (keys["a"] || keys["arrowleft"]) vx = -1;
     if (keys["d"] || keys["arrowright"]) vx = 1;
 
-    // Velocidad más lenta y controlada en celular
     let mobileFactor = W < 600 ? 0.72 : 0.92;
-    let spd = ships.at(st.ship).spd * mobileFactor;
+    let turboBoost = (st.weapon === "turbo" && me.wpnTimer > 0) ? 1.55 : 1.0;
+    let spd = ships.at(st.ship).spd * mobileFactor * turboBoost;
     if (vx || vy) {
       let m = Math.hypot(vx, vy);
       me.vx = (vx / m) * spd; me.vy = (vy / m) * spd; me.x += me.vx * dt; me.y += me.vy * dt;
       if (!joy.active) me.targetAng = Math.atan2(vy, vx);
-      trails.push({x:me.x-Math.cos(me.angle)*56, y:me.y-Math.sin(me.angle)*56, col:ships.at(st.ship).col, life:0.3, sz:12});
+      let trCol = (st.weapon === "turbo" && me.wpnTimer > 0) ? "#ffd700" : ships.at(st.ship).col;
+      trails.push({x:me.x-Math.cos(me.angle)*56, y:me.y-Math.sin(me.angle)*56, col:trCol, life:0.3, sz:12});
     } else { me.vx *= 0.82; me.vy *= 0.82; }
 
-    // Zona Área Verde en el centro de Marte: regenera escudo rápido al volar encima
     if (Math.hypot(me.x, me.y) < 560 && me.shd < me.maxShd) {
       me.shd = Math.min(me.maxShd, me.shd + 22 * dt);
     }
@@ -663,6 +709,8 @@ function loop(now) {
       return;
     }
     if (p.shdHit > 0) p.shdHit = Math.max(0, p.shdHit - dt * 4);
+    if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
+
     let nearest = null, minD = 3200;
     if (!inMenu && !me.dead && !areAllies(p.squad, me.squad)) {
       let dToMe = Math.hypot(me.x - p.x, me.y - p.y);
@@ -680,18 +728,32 @@ function loop(now) {
     let prevAng = p.angle, moveAng = p.angle;
     if (nearest) {
       let toEnemy = Math.atan2(nearest.y - p.y, nearest.x - p.x);
-      if (minD < 390) moveAng = toEnemy + (idx % 2 === 0 ? 1.35 : -1.35);
+      if (minD < 410) moveAng = toEnemy + (idx % 2 === 0 ? 1.4 : -1.4);
       else moveAng = toEnemy + Math.sin(now * 0.0014 + idx) * 0.28;
     }
     if (sepX || sepY) moveAng = Math.atan2(Math.sin(moveAng) + sepY, Math.cos(moveAng) + sepX);
     if (Math.hypot(p.x, p.y) > arenaWall - 160) moveAng = Math.atan2(-p.y, -p.x);
 
-    let diff = ((moveAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
-    p.angle += Math.max(-3.6 * dt, Math.min(3.6 * dt, diff));
-    p.turnRate = (p.angle - prevAng) * 7;
-    p.x += Math.cos(p.angle) * 380 * dt; p.y += Math.sin(p.angle) * 380 * dt;
+    // Evasión inteligente de disparos cercanos para alargar las batallas
+    for (let b of world.bullets) {
+      if (b.owner === k || areAllies(p.squad, b.squad)) continue;
+      let bd = Math.hypot(b.x - p.x, b.y - p.y);
+      if (bd < 360) {
+        let bAng = Math.atan2(p.y - b.y, p.x - b.x);
+        let rel = Math.abs(((bAng - b.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI);
+        if (rel < 0.48) {
+          moveAng = b.angle + (idx % 2 === 0 ? 1.57 : -1.57);
+          break;
+        }
+      }
+    }
 
-    // Inteligencia de ataque predictiva: calcula hacia dónde se mueve el objetivo
+    let diff = ((moveAng - p.angle + Math.PI) % (Math.PI * 2) + (Math.PI * 2)) % (Math.PI * 2) - Math.PI;
+    p.angle += Math.max(-4.4 * dt, Math.min(4.4 * dt, diff));
+    p.turnRate = (p.angle - prevAng) * 7;
+    let botSpd = p.stunTimer > 0 ? 170 : 395;
+    p.x += Math.cos(p.angle) * botSpd * dt; p.y += Math.sin(p.angle) * botSpd * dt;
+
     if (!inMenu && !matchEnded && nearest && minD < 1400 && now - (p.ls || 0) > 620 + (idx % 3) * 90) {
       p.ls = now;
       let leadT = minD / 1120;
@@ -725,6 +787,8 @@ function loop(now) {
       if (Math.hypot(b.x - p.x, b.y - p.y) < 58) {
         let dmg = b.dmg;
         p.hitFlash = 1;
+        if (b.kind === "electric") p.stunTimer = 1.6;
+        if (b.kind === "missile") boom(b.x, b.y, "#ff2a55", 14);
         if (p.shd > 0) { let ab = Math.min(p.shd, dmg); p.shd -= ab; dmg -= ab; p.shdHit = 1; }
         p.hp -= dmg;
         if (p.hp <= 0) {
@@ -754,7 +818,8 @@ function loop(now) {
   if (wpnBan) {
     if (me.wpnTimer > 0 && st.weapon !== "laser") {
       wpnBan.style.display = "block";
-      wpnBan.textContent = `⚡ ARMA ACTIVA: ${st.weapon.toUpperCase()} (${Math.ceil(me.wpnTimer)}s)`;
+      let namesMap = { missiles: "🚀 MISILES", turbo: "⚡ TURBO", electric: "🌩️ ELECTRICIDAD", firegun: "🔥 PISTOLA DE FUEGO" };
+      wpnBan.textContent = `${namesMap[st.weapon] || st.weapon.toUpperCase()} (${Math.ceil(me.wpnTimer)}s)`;
     } else wpnBan.style.display = "none";
   }
 
@@ -775,7 +840,6 @@ function loop(now) {
   ctx.scale(CAM_ZOOM, CAM_ZOOM);
   ctx.translate(-cam.x, -cam.y);
 
-  // Planeta Marte decorado
   let marsGrad = ctx.createRadialGradient(-400, -400, 120, 0, 0, world.zone);
   marsGrad.addColorStop(0, "#d95d39");
   marsGrad.addColorStop(0.45, "#a8381b");
@@ -784,7 +848,6 @@ function loop(now) {
   ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28);
   ctx.fillStyle = marsGrad; ctx.fill();
 
-  // Cráteres y relieves marcianos
   marsCraters.forEach(mc => {
     if (Math.hypot(mc.x, mc.y) + mc.r > world.zone) return;
     ctx.beginPath(); ctx.arc(mc.x, mc.y, mc.r, 0, 6.28);
@@ -792,7 +855,6 @@ function loop(now) {
     ctx.strokeStyle = "rgba(255, 150, 110, 0.18)"; ctx.lineWidth = 3; ctx.stroke();
   });
 
-  // Zona Área Verde terraformada en el corazón de Marte (recarga escudo)
   let greenGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, 560);
   greenGrad.addColorStop(0, "rgba(0, 255, 136, 0.42)");
   greenGrad.addColorStop(0.65, "rgba(16, 185, 129, 0.24)");
@@ -803,7 +865,6 @@ function loop(now) {
   ctx.fillStyle = "rgba(180, 255, 210, 0.75)"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center";
   ctx.fillText("🌿 ZONA ÁREA VERDE (+ESCUDO)", 0, 18);
 
-  // Arcoíris Orbital luminoso sobre Marte
   const rbCols = ["rgba(255,0,85,0.28)", "rgba(255,140,0,0.28)", "rgba(255,230,0,0.28)", "rgba(0,255,136,0.28)", "rgba(0,210,255,0.28)", "rgba(155,80,255,0.28)"];
   rbCols.forEach((c, idx) => {
     let r = Math.min(world.zone - 40, 1450 + idx * 34);
@@ -811,6 +872,37 @@ function loop(now) {
     ctx.strokeStyle = c; ctx.lineWidth = 24; ctx.stroke();
   });
 
+  marsStatues.forEach(stObj => {
+    if (Math.hypot(stObj.x, stObj.y) + 80 > world.zone) return;
+    ctx.save(); ctx.translate(stObj.x, stObj.y);
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(14, 18, 44, 24, 0, 0, 6.28); ctx.fill();
+    if (stObj.type === 0) {
+      ctx.fillStyle = "#334155"; ctx.strokeStyle = "#00f3ff"; ctx.lineWidth = 2.5;
+      ctx.fillRect(-18, -46, 36, 76); ctx.strokeRect(-18, -46, 36, 76);
+      ctx.fillStyle = "#00f3ff"; ctx.fillRect(-5, -30, 10, 44);
+    } else if (stObj.type === 1) {
+      ctx.fillStyle = "#d97706"; ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, -52); ctx.lineTo(-44, 28); ctx.lineTo(44, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (stObj.type === 2) {
+      ctx.fillStyle = "#9a3412"; ctx.strokeStyle = "#fdba74"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, -18, 24, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-26, 4, 52, 28); ctx.strokeRect(-26, 4, 52, 28);
+    } else if (stObj.type === 3) {
+      ctx.fillStyle = "#0284c7"; ctx.strokeStyle = "#bae6fd"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(-22, 0); ctx.lineTo(0, 34); ctx.lineTo(22, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (stObj.type === 4) {
+      ctx.fillStyle = "#7c2d12"; ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 2.5;
+      ctx.fillRect(-14, -48, 28, 80); ctx.strokeRect(-14, -48, 28, 80);
+      ctx.fillRect(-32, -24, 64, 14); ctx.strokeRect(-32, -24, 64, 14);
+    } else {
+      ctx.strokeStyle = "#00ff88"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, -24, 26, 0, 6.28); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(0, 32); ctx.stroke();
+    }
+    ctx.fillStyle = "#ffd700"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(stObj.label, 0, 48);
+    ctx.restore();
+  });
   ctx.strokeStyle = "rgba(255, 115, 60, 0.85)"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, world.zone, 0, 6.28); ctx.stroke();
 
   craters.forEach(cr => { ctx.globalAlpha = Math.min(0.6, cr.life / 14); ctx.fillStyle = "#1f0703"; ctx.beginPath(); ctx.arc(cr.x, cr.y, cr.r, 0, 6.28); ctx.fill(); });
@@ -832,7 +924,7 @@ function loop(now) {
   for (let i = world.weapons.length - 1; i >= 0; i--) {
     let wp = world.weapons.at(i);
     if (!inMenu && !me.dead && Math.hypot(me.x - wp.x, me.y - wp.y) < 75) {
-      st.weapon = wp.id; me.wpnTimer = 25; playSfx(640, 1280, 0.18); boom(wp.x, wp.y, wp.col, 18);
+      st.weapon = wp.id; me.wpnTimer = 10; playSfx(640, 1280, 0.18); boom(wp.x, wp.y, wp.col, 18);
       world.weapons.splice(i, 1); continue;
     }
     ctx.save(); ctx.translate(wp.x, wp.y);
