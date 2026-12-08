@@ -35,7 +35,7 @@
   .mact { width: 100%; max-width: 370px; padding: 15px; font-size: 15px; margin-bottom: 10px; }
   #modesDrawer { width: 100%; max-width: 370px; margin-bottom: 10px; }
   .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
-  .rrow { display: flex; gap: 8px; width: 100%; }
+  .rrow { display: flex; gap: 8px; width: 100%; margin-bottom: 6px; }
   .rrow input { flex: 1; background: #0d0618; border: 2px solid #fde047; border-radius: 12px; color: #fff; text-align: center; font-weight: bold; font-size: 13px; text-transform: uppercase; }
   .brow { display: flex; gap: 8px; width: 100%; max-width: 370px; margin-top: 2px; }
   .brow .gbtn { flex: 1; font-size: 11px; padding: 11px 8px; }
@@ -94,9 +94,11 @@
       <button class="gbtn purple" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
     </div>
     <div class="rrow">
+      <button class="gbtn gold" onclick="createFriendRoom()">🔑 CREAR SALA</button>
       <input id="codeIn" placeholder="CÓDIGO: MARTE-XXX" maxlength="10">
-      <button class="gbtn green" onclick="joinRoom()">UNIRSE</button>
+      <button class="gbtn green" onclick="joinFriendRoom()">UNIRSE</button>
     </div>
+    <div id="netStatus" style="font-size:11px;color:#fde047;text-align:center;margin-bottom:6px;"></div>
   </div>
   <div class="brow">
     <button class="gbtn purple" onclick="downloadApp()">📲 DESCARGAR APP</button>
@@ -108,6 +110,7 @@
   <p id="eDet" style="text-align:center;margin-bottom:18px;line-height:1.6;font-size:14px;"></p>
   <button class="gbtn green" onclick="toMenu()">🚀 NUEVA PARTIDA</button>
 </div>
+<script src="https://unpkg.com"></script>
 <script>
 const SAVE_KEY = 'gn_save3';
 let saveData = { level: 1, xp: 0, gems: 50, ship: 0 };
@@ -224,11 +227,34 @@ setInterval(function() {
     const f = PIANO.at(step++ % PIANO.length), now = actx.currentTime;
     const o = actx.createOscillator(), g = actx.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(f, now);
-    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.036, now + 0.06);
+    g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(0.032, now + 0.06);
     g.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
     o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 1.55);
   } catch (e) {}
 }, 580);
+
+function playShotSound(wep) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const now = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    if (wep === 'MISILES') {
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(55, now + 0.22);
+      g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+    } else if (wep === 'ELECTRICIDAD') {
+      o.type = 'square'; o.frequency.setValueAtTime(1100, now); o.frequency.exponentialRampToValueAtTime(280, now + 0.09);
+      g.gain.setValueAtTime(0.045, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+    } else if (wep === 'FUEGO') {
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(160, now); o.frequency.exponentialRampToValueAtTime(75, now + 0.11);
+      g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+    } else {
+      o.type = 'triangle'; o.frequency.setValueAtTime(780, now); o.frequency.exponentialRampToValueAtTime(190, now + 0.13);
+      g.gain.setValueAtTime(0.065, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    }
+    o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + 0.24);
+  } catch (e) {}
+}
 
 function togglePiano() {
   pianoOn = !pianoOn;
@@ -237,19 +263,66 @@ function togglePiano() {
 }
 document.getElementById('pHud').onclick = togglePiano;
 document.getElementById('pMenu').onclick = togglePiano;
+let roomCode = '', peer = null, conns = new Array(), peers = new Map();
 
-let roomCode = '', roomCh = null, peers = new Map();
-const myPeer = 'PLT_' + Math.random().toString(36).slice(2, 7);
-function joinRoom() {
-  let code = document.getElementById('codeIn').value.trim().toUpperCase();
-  if (!code.startsWith('MARTE-')) { code = 'MARTE-' + Math.floor(100 + Math.random() * 900); document.getElementById('codeIn').value = code; }
-  roomCode = code;
-  if (roomCh) roomCh.close();
-  if ('BroadcastChannel' in window) {
-    roomCh = new BroadcastChannel(roomCode);
-    roomCh.onmessage = function(e) { if (e.data && e.data.id !== myPeer) { const s = e.data.ship; s.ts = performance.now(); peers.set(e.data.id, s); } };
+function setupConn(c) {
+  c.on('open', function() {
+    conns.push(c);
+    document.getElementById('netStatus').textContent = '✅ ¡Amigo conectado en ' + roomCode + '!';
+    document.getElementById('fLbl').textContent = '👥 ' + roomCode + ' (' + (conns.length + 1) + ')';
+  });
+  c.on('data', function(d) {
+    if (!d) return;
+    if (d.t === 'S') { d.s.ts = performance.now(); peers.set(d.id, d.s); }
+    else if (d.t === 'F') {
+      shots.push({ oid: d.id, team: 1, x: d.x, y: d.y, vx: d.vx, vy: d.vy, ang: d.ang, dmg: d.dmg, life: 1.2, c: d.c, r: d.r });
+    }
+  });
+  c.on('close', function() {
+    conns = conns.filter(function(x) { return x !== c; });
+    document.getElementById('fLbl').textContent = '👥 ' + roomCode;
+  });
+}
+
+function broadcastNet(msg) {
+  for (let i = 0; i < conns.length; i++) {
+    if (conns.at(i).open) conns.at(i).send(msg);
   }
-  startGame('10V10');
+}
+
+function createFriendRoom() {
+  if (typeof Peer === 'undefined') { document.getElementById('netStatus').textContent = '⚠️ Sin internet para sala'; return; }
+  if (peer) peer.destroy();
+  conns = new Array(); peers.clear();
+  const num = Math.floor(100 + Math.random() * 900);
+  roomCode = 'MARTE-' + num;
+  document.getElementById('codeIn').value = roomCode;
+  document.getElementById('netStatus').textContent = '⏳ Creando sala ' + roomCode + '...';
+  peer = new Peer('GN4_' + roomCode);
+  peer.on('open', function() {
+    document.getElementById('netStatus').textContent = '🔑 Sala lista: ' + roomCode + ' (Pásalo a tu amigo)';
+    startGame('10V10');
+  });
+  peer.on('connection', function(c) { setupConn(c); });
+  peer.on('error', function() { document.getElementById('netStatus').textContent = '⚠️ Error de red, intenta de nuevo'; });
+}
+
+function joinFriendRoom() {
+  if (typeof Peer === 'undefined') { document.getElementById('netStatus').textContent = '⚠️ Sin internet para sala'; return; }
+  let code = document.getElementById('codeIn').value.trim().toUpperCase();
+  if (!code) { document.getElementById('netStatus').textContent = '⚠️ Escribe el código MARTE-XXX'; return; }
+  if (!code.startsWith('MARTE-')) code = 'MARTE-' + code;
+  roomCode = code;
+  if (peer) peer.destroy();
+  conns = new Array(); peers.clear();
+  document.getElementById('netStatus').textContent = '⏳ Conectando a ' + roomCode + '...';
+  peer = new Peer();
+  peer.on('open', function() {
+    const c = peer.connect('GN4_' + roomCode);
+    setupConn(c);
+    startGame('10V10');
+  });
+  peer.on('error', function() { document.getElementById('netStatus').textContent = '❌ Sala no encontrada: ' + roomCode; });
 }
 
 const canvas = document.getElementById('cv'), ctx = canvas.getContext('2d');
@@ -314,6 +387,85 @@ function drawWorld(camX, camY) {
   ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 4; ctx.stroke();
   ctx.restore();
 }
+const TREE_X = 0, TREE_Y = -980, TREE_R = 125;
+
+function drawXmasTree(now) {
+  ctx.save();
+  ctx.translate(TREE_X, TREE_Y);
+
+  // Sombra grande en el suelo
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+  ctx.beginPath(); ctx.ellipse(22, 26, TREE_R + 12, TREE_R - 10, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Aro de energía navideña alrededor del árbol sólido
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(0, 0, TREE_R, 0, Math.PI * 2); ctx.stroke();
+
+  // Giro continuo del árbol navideño
+  const rot = now * 0.0012;
+  ctx.rotate(rot);
+
+  // 3 capas de follaje verde 3D con profundidad y puntas de pino
+  const layers = new Array(
+    { r: 122, pts: 16, c1: '#15803d', c2: '#052e16' },
+    { r: 88,  pts: 14, c1: '#22c55e', c2: '#14532d' },
+    { r: 54,  pts: 12, c1: '#4ade80', c2: '#166534' }
+  );
+
+  for (let L = 0; L < layers.length; L++) {
+    const lay = layers.at(L);
+    const rg = ctx.createRadialGradient(-15, -15, 8, 0, 0, lay.r);
+    rg.addColorStop(0, lay.c1); rg.addColorStop(1, lay.c2);
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    const stepA = (Math.PI * 2) / lay.pts;
+    for (let p = 0; p < lay.pts; p++) {
+      const a1 = p * stepA, a2 = a1 + stepA * 0.5;
+      const x1 = Math.cos(a1) * lay.r, y1 = Math.sin(a1) * lay.r;
+      const x2 = Math.cos(a2) * (lay.r * 0.72), y2 = Math.sin(a2) * (lay.r * 0.72);
+      if (p === 0) ctx.moveTo(x1, y1); else ctx.lineTo(x1, y1);
+      ctx.lineTo(x2, y2);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#86efac';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // Muchas luces navideñas de colores parpadeando
+  const bulbCols = new Array('#ff0044', '#fde047', '#00f3ff', '#ff7700', '#e879f9', '#ffffff');
+  for (let i = 0; i < 36; i++) {
+    const ringR = 26 + (i % 4) * 24;
+    const ang = (i * 0.65) + (i % 2) * 0.3;
+    const lx = Math.cos(ang) * ringR, ly = Math.sin(ang) * ringR;
+    const col = bulbCols.at((i + Math.floor(now / 260)) % bulbCols.length);
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(lx, ly, 4.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(lx - 1, ly - 1, 1.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Estrella dorada gigante girando en la punta del árbol
+  ctx.rotate(now * 0.0025);
+  ctx.fillStyle = '#fde047';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rStar = i % 2 === 0 ? 28 : 11;
+    const aStar = (i * Math.PI) / 5;
+    const sx = Math.cos(aStar) * rStar, sy = Math.sin(aStar) * rStar;
+    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
 function draw3DPickup(pk, now) {
   ctx.save();
   const bob = Math.sin(now * 0.005 + pk.x) * 4;
@@ -422,6 +574,7 @@ function drawMinimap() {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(8,12,24,0.52)'; ctx.fill(); ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.beginPath(); ctx.arc(cx, cy, (GREEN_R / ZONE) * r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,255,102,0.2)'; ctx.fill();
+  ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx + (TREE_X / ZONE) * r, cy + (TREE_Y / ZONE) * r, 3, 0, Math.PI * 2); ctx.fill();
   for (let i = 0; i < pilots.length; i++) {
     const p = pilots.at(i); if (p.hp <= 0) continue;
     ctx.fillStyle = p.human ? '#ffffff' : (p.team === me.team ? '#00ff66' : '#ff2a55');
@@ -503,7 +656,7 @@ function startGame(mode) {
   document.getElementById('endScr').classList.add('hide');
   document.getElementById('hud').classList.remove('hide');
   document.getElementById('pLbl').textContent = 'MK-' + getEvo();
-  document.getElementById('fLbl').textContent = mode === 'BANDERA' ? '🚩 0 - 0' : (roomCode ? 'Sala: ' + roomCode : mode);
+  document.getElementById('fLbl').textContent = mode === 'BANDERA' ? '🚩 0 - 0' : (roomCode ? '👥 ' + roomCode : mode);
   running = true; lastTs = performance.now(); requestAnimationFrame(loop);
 }
 
@@ -522,22 +675,30 @@ function emitSparks(x, y, c, n) {
   }
 }
 
+function addShotObj(s, ang, spd, dmg, life, c, r) {
+  const nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
+  const vx = Math.cos(ang) * spd, vy = Math.sin(ang) * spd;
+  shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: vx, vy: vy, ang: ang, dmg: dmg, life: life, c: c, r: r });
+  if (s.human && conns.length > 0) {
+    broadcastNet({ t: 'F', id: peer ? peer.id : 'ME', x: nx, y: ny, vx: vx, vy: vy, ang: ang, dmg: dmg, c: c, r: r });
+  }
+}
+
 function firePilot(s, now) {
   const cd = s.wep === 'MISILES' ? 380 : s.wep === 'ELECTRICIDAD' ? 150 : s.wep === 'FUEGO' ? 115 : 240;
   if (now - s.lastShot < cd) return;
   s.lastShot = now;
+  if (s.human) playShotSound(s.wep);
   const spec = SHIPS_CFG.at(s.shipIdx % 5), dmg = 34 + s.evo;
-  const nx = s.x + Math.cos(s.angle) * 44, ny = s.y + Math.sin(s.angle) * 44;
   if (s.wep === 'MISILES') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle - 0.14) * 660, vy: Math.sin(s.angle - 0.14) * 660, ang: s.angle - 0.14, dmg: dmg * 1.4, life: 1.45, c: '#ff2a5f', r: 7 });
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + 0.14) * 660, vy: Math.sin(s.angle + 0.14) * 660, ang: s.angle + 0.14, dmg: dmg * 1.4, life: 1.45, c: '#ff2a5f', r: 7 });
+    addShotObj(s, s.angle - 0.14, 660, dmg * 1.4, 1.45, '#ff2a5f', 7);
+    addShotObj(s, s.angle + 0.14, 660, dmg * 1.4, 1.45, '#ff2a5f', 7);
   } else if (s.wep === 'ELECTRICIDAD') {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 900, vy: Math.sin(s.angle) * 900, ang: s.angle, dmg: dmg * 0.9, life: 0.9, c: '#00f3ff', r: 6 });
+    addShotObj(s, s.angle, 900, dmg * 0.9, 0.9, '#00f3ff', 6);
   } else if (s.wep === 'FUEGO') {
-    const sp = (Math.random() - 0.5) * 0.25;
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle + sp) * 550, vy: Math.sin(s.angle + sp) * 550, ang: s.angle + sp, dmg: dmg * 0.8, life: 0.75, c: '#ff6600', r: 8.5 });
+    addShotObj(s, s.angle + (Math.random() - 0.5) * 0.25, 550, dmg * 0.8, 0.75, '#ff6600', 8.5);
   } else {
-    shots.push({ oid: s.id, team: s.team, x: nx, y: ny, vx: Math.cos(s.angle) * 720, vy: Math.sin(s.angle) * 720, ang: s.angle, dmg: dmg, life: 1.25, c: spec.shotC, r: 5.5 });
+    addShotObj(s, s.angle, 720, dmg, 1.25, spec.shotC, 5.5);
   }
 }
 function dmgPilot(t, dmg, attId, now) {
@@ -625,6 +786,25 @@ function loop(now) {
     if (s.wep !== 'NORMAL') { s.wepT -= dt; if (s.wepT <= 0) { s.wep = 'NORMAL'; s.wepT = 0; } }
     s.vx *= Math.pow(0.14, dt); s.vy *= Math.pow(0.14, dt);
     s.x += s.vx * dt; s.y += s.vy * dt;
+
+    // Estela de polvo marciano detrás de cada nave cuando se mueve
+    const spd = Math.hypot(s.vx, s.vy);
+    if (spd > 45 && Math.random() < 0.65) {
+      const bx = s.x - Math.cos(s.angle) * 42 + (Math.random() - 0.5) * 18;
+      const by = s.y - Math.sin(s.angle) * 42 + (Math.random() - 0.5) * 18;
+      sparks.push({ x: bx, y: by, vx: -s.vx * 0.25 + (Math.random() - 0.5) * 28, vy: -s.vy * 0.25 + (Math.random() - 0.5) * 28, life: 0.48, c: '#c28558', dust: true });
+    }
+
+    // Colisión sólida de las naves contra el Árbol Navideño Gigante
+    const tdx = s.x - TREE_X, tdy = s.y - TREE_Y, td = Math.hypot(tdx, tdy);
+    if (td > 0 && td < TREE_R + 36) {
+      const nx = tdx / td, ny = tdy / td;
+      s.x = TREE_X + nx * (TREE_R + 36);
+      s.y = TREE_Y + ny * (TREE_R + 36);
+      s.vx += nx * 190; s.vy += ny * 190;
+      emitSparks(s.x - nx * 28, s.y - ny * 28, '#fde047', 8);
+    }
+
     const d0 = Math.hypot(s.x, s.y);
     if (d0 > ZONE - 55) { const nx = s.x / d0, ny = s.y / d0; s.x = nx * (ZONE - 55); s.y = ny * (ZONE - 55); s.vx -= nx * 110; s.vy -= ny * 110; }
     s.shield = Math.min(s.maxShield, s.shield + (d0 < GREEN_R ? 55 : 10) * dt);
@@ -676,16 +856,21 @@ function loop(now) {
   for (let i = shots.length - 1; i >= 0; i--) {
     const b = shots.at(i); b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     if (b.life <= 0) { shots.splice(i, 1); continue; }
+    if (Math.hypot(b.x - TREE_X, b.y - TREE_Y) < TREE_R) { emitSparks(b.x, b.y, '#fde047', 6); shots.splice(i, 1); continue; }
     for (let j = 0; j < pilots.length; j++) {
       const t = pilots.at(j); if (t.hp <= 0 || t.id === b.oid || t.team === b.team) continue;
       if (Math.hypot(b.x - t.x, b.y - t.y) < 44) { dmgPilot(t, b.dmg, b.oid, now); emitSparks(b.x, b.y, b.c, 10); shots.splice(i, 1); break; }
     }
   }
 
-  if (roomCh && me.hp > 0) roomCh.postMessage({ id: myPeer, ship: { shipIdx: me.shipIdx, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, team: 2 } });
+  if (conns.length > 0 && me.hp > 0) {
+    broadcastNet({ t: 'S', id: peer ? peer.id : 'ME', s: { shipIdx: me.shipIdx, x: me.x, y: me.y, angle: me.angle, hp: me.hp, maxHp: me.maxHp, team: 1 } });
+  }
 
   drawWorld(me.x, me.y);
   ctx.save(); ctx.translate(window.innerWidth / 2 - me.x, window.innerHeight / 2 - me.y);
+
+  drawXmasTree(now);
 
   for (let i = 0; i < flags.length; i++) {
     const f = flags.at(i); ctx.save(); ctx.translate(f.x, f.y);
@@ -699,7 +884,7 @@ function loop(now) {
     if (Math.random() < 0.7) sparks.push({ x: f.x + (Math.random() - 0.5) * 38, y: f.y + (Math.random() - 0.5) * 38, vx: (Math.random() - 0.5) * 40, vy: -60 - Math.random() * 60, life: 0.45, c: Math.random() < 0.5 ? '#ff3300' : '#ffcc00' });
   }
   for (let i = 0; i < pilots.length; i++) if (pilots.at(i).hp > 0) drawShip(pilots.at(i), now);
-  peers.forEach(function(ps) { if (now - ps.ts < 1500) drawShip(ps, now); });
+  peers.forEach(function(ps) { if (now - ps.ts < 2000 && ps.hp > 0) drawShip(ps, now); });
   for (let i = 0; i < shots.length; i++) {
     const b = shots.at(i); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang || 0);
     ctx.fillStyle = b.c; ctx.beginPath(); ctx.ellipse(0, 0, b.r * 2.2, b.r * 0.85, 0, 0, Math.PI * 2); ctx.fill();
@@ -709,7 +894,8 @@ function loop(now) {
   for (let i = sparks.length - 1; i >= 0; i--) {
     const p = sparks.at(i); p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
     if (p.life <= 0) { sparks.splice(i, 1); continue; }
-    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * 2); ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, p.life * (p.dust ? 1.1 : 2));
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.dust ? 5.5 : 3.5, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1; ctx.restore();
   drawMinimap();
