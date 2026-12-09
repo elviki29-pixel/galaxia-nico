@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Galaxia Nico 4.0 Pro 3D</title>
 <script src="https://unpkg.com"></script>
-<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;touch-action:none}
   body,html{width:100%;height:100%;overflow:hidden;background:#05010a;font-family:system-ui,sans-serif;color:#fff}
@@ -78,35 +78,35 @@
     <div id="sName" style="font-weight:900;font-size:15px;color:#38bdf8;text-align:center;">1. Halcón Cromo 3D</div>
     <button class="gbtn" id="bNext">▶</button>
   </div>
-  <button class="gbtn green mact" onclick="startGame('CONTRATOS')">⚡ PARTIDA RÁPIDA</button>
-  <button id="menuTrigger" class="gbtn gold mact" onclick="toggleModesMenu()">🎮 MODALIDADES</button>
+  <button class="gbtn green mact" id="btnQuick">⚡ PARTIDA RÁPIDA</button>
+  <button id="menuTrigger" class="gbtn gold mact">🎮 MODALIDADES</button>
   <div id="modesDrawer" class="hide">
     <div class="mgrid">
-      <button class="gbtn gold" onclick="startGame('CONTRATOS')">🎯 20 Contratos</button>
-      <button class="gbtn green" onclick="startGame('ESCUADRA3')">🤝 Escuadra de 3</button>
-      <button class="gbtn" onclick="startGame('1V1')">⚔️ 1 vs 1</button>
-      <button class="gbtn red" onclick="startGame('10V10')">🔥 10 vs 10</button>
-      <button class="gbtn purple" style="grid-column:span 2;" onclick="startGame('BANDERA')">🚩 Bandera (10 vs 10)</button>
+      <button class="gbtn gold" data-mode="CONTRATOS">🎯 20 Contratos</button>
+      <button class="gbtn green" data-mode="ESCUADRA3">🤝 Escuadra de 3</button>
+      <button class="gbtn" data-mode="1V1">⚔️ 1 vs 1</button>
+      <button class="gbtn red" data-mode="10V10">🔥 10 vs 10</button>
+      <button class="gbtn purple" style="grid-column:span 2;" data-mode="BANDERA">🚩 Bandera (10 vs 10)</button>
     </div>
     <div class="rrow">
-      <button class="gbtn gold" onclick="createFriendRoom(2)">🔑 CREAR SALA 2</button>
-      <button class="gbtn purple" onclick="createFriendRoom(3)">🔑 CREAR SALA 3</button>
+      <button class="gbtn gold" id="btnRoom2">🔑 CREAR SALA 2</button>
+      <button class="gbtn purple" id="btnRoom3">🔑 CREAR SALA 3</button>
     </div>
     <div class="rrow">
       <input id="codeIn" placeholder="CÓDIGO: MARTE-XXX" maxlength="10">
-      <button class="gbtn green" onclick="joinFriendRoom()">UNIRSE</button>
+      <button class="gbtn green" id="btnJoin">UNIRSE</button>
     </div>
     <div id="netStatus" style="font-size:12px;font-weight:bold;color:#fde047;text-align:center;margin-bottom:6px;"></div>
   </div>
   <div class="brow">
-    <button class="gbtn purple" onclick="downloadApp()">📲 DESCARGAR APP</button>
+    <button class="gbtn purple" id="btnDl">📲 DESCARGAR APP</button>
     <button class="gbtn" id="pMenu">🎹 PIANO: ON</button>
   </div>
 </div>
 <div id="endScr" class="scr hide">
   <h1 id="eHead">¡VICTORIA EN MARTE!</h1>
   <p id="eDet" style="text-align:center;margin-bottom:18px;line-height:1.6;font-size:14px;"></p>
-  <button class="gbtn green" onclick="toMenu()">🚀 NUEVA PARTIDA</button>
+  <button class="gbtn green" id="btnAgain">🚀 NUEVA PARTIDA</button>
 </div>
 <script>
 const SAVE_KEY='gn_save3';let saveData={level:1,xp:0,gems:50,ship:0};
@@ -127,10 +127,18 @@ function loadSave(){try{const raw=JSON.parse(localStorage.getItem(SAVE_KEY));if(
 function writeSave(){if(saveData.level>1000)saveData.level=1000;try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData))}catch(e){}refreshMenu()}
 function addRewards(xp,gems){saveData.xp+=xp;saveData.gems+=gems;while(saveData.xp>=saveData.level*100&&saveData.level<1000){saveData.xp-=saveData.level*100;saveData.level++}writeSave()}
 function refreshMenu(){const evo=getEvo(),s=SHIPS_CFG[saveData.ship];document.getElementById('uLvl').textContent=saveData.level;document.getElementById('uGem').textContent=saveData.gems;document.getElementById('uEvo').textContent='MK-'+evo;document.getElementById('sName').textContent=s.name;document.getElementById('sName').style.color=s.shotC;if(typeof updatePreviewShip==='function')updatePreviewShip()}
-function toggleModesMenu(){unlockAudio();speakWelcome();const btn=document.getElementById('menuTrigger'),drawer=document.getElementById('modesDrawer');if(drawer.classList.contains('hide')){drawer.classList.remove('hide');btn.classList.add('lit');btn.textContent='✨ ELIGIENDO MODO'}else{drawer.classList.add('hide');btn.classList.remove('lit');btn.textContent='🎮 MODALIDADES'}}
+
+document.getElementById('menuTrigger').onclick=()=>{unlockAudio();speakWelcome();const btn=document.getElementById('menuTrigger'),drawer=document.getElementById('modesDrawer');if(drawer.classList.contains('hide')){drawer.classList.remove('hide');btn.classList.add('lit');btn.textContent='✨ ELIGIENDO MODO'}else{drawer.classList.add('hide');btn.classList.remove('lit');btn.textContent='🎮 MODALIDADES'}};
 document.getElementById('bPrev').onclick=()=>{unlockAudio();saveData.ship=(saveData.ship+4)%5;writeSave()};
 document.getElementById('bNext').onclick=()=>{unlockAudio();saveData.ship=(saveData.ship+1)%5;writeSave()};
-function downloadApp(){try{const htmlCode='<!DOCTYPE html>\n'+document.documentElement.outerHTML,blob=new Blob([htmlCode],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Galaxia_Nico_4_Pro_3D.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){}}
+document.getElementById('btnQuick').onclick=()=>startGame('CONTRATOS');
+document.getElementById('btnAgain').onclick=()=>toMenu();
+document.getElementById('btnRoom2').onclick=()=>createFriendRoom(2);
+document.getElementById('btnRoom3').onclick=()=>createFriendRoom(3);
+document.getElementById('btnJoin').onclick=()=>joinFriendRoom();
+document.getElementById('btnDl').onclick=()=>{try{const htmlCode='<!DOCTYPE html>\n'+document.documentElement.outerHTML,blob=new Blob([htmlCode],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Galaxia_Nico_4_Pro_3D.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){}};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startGame(b.getAttribute('data-mode')));
+
 let voiceDone=false;
 function speakWelcome(){if(voiceDone||!('speechSynthesis' in window))return;voiceDone=true;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Bienvenido pilotos a la guerra explosiva');u.lang='es-ES';u.rate=0.98;u.pitch=1.05;window.speechSynthesis.speak(u)}catch(e){}}
 let actx=null,pianoOn=true,step=0;
@@ -149,6 +157,7 @@ function broadcastNet(msg){conns.forEach(c=>{if(c.open)c.send(msg)})}
 function createFriendRoom(maxP){unlockAudio();roomMax=maxP||2;if(typeof Peer==='undefined'){document.getElementById('netStatus').textContent='⚠️ Sin internet';return}if(peer)peer.destroy();conns=[];peers.clear();roomCode='MARTE-'+Math.floor(100+Math.random()*900);document.getElementById('codeIn').value=roomCode;document.getElementById('netStatus').textContent='⏳ Creando '+roomCode+'...';peer=new Peer('GN4_'+roomCode);peer.on('open',()=>{updateNetCount();startGame('10V10')});peer.on('connection',setupConn);peer.on('error',()=>{document.getElementById('netStatus').textContent='⚠️ Error de red'})}
 function joinFriendRoom(){unlockAudio();if(typeof Peer==='undefined'){document.getElementById('netStatus').textContent='⚠️ Sin internet';return}let code=document.getElementById('codeIn').value.trim().toUpperCase();if(!code){document.getElementById('netStatus').textContent='⚠️ Escribe MARTE-XXX';return}if(!code.startsWith('MARTE-'))code='MARTE-'+code;roomCode=code;if(peer)peer.destroy();conns=[];peers.clear();document.getElementById('netStatus').textContent='⏳ Entrando a '+roomCode+'...';peer=new Peer();peer.on('open',()=>{setupConn(peer.connect('GN4_'+roomCode));startGame('10V10')});peer.on('error',()=>{document.getElementById('netStatus').textContent='❌ No existe '+roomCode})}
 const ZONE=3800,GREEN_R=450,TREE_X=0,TREE_Y=0,TREE_R=135;
+if(typeof THREE==='undefined'){alert('Error: No se pudo cargar Three.js. Revisa tu conexión a internet y recarga la página.');}
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x06020d);scene.fog=new THREE.FogExp2(0x16071c,0.00028);
 const camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,10,9500);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
